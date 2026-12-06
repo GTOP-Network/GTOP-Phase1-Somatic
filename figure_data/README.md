@@ -29,3 +29,7 @@ Each figure directory follows the same layout:
 Run the scripts from inside their figure directory. Each script reads the tables in `input/` and writes its panel next to the scripts or into `render/`. The file names of the inputs match the panel names, so a panel can be traced back to its input table and script directly.
 
 The two archives bundle the complete input data and plotting code for the mitochondrial figure and the mitochondrial SNV calling figure.
+
+## Large files
+
+`supp_fig/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv` is stored with Git LFS because of its size. Run `git lfs install` before cloning or pulling, otherwise the file is a pointer rather than data.

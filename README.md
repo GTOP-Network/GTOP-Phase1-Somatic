@@ -20,6 +20,15 @@ Codes for data processing and downstream analyses are available in the [analysis
 
 Input tables, plotting scripts and rendered panels for the main, extended and supplementary figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md).
 
+## Large files
+
+One input table (about 60 MB) is stored with [Git LFS](https://git-lfs.com). Install Git LFS before cloning; without it that file is checked out as a pointer file rather than as data.
+
+```bash
+git lfs install
+git clone https://github.com/GTOP-Network/GTOP-Phase1-Somatic.git
+```
+
 ## Data access
 
 Processed data and the GTOP data portal are described in the [GTOP repository](https://github.com/GTOP-Network/GTOP). If you have trouble accessing these data, please contact us to explore other options.
