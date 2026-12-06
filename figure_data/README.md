@@ -1,6 +1,6 @@
 # Figure Data
 
-Input tables, plotting scripts and rendered panels for the figures in the manuscript.
+Input tables and plotting scripts for the figures in the manuscript.
 
 ## Layout
 
@@ -31,13 +31,12 @@ Each figure directory follows the same layout:
 <figure>/
 ├── input/               # the data tables the panels are drawn from
 ├── scripts/             # the plotting code
-├── render/              # optional, vector and raster exports of multi-panel figures
-└── <panel>.pdf          # the rendered panel
+└── prepare/             # optional, code that prepares the input tables
 ```
 
 ## Running a figure script
 
-Run the scripts from inside their figure directory. Each script reads the tables in `input/` and writes its panel next to the scripts or into `render/`. The file names of the inputs match the panel names, so a panel can be traced back to its input table and script directly.
+Run the scripts from inside their figure directory. Each script reads the tables in `input/` and draws the corresponding panel. The file names of the inputs match the panel names, so a panel can be traced back to its input table and script directly.
 
 The two archives bundle the complete input data and plotting code for the mitochondrial figure and the mitochondrial SNV calling figure.
 

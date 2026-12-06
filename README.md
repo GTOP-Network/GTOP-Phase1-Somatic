@@ -7,7 +7,7 @@ GTOP (Genotype Tissues-Plasma Omics Project) is a long-read multi-omics resource
 ```
 GTOP-Phase1-Somatic/
 ├── analysis_pipeline/     # somatic analysis workflows
-├── figure_data/           # input tables, plotting scripts and rendered panels
+├── figure_data/           # input tables and plotting scripts
 ├── LICENSE
 └── README.md
 ```
@@ -18,7 +18,7 @@ Codes for data processing and downstream analyses are available in the [analysis
 
 ## Figure data
 
-Input tables, plotting scripts and rendered panels for the main, extended and supplementary figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md).
+Input tables and plotting scripts for the main, extended and supplementary figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md).
 
 ## Large files
 

@@ -22,6 +22,10 @@ config.sh
 config.local.sh
 *.local.sh
 
+# ---- rendered outputs (regenerated from input and scripts) ----
+*.pdf
+Rplots.pdf
+
 # ---- logs and temporary files ----
 *.log
 *.tmp
