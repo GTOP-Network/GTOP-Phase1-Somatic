@@ -1,137 +1,67 @@
-# GTOP Phase 1 Somatic Analysis Pipeline: Detailed Documentation
+# GTOP Phase 1 Somatic Analysis Pipeline
 
-This document describes the somatic data-processing and downstream-analysis workflows of GTOP Phase 1. For every stage it lists the principal inputs, the analytical procedure, the expected outputs and the planned entry point. Shared conventions (reference build, sample identifiers, directory layout) are defined in [../docs/CONVENTIONS.md](../docs/CONVENTIONS.md).
+Each workflow directory contains one entry script, named after the directory, together with the helper scripts it calls. Paths to inputs, references and outputs are set at the top of the entry script. The numbered workflows are run in order; the two unnumbered directories are standalone workflows.
 
-> **Status: scaffold.** Stage directories currently contain documentation and configuration templates. Scripts are added as each stage is implemented; the "Entry point" line of a stage names the file that will hold the runnable workflow.
+## 1. Genome assembly and assessment
 
-## 1. Data preparation
+**Input:** long-read and Hi-C reads for one sample, the reference genomes used for comparison, and the libraries used for completeness and flagging assessment.
 
-### Sample and metadata assembly
+**Workflow:** This workflow, located in `01_genome_assembly_and_assessment/`, builds a diploid assembly for the sample, corrects small errors, and assesses its continuity, completeness and accuracy against the references.
 
-**Input:** Donor and tissue metadata exported from the GTOP sample tracking system; specimen identifiers linking each tissue to its matched blood normal; sequencing batches and library preparation records.
+**Expected output:** one assembly per haplotype in FASTA format, together with assembly statistics, completeness reports and per-base assessment tracks.
 
-**Workflow:** This workflow, located in `00_data_preparation/`, builds the analysis-ready sample sheet used by every downstream stage: one row per sequenced library, with donor, tissue, sample type (tumour/normal/other), assay (LRS/SRS), BAM/CRAM path and reference build.
+## 2. Variant calling and filtering
 
-**Expected output:** A validated sample sheet (TSV) and a machine-readable metadata JSON, together with a report of identifier mismatches that must be resolved before calling.
+**Input:** aligned whole-genome sequencing data for the donor, the reference genomes, the panel resources used to exclude recurrent artefacts, and the sample list.
 
-### Alignment harmonisation and quality control
+**Workflow:** This workflow, located in `02_variant_calling_and_filtering/`, calls and filters SNVs, indels and structural variants, phases the calls, and applies panel-based filtering against a reference assembly panel. It is run once per reference build.
 
-**Input:** Per-library BAM/CRAM files aligned to the GTOP reference; the reference FASTA and its index; the callable-region BED.
+**Expected output:** filtered SNV/indel and structural-variant calls per reference, phased genotypes, and the summary statistics of the panel comparison.
 
-**Workflow:** This workflow, located in `00_data_preparation/`, checks read groups against the sample sheet, verifies reference contigs and alignment statistics, recomputes coverage in matched tissue/normal pairs, and flags libraries below the coverage and mapping-quality thresholds required for somatic calling.
+## 3. mCA calling
 
-**Expected output:** Harmonised BAM/CRAM files with corrected read groups, per-library QC tables, matched-pair coverage summaries and a pass/fail list consumed by the calling stage.
+**Input:** the aligned reads, the germline calls, phasing metadata for the samples in the run, and the cohort resources used for depth, copy-number and reference-bias correction.
 
-### Matched-pair definition
+**Workflow:** This workflow, located in `03_mCA_calling/`, phases the germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic copy-number alterations with the cohort priors.
 
-**Input:** The validated sample sheet and donor-level metadata.
+**Expected output:** phased genotype files, per-sample mCA calls with copy-number classification, and the event-level depth annotations used downstream.
 
-**Workflow:** This workflow, located in `00_data_preparation/`, pairs every tissue library with the donor's blood normal, resolves donors with multiple normal libraries, and writes the pair manifest used by the calling and filtering stages.
+## 4. Deleterious variant scoring
 
-**Expected output:** A pair manifest (TSV) with `donor_id`, `tissue_sample_id`, `normal_sample_id` and the input file paths for both members of the pair.
+**Input:** the unified mutation table and the coding annotation resources.
 
-## 2. Somatic variant calling
+**Workflow:** This workflow, located in `04_deleterious_variant_scoring/`, annotates coding consequences and protein-level predictions and labels high-confidence loss-of-function variants.
 
-### Long-read somatic calling
+**Expected output:** an annotated variant table with consequence, prediction scores and loss-of-function labels.
 
-**Input:** Matched tissue and blood-normal long-read alignments (PacBio HiFi), the reference FASTA, the callable-region BED and the pair manifest.
+## 5. Regulatory variant scoring
 
-**Workflow:** This workflow, located in `01_somatic_variant_calling/`, runs the long-read somatic caller(s) selected for the project on each matched pair, retains read-level support for candidate sites, and records the evidence required by the filtering stage.
+**Input:** the unified mutation table, the regulatory annotation resources, the tissue ontology mapping and the precomputed model scores.
 
-**Expected output:** Per-pair candidate somatic VCFs with read-support annotations, together with per-pair calling logs and summary counts.
+**Workflow:** This workflow, located in `05_regulatory_variant_scoring/`, prepares model inputs, collects per-variant regulatory predictions, annotates motif disruption and combines the predictions into a per-variant score.
 
-### Short-read somatic calling
+**Expected output:** per-variant regulatory scores, the combined score table and the annotation files behind the corresponding figures.
 
-**Input:** Matched tissue and blood-normal short-read alignments, the reference FASTA, the callable-region BED and the pair manifest.
+## 6. Selection inference
 
-**Workflow:** This workflow, located in `01_somatic_variant_calling/`, runs the short-read somatic caller(s) on the same matched pairs, applies the standard read-level filters, and produces calls that can be intersected with the long-read results.
+**Input:** the unified mutation table, the measured sequencing depths and the curated driver-gene catalogue.
 
-**Expected output:** Per-pair short-read somatic VCFs, per-pair summary statistics and a concordance table comparing long- and short-read candidates.
+**Workflow:** This workflow, located in `06_selection_inference/`, prepares per-sample inputs, fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
 
-### Consensus call set
+**Expected output:** per-sample selection estimates, model fits, summary tables and dN/dS results.
 
-**Input:** Candidate calls from the long-read and short-read workflows, plus per-pair coverage summaries.
+## Mitochondrial SNV calling
 
-**Workflow:** This workflow, located in `01_somatic_variant_calling/`, normalises and merges the candidate sets, annotates the evidence supporting each call, and produces the cohort-level consensus set.
+**Input:** a manifest listing one alignment file per sample with its donor, tissue and QC status, and the mitochondrial references used for calling.
 
-**Expected output:** A cohort-level somatic candidate VCF and a per-call evidence table listing caller support, read depth, variant allele fraction and pair identifiers.
+**Workflow:** This workflow, located in `mtSNV_calling/`, prepares mitochondrial alignments, calls somatic mtDNA SNVs, applies strand-bias and NUMT filters, and builds a consensus call set.
 
-## 3. Filtering and annotation
+**Expected output:** per-sample and cohort-level somatic mtDNA SNV calls with heteroplasmy estimates.
 
-### Artefact filtering
+## Somatic-age modelling
 
-**Input:** The cohort-level somatic candidate VCF, the per-call evidence table, panel-of-normals resources, and the alignment QC tables produced in stage 00.
+**Input:** the nuclear feature matrix, the candidate feature list, the per-tissue feature eligibility table and the mitochondrial coverage table.
 
-**Workflow:** This workflow, located in `02_filtering_annotation/`, removes calls explained by mapping artefacts, strand bias, read-position bias, low complexity or recurrent technical error, applies the panel-of-normals filter, and flags calls that remain sensitive to depth thresholds.
+**Workflow:** This workflow, located in `somatic_age_elastic_net/`, adjusts mitochondrial features for coverage, selects features per tissue, tunes and fits the elastic-net model with donor-level cross-validation, and evaluates the predictions.
 
-**Expected output:** A filtered somatic VCF with a per-call FILTER field and a filtering report summarising how many calls each criterion removed.
-
-### Functional annotation
-
-**Input:** The filtered somatic VCF, the VEP cache and the transcript annotation used by GTOP.
-
-**Workflow:** This workflow, located in `02_filtering_annotation/`, runs VEP with the GTOP transcript set, adds population allele frequencies, records the coding consequence and predicted impact of each call, and links calls to the genes and transcripts analysed downstream.
-
-**Expected output:** An annotated somatic VCF and a gene-level summary table of somatic events per sample and per tissue.
-
-## 4. Clonal architecture
-
-### Variant allele fraction modelling
-
-**Input:** The annotated somatic VCF with read counts, matched-pair purity and local copy-number estimates, and the coverage summaries from stage 00.
-
-**Workflow:** This workflow, located in `03_clonal_architecture/`, converts read counts into corrected variant allele fractions, fits mixture models to the per-sample VAF distribution, and assigns each call to a candidate clone or to the subclonal tail.
-
-**Expected output:** Per-call corrected VAFs and clone assignments, plus per-sample VAF histograms and model-fit diagnostics.
-
-### Clone reconstruction
-
-**Input:** Clone assignments and VAF estimates from the modelling step, together with the phylogenetic constraints implied by shared variants.
-
-**Workflow:** This workflow, located in `03_clonal_architecture/`, builds per-donor clone trees, checks tree topology against the observed VAF ordering, and summarises how clone structure varies across tissues of the same donor.
-
-**Expected output:** Per-donor clone trees in a machine-readable format, clone-level summary tables and figures for the manuscript.
-
-## 5. Mutational signatures
-
-### Signature extraction
-
-**Input:** The filtered somatic VCF restricted to high-confidence calls, the reference genome for trinucleotide context, and the sample metadata.
-
-**Workflow:** This workflow, located in `04_mutational_signatures/`, builds the SBS and ID matrices for each tissue and donor, extracts de novo signatures with the selected tool, and matches the extracted signatures to the reference catalogue.
-
-**Expected output:** Per-sample mutational matrices, extracted signature exposures and a table of cosine similarities to known signatures.
-
-### Tissue comparison
-
-**Input:** Signature exposures, donor and tissue metadata, and, where available, donor age.
-
-**Workflow:** This workflow, located in `04_mutational_signatures/`, compares signature composition across tissues and donors, tests for tissue-specific enrichment, and correlates exposures with donor-level covariates.
-
-**Expected output:** Tissue-level signature composition tables, enrichment statistics and the data behind the corresponding manuscript panels.
-
-## 6. Somatic xQTL
-
-### Phenotype and genotype preparation
-
-**Input:** Somatic calls from stage 03, gene- and transcript-level expression phenotypes from the GTOP pipelines, covariates and the matched germline genotypes.
-
-**Workflow:** This workflow, located in `05_somatic_xqtl/`, encodes somatic status per gene and sample, aligns phenotypes with genotypes and covariates, and produces the input tables required by the association model.
-
-**Expected output:** Association-ready phenotype, genotype and covariate files, together with a QC table of sample overlap.
-
-### Association testing
-
-**Input:** The association-ready inputs and the model specification documented in the stage README.
-
-**Workflow:** This workflow, located in `05_somatic_xqtl/`, fits the somatic association model, applies the project-wide multiple-testing correction, and reports effect sizes with confidence intervals.
-
-**Expected output:** Association summary statistics, a significance table and the candidate gene list carried into the integration analysis.
-
-## 7. Integration and figures
-
-**Input:** Outputs of stages 02-06 and the germline results from the companion GTOP repository.
-
-**Workflow:** The integration notebooks and scripts assemble the somatic results into the tables and panels reported in the manuscript. Figure code lives in [../figure_generation/](../figure_generation/).
-
-**Expected output:** Final analysis tables and manuscript figures.
+**Expected output:** selected features, out-of-fold and donor-level predictions, per-tissue performance tables and the fitted models.
