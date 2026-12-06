@@ -1,0 +1,153 @@
+pathway,database,official_id,official_category,major_category,major_rank,n_tissues_significant,n_tissue_up,n_tissue_down
+REACTOME_CELL_CYCLE,REACTOME,R-HSA-1640170,Cell Cycle,Cell cycle and proliferation,1,6,6,0
+REACTOME_CELL_CYCLE_MITOTIC,REACTOME,R-HSA-69278,Cell Cycle,Cell cycle and proliferation,1,6,6,0
+HALLMARK_E2F_TARGETS,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Cell cycle and proliferation,1,5,4,1
+HALLMARK_G2M_CHECKPOINT,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Cell cycle and proliferation,1,5,5,0
+HALLMARK_MYC_TARGETS_V1,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Cell cycle and proliferation,1,4,1,3
+REACTOME_APC_C_CDH1_MEDIATED_DEGRADATION_OF_CDC20_AND_OTHER_APC_C_CDH1_TARGETED_PROTEINS_IN_LATE_MITOSIS_EARLY_G1,REACTOME,R-HSA-174178,Cell Cycle,Cell cycle and proliferation,1,4,1,3
+REACTOME_APC_C_MEDIATED_DEGRADATION_OF_CELL_CYCLE_PROTEINS,REACTOME,R-HSA-174143,Cell Cycle,Cell cycle and proliferation,1,4,2,2
+REACTOME_CHROMOSOME_MAINTENANCE,REACTOME,R-HSA-73886,Cell Cycle,Cell cycle and proliferation,1,4,1,3
+REACTOME_DEPOSITION_OF_NEW_CENPA_CONTAINING_NUCLEOSOMES_AT_THE_CENTROMERE,REACTOME,R-HSA-606279,Cell Cycle,Cell cycle and proliferation,1,4,1,3
+REACTOME_MITOTIC_METAPHASE_AND_ANAPHASE,REACTOME,R-HSA-2555396,Cell Cycle,Cell cycle and proliferation,1,4,2,2
+REACTOME_MITOTIC_SPINDLE_CHECKPOINT,REACTOME,R-HSA-69618,Cell Cycle,Cell cycle and proliferation,1,4,3,1
+REACTOME_THE_ROLE_OF_GTSE1_IN_G2_M_PROGRESSION_AFTER_G2_CHECKPOINT,REACTOME,R-HSA-8852276,Cell Cycle,Cell cycle and proliferation,1,4,1,3
+KEGG_CELL_CYCLE,KEGG,hsa04110,Cellular Processes > Cell growth and death > Cell cycle,Cell cycle and proliferation,1,3,3,0
+REACTOME_M_PHASE,REACTOME,R-HSA-68886,Cell Cycle,Cell cycle and proliferation,1,3,2,1
+REACTOME_STABILIZATION_OF_P53,REACTOME,R-HSA-69541,Cell Cycle,Cell cycle and proliferation,1,3,1,2
+REACTOME_TELOMERE_MAINTENANCE,REACTOME,R-HSA-157579,Cell Cycle,Cell cycle and proliferation,1,3,1,2
+REACTOME_CELL_CYCLE_CHECKPOINTS,REACTOME,R-HSA-69620,Cell Cycle,Cell cycle and proliferation,1,2,2,0
+REACTOME_G2_M_CHECKPOINTS,REACTOME,R-HSA-69481,Cell Cycle,Cell cycle and proliferation,1,2,2,0
+REACTOME_MITOTIC_G2_G2_M_PHASES,REACTOME,R-HSA-453274,Cell Cycle,Cell cycle and proliferation,1,2,1,1
+REACTOME_MITOTIC_PROMETAPHASE,REACTOME,R-HSA-68877,Cell Cycle,Cell cycle and proliferation,1,2,2,0
+REACTOME_RESOLUTION_OF_SISTER_CHROMATID_COHESION,REACTOME,R-HSA-2500257,Cell Cycle,Cell cycle and proliferation,1,2,2,0
+REACTOME_SCF_SKP2_MEDIATED_DEGRADATION_OF_P27_P21,REACTOME,R-HSA-187577,Cell Cycle,Cell cycle and proliferation,1,2,1,1
+REACTOME_SEPARATION_OF_SISTER_CHROMATIDS,REACTOME,R-HSA-2467813,Cell Cycle,Cell cycle and proliferation,1,2,2,0
+REACTOME_S_PHASE,REACTOME,R-HSA-69242,Cell Cycle,Cell cycle and proliferation,1,2,1,1
+REACTOME_ACTIVATION_OF_ATR_IN_RESPONSE_TO_REPLICATION_STRESS,REACTOME,R-HSA-176187,Cell Cycle,Cell cycle and proliferation,1,1,1,0
+REACTOME_EXTENSION_OF_TELOMERES,REACTOME,R-HSA-180786,Cell Cycle,Cell cycle and proliferation,1,1,0,1
+REACTOME_TELOMERE_C_STRAND_LAGGING_STRAND_SYNTHESIS,REACTOME,R-HSA-174417,Cell Cycle,Cell cycle and proliferation,1,1,1,0
+REACTOME_CYCLIN_A_CDK2_ASSOCIATED_EVENTS_AT_S_PHASE_ENTRY,REACTOME,R-HSA-69656,Cell Cycle,Cell cycle and proliferation,1,0,0,0
+REACTOME_G1_S_DNA_DAMAGE_CHECKPOINTS,REACTOME,R-HSA-69615,Cell Cycle,Cell cycle and proliferation,1,0,0,0
+REACTOME_MITOTIC_G1_PHASE_AND_G1_S_TRANSITION,REACTOME,R-HSA-453279,Cell Cycle,Cell cycle and proliferation,1,0,0,0
+HALLMARK_MTORC1_SIGNALING,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Signal transduction,2,5,5,0
+HALLMARK_ESTROGEN_RESPONSE_EARLY,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Signal transduction,2,4,4,0
+KEGG_PPAR_SIGNALING_PATHWAY,KEGG,hsa03320,Organismal Systems > Endocrine system > PPAR signaling pathway,Signal transduction,2,3,1,2
+REACTOME_DEGRADATION_OF_AXIN,REACTOME,R-HSA-4641257,Signal Transduction,Signal transduction,2,3,1,2
+REACTOME_DEGRADATION_OF_DVL,REACTOME,R-HSA-4641258,Signal Transduction,Signal transduction,2,3,1,2
+REACTOME_NEGATIVE_REGULATION_OF_NOTCH4_SIGNALING,REACTOME,R-HSA-9604323,Signal Transduction,Signal transduction,2,3,1,2
+REACTOME_RHO_GTPASE_EFFECTORS,REACTOME,R-HSA-195258,Signal Transduction,Signal transduction,2,3,1,2
+REACTOME_CDC42_GTPASE_CYCLE,REACTOME,R-HSA-9013148,Signal Transduction,Signal transduction,2,2,2,0
+REACTOME_DEGRADATION_OF_GLI1_BY_THE_PROTEASOME,REACTOME,R-HSA-5610780,Signal Transduction,Signal transduction,2,2,1,1
+REACTOME_REGULATION_OF_PTEN_STABILITY_AND_ACTIVITY,REACTOME,R-HSA-8948751,Signal Transduction,Signal transduction,2,2,0,2
+REACTOME_REGULATION_OF_RAS_BY_GAPS,REACTOME,R-HSA-5658442,Signal Transduction,Signal transduction,2,2,1,1
+REACTOME_RHO_GTPASES_ACTIVATE_FORMINS,REACTOME,R-HSA-5663220,Signal Transduction,Signal transduction,2,2,2,0
+KEGG_ADIPOCYTOKINE_SIGNALING_PATHWAY,KEGG,hsa04920,Organismal Systems > Endocrine system > Adipocytokine signaling pathway,Signal transduction,2,1,1,0
+KEGG_JAK_STAT_SIGNALING_PATHWAY,KEGG,hsa04630,Environmental Information Processing > Signal transduction > JAK-STAT signaling pathway,Signal transduction,2,1,1,0
+REACTOME_ASYMMETRIC_LOCALIZATION_OF_PCP_PROTEINS,REACTOME,R-HSA-4608870,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_G_ALPHA_Z_SIGNALLING_EVENTS,REACTOME,R-HSA-418597,Signal Transduction,Signal transduction,2,1,1,0
+REACTOME_HEDGEHOG_LIGAND_BIOGENESIS,REACTOME,R-HSA-5358346,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_NEGATIVE_REGULATION_OF_THE_PI3K_AKT_NETWORK,REACTOME,R-HSA-199418,Signal Transduction,Signal transduction,2,1,1,0
+REACTOME_NR1H2_AND_NR1H3_MEDIATED_SIGNALING,REACTOME,R-HSA-9024446,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_NR1H3_NR1H2_REGULATE_GENE_EXPRESSION_LINKED_TO_CHOLESTEROL_TRANSPORT_AND_EFFLUX,REACTOME,R-HSA-9029569,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_PCP_CE_PATHWAY,REACTOME,R-HSA-4086400,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_RHOA_GTPASE_CYCLE,REACTOME,R-HSA-8980692,Signal Transduction,Signal transduction,2,1,1,0
+REACTOME_SIGNALING_BY_ERYTHROPOIETIN,REACTOME,R-HSA-9006335,Signal Transduction,Signal transduction,2,1,1,0
+REACTOME_SIGNALING_BY_NOTCH4,REACTOME,R-HSA-9013694,Signal Transduction,Signal transduction,2,1,0,1
+REACTOME_SIGNALING_BY_SCF_KIT,REACTOME,R-HSA-1433557,Signal Transduction,Signal transduction,2,1,1,0
+KEGG_PHOSPHATIDYLINOSITOL_SIGNALING_SYSTEM,KEGG,hsa04070,Environmental Information Processing > Signal transduction > Phosphatidylinositol signaling system,Signal transduction,2,0,0,0
+REACTOME_BETA_CATENIN_INDEPENDENT_WNT_SIGNALING,REACTOME,R-HSA-3858494,Signal Transduction,Signal transduction,2,0,0,0
+REACTOME_FGFR2_ALTERNATIVE_SPLICING,REACTOME,R-HSA-6803529,Signal Transduction,Signal transduction,2,0,0,0
+REACTOME_NUCLEAR_SIGNALING_BY_ERBB4,REACTOME,R-HSA-1251985,Signal Transduction,Signal transduction,2,0,0,0
+REACTOME_SIGNALING_BY_ERBB4,REACTOME,R-HSA-1236394,Signal Transduction,Signal transduction,2,0,0,0
+REACTOME_DNA_REPAIR,REACTOME,R-HSA-73894,DNA Repair,"DNA replication, repair and chromatin",3,5,2,3
+REACTOME_DNA_REPLICATION_PRE_INITIATION,REACTOME,R-HSA-69002,DNA Replication,"DNA replication, repair and chromatin",3,4,1,3
+REACTOME_BASE_EXCISION_REPAIR,REACTOME,R-HSA-73884,DNA Repair,"DNA replication, repair and chromatin",3,3,1,2
+REACTOME_DNA_REPLICATION,REACTOME,R-HSA-69306,DNA Replication,"DNA replication, repair and chromatin",3,3,1,2
+REACTOME_DUAL_INCISION_IN_TC_NER,REACTOME,R-HSA-6782135,DNA Repair,"DNA replication, repair and chromatin",3,3,0,3
+REACTOME_GLOBAL_GENOME_NUCLEOTIDE_EXCISION_REPAIR_GG_NER,REACTOME,R-HSA-5696399,DNA Repair,"DNA replication, repair and chromatin",3,3,0,3
+REACTOME_NUCLEOTIDE_EXCISION_REPAIR,REACTOME,R-HSA-5696398,DNA Repair,"DNA replication, repair and chromatin",3,3,0,3
+REACTOME_ORC1_REMOVAL_FROM_CHROMATIN,REACTOME,R-HSA-68949,Cell Cycle; DNA Replication,"DNA replication, repair and chromatin",3,3,1,2
+REACTOME_SWITCHING_OF_ORIGINS_TO_A_POST_REPLICATIVE_STATE,REACTOME,R-HSA-69052,Cell Cycle; DNA Replication,"DNA replication, repair and chromatin",3,3,1,2
+REACTOME_SYNTHESIS_OF_DNA,REACTOME,R-HSA-69239,Cell Cycle; DNA Replication,"DNA replication, repair and chromatin",3,3,1,2
+REACTOME_TRANSCRIPTION_COUPLED_NUCLEOTIDE_EXCISION_REPAIR_TC_NER,REACTOME,R-HSA-6781827,DNA Repair,"DNA replication, repair and chromatin",3,3,0,3
+REACTOME_FORMATION_OF_TC_NER_PRE_INCISION_COMPLEX,REACTOME,R-HSA-6781823,DNA Repair,"DNA replication, repair and chromatin",3,2,0,2
+REACTOME_HOMOLOGY_DIRECTED_REPAIR,REACTOME,R-HSA-5693538,DNA Repair,"DNA replication, repair and chromatin",3,2,1,1
+KEGG_DNA_REPLICATION,KEGG,hsa03030,Genetic Information Processing > Replication and repair > DNA replication,"DNA replication, repair and chromatin",3,1,1,0
+KEGG_MISMATCH_REPAIR,KEGG,hsa03430,Genetic Information Processing > Replication and repair > Mismatch repair,"DNA replication, repair and chromatin",3,1,0,1
+REACTOME_ACTIVATION_OF_THE_PRE_REPLICATIVE_COMPLEX,REACTOME,R-HSA-68962,Cell Cycle; DNA Replication,"DNA replication, repair and chromatin",3,1,1,0
+REACTOME_DNA_DOUBLE_STRAND_BREAK_REPAIR,REACTOME,R-HSA-5693532,DNA Repair,"DNA replication, repair and chromatin",3,1,0,1
+REACTOME_DNA_STRAND_ELONGATION,REACTOME,R-HSA-69190,Cell Cycle; DNA Replication,"DNA replication, repair and chromatin",3,1,1,0
+REACTOME_HDMS_DEMETHYLATE_HISTONES,REACTOME,R-HSA-3214842,Chromatin organization,"DNA replication, repair and chromatin",3,1,1,0
+REACTOME_PROCESSING_OF_DNA_DOUBLE_STRAND_BREAK_ENDS,REACTOME,R-HSA-5693607,DNA Repair,"DNA replication, repair and chromatin",3,1,0,1
+REACTOME_RESOLUTION_OF_ABASIC_SITES_AP_SITES,REACTOME,R-HSA-73933,DNA Repair,"DNA replication, repair and chromatin",3,1,0,1
+REACTOME_DUAL_INCISION_IN_GG_NER,REACTOME,R-HSA-5696400,DNA Repair,"DNA replication, repair and chromatin",3,0,0,0
+REACTOME_RESOLUTION_OF_AP_SITES_VIA_THE_MULTIPLE_NUCLEOTIDE_PATCH_REPLACEMENT_PATHWAY,REACTOME,R-HSA-110373,DNA Repair,"DNA replication, repair and chromatin",3,0,0,0
+HALLMARK_INTERFERON_GAMMA_RESPONSE,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Immune and inflammatory response,4,6,4,2
+HALLMARK_TNFA_SIGNALING_VIA_NFKB,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Immune and inflammatory response,4,6,6,0
+HALLMARK_IL6_JAK_STAT3_SIGNALING,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Immune and inflammatory response,4,5,4,1
+HALLMARK_INTERFERON_ALPHA_RESPONSE,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Immune and inflammatory response,4,4,1,3
+REACTOME_CROSS_PRESENTATION_OF_SOLUBLE_EXOGENOUS_ANTIGENS_ENDOSOMES,REACTOME,R-HSA-1236978,Immune System,Immune and inflammatory response,4,4,1,3
+REACTOME_INTERLEUKIN_10_SIGNALING,REACTOME,R-HSA-6783783,Immune System,Immune and inflammatory response,4,4,3,1
+REACTOME_INTERLEUKIN_3_INTERLEUKIN_5_AND_GM_CSF_SIGNALING,REACTOME,R-HSA-512988,Immune System,Immune and inflammatory response,4,3,2,1
+REACTOME_INTERLEUKIN_7_SIGNALING,REACTOME,R-HSA-1266695,Immune System,Immune and inflammatory response,4,3,1,2
+REACTOME_TNFR2_NON_CANONICAL_NF_KB_PATHWAY,REACTOME,R-HSA-5668541,Immune System,Immune and inflammatory response,4,3,1,2
+REACTOME_DECTIN_1_MEDIATED_NONCANONICAL_NF_KB_SIGNALING,REACTOME,R-HSA-5607761,Immune System,Immune and inflammatory response,4,2,0,2
+REACTOME_FCERI_MEDIATED_NF_KB_ACTIVATION,REACTOME,R-HSA-2871837,Immune System,Immune and inflammatory response,4,2,1,1
+REACTOME_INTERLEUKIN_2_FAMILY_SIGNALING,REACTOME,R-HSA-451927,Immune System,Immune and inflammatory response,4,2,1,1
+REACTOME_MHC_CLASS_II_ANTIGEN_PRESENTATION,REACTOME,R-HSA-2132295,Immune System,Immune and inflammatory response,4,2,1,1
+REACTOME_DOWNSTREAM_SIGNALING_EVENTS_OF_B_CELL_RECEPTOR_BCR,REACTOME,R-HSA-1168372,Immune System,Immune and inflammatory response,4,1,1,0
+REACTOME_FLT3_SIGNALING,REACTOME,R-HSA-9607240,Immune System,Immune and inflammatory response,4,1,1,0
+REACTOME_GROWTH_HORMONE_RECEPTOR_SIGNALING,REACTOME,R-HSA-982772,Immune System,Immune and inflammatory response,4,1,1,0
+REACTOME_TCR_SIGNALING,REACTOME,R-HSA-202403,Immune System,Immune and inflammatory response,4,1,1,0
+REACTOME_METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES,REACTOME,R-HSA-71291,Metabolism,Metabolism,5,7,1,6
+HALLMARK_OXIDATIVE_PHOSPHORYLATION,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Metabolism,5,4,1,3
+REACTOME_BIOLOGICAL_OXIDATIONS,REACTOME,R-HSA-211859,Metabolism,Metabolism,5,3,0,3
+REACTOME_METABOLISM_OF_POLYAMINES,REACTOME,R-HSA-351202,Metabolism,Metabolism,5,3,1,2
+REACTOME_REGULATION_OF_LIPID_METABOLISM_BY_PPARALPHA,REACTOME,R-HSA-400206,Metabolism,Metabolism,5,3,3,0
+KEGG_OXIDATIVE_PHOSPHORYLATION,KEGG,hsa00190,Metabolism > Energy metabolism > Oxidative phosphorylation,Metabolism,5,2,0,2
+REACTOME_COMPLEX_I_BIOGENESIS,REACTOME,R-HSA-6799198,Metabolism,Metabolism,5,2,0,2
+REACTOME_METABOLISM_OF_LIPIDS,REACTOME,R-HSA-556833,Metabolism,Metabolism,5,2,1,1
+REACTOME_RESPIRATORY_ELECTRON_TRANSPORT,REACTOME,R-HSA-611105,Metabolism,Metabolism,5,2,0,2
+KEGG_PROPANOATE_METABOLISM,KEGG,hsa00640,Metabolism > Carbohydrate metabolism > Propanoate metabolism,Metabolism,5,1,1,0
+KEGG_INOSITOL_PHOSPHATE_METABOLISM,KEGG,hsa00562,Metabolism > Carbohydrate metabolism > Inositol phosphate metabolism,Metabolism,5,0,0,0
+REACTOME_PHASE_I_FUNCTIONALIZATION_OF_COMPOUNDS,REACTOME,R-HSA-211945,Metabolism,Metabolism,5,0,0,0
+REACTOME_TRANSLATION,REACTOME,R-HSA-72766,Metabolism of proteins,Translation and protein homeostasis,6,8,2,6
+REACTOME_PROCESSING_OF_CAPPED_INTRON_CONTAINING_PRE_MRNA,REACTOME,R-HSA-72203,Metabolism of RNA,Translation and protein homeostasis,6,7,4,3
+REACTOME_METABOLISM_OF_RNA,REACTOME,R-HSA-8953854,Metabolism of RNA,Translation and protein homeostasis,6,6,6,0
+REACTOME_MRNA_SPLICING,REACTOME,R-HSA-72172,Metabolism of RNA,Translation and protein homeostasis,6,5,2,3
+REACTOME_MITOCHONDRIAL_TRANSLATION,REACTOME,R-HSA-5368287,Metabolism of proteins,Translation and protein homeostasis,6,4,0,4
+KEGG_PROTEASOME,KEGG,hsa03050,"Genetic Information Processing > Folding, sorting and degradation > Proteasome",Translation and protein homeostasis,6,3,1,2
+REACTOME_AUF1_HNRNP_D0_BINDS_AND_DESTABILIZES_MRNA,REACTOME,R-HSA-450408,Metabolism of RNA,Translation and protein homeostasis,6,2,1,1
+REACTOME_COOPERATION_OF_PREFOLDIN_AND_TRIC_CCT_IN_ACTIN_AND_TUBULIN_FOLDING,REACTOME,R-HSA-389958,Metabolism of proteins,Translation and protein homeostasis,6,1,0,1
+REACTOME_UCH_PROTEINASES,REACTOME,R-HSA-5689603,Metabolism of proteins,Translation and protein homeostasis,6,1,0,1
+REACTOME_OVARIAN_TUMOR_DOMAIN_PROTEASES,REACTOME,R-HSA-5689896,Metabolism of proteins,Translation and protein homeostasis,6,0,0,0
+REACTOME_REGULATION_OF_MRNA_STABILITY_BY_PROTEINS_THAT_BIND_AU_RICH_ELEMENTS,REACTOME,R-HSA-450531,Metabolism of RNA,Translation and protein homeostasis,6,0,0,0
+REACTOME_HIV_INFECTION,REACTOME,R-HSA-162906,Disease,Disease-associated,7,3,1,2
+REACTOME_HOST_INTERACTIONS_OF_HIV_FACTORS,REACTOME,R-HSA-162909,Disease,Disease-associated,7,3,1,2
+REACTOME_HIV_TRANSCRIPTION_INITIATION,REACTOME,R-HSA-167161,Disease,Disease-associated,7,2,0,2
+KEGG_PARKINSONS_DISEASE,KEGG,hsa05012,Human Diseases > Neurodegenerative disease > Parkinson disease,Disease-associated,7,1,0,1
+REACTOME_ABC_TRANSPORTER_DISORDERS,REACTOME,R-HSA-5619084,Disease,Disease-associated,7,1,0,1
+REACTOME_PI3K_AKT_SIGNALING_IN_CANCER,REACTOME,R-HSA-2219528,Disease,Disease-associated,7,1,1,0
+REACTOME_SIGNALING_BY_KIT_IN_DISEASE,REACTOME,R-HSA-9669938,Disease,Disease-associated,7,1,1,0
+KEGG_ACUTE_MYELOID_LEUKEMIA,KEGG,hsa05221,Human Diseases > Cancer: specific types > Acute myeloid leukemia,Disease-associated,7,0,0,0
+REACTOME_CONSTITUTIVE_SIGNALING_BY_AKT1_E17K_IN_CANCER,REACTOME,R-HSA-5674400,Disease,Disease-associated,7,0,0,0
+HALLMARK_COAGULATION,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Other cellular processes,8,4,2,2
+KEGG_LYSOSOME,KEGG,hsa04142,Cellular Processes > Transport and catabolism > Lysosome biogenesis,Other cellular processes,8,3,1,2
+REACTOME_CIRCADIAN_CLOCK,REACTOME,R-HSA-9909396,Circadian clock,Other cellular processes,8,3,3,0
+REACTOME_KINESINS,REACTOME,R-HSA-983189,Hemostasis,Other cellular processes,8,3,1,2
+REACTOME_GOLGI_TO_ER_RETROGRADE_TRANSPORT,REACTOME,R-HSA-8856688,Vesicle-mediated transport,Other cellular processes,8,1,1,0
+HALLMARK_SPERMATOGENESIS,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Other cellular processes,8,0,0,0
+REACTOME_ABC_FAMILY_PROTEINS_MEDIATED_TRANSPORT,REACTOME,R-HSA-382556,Transport of small molecules,Other cellular processes,8,0,0,0
+HALLMARK_HYPOXIA,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Cellular stress and homeostasis,9,3,3,0
+HALLMARK_P53_PATHWAY,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Cellular stress and homeostasis,9,2,2,0
+REACTOME_CELLULAR_RESPONSE_TO_HYPOXIA,REACTOME,R-HSA-1234174,Cellular responses to stimuli,Cellular stress and homeostasis,9,2,1,1
+REACTOME_HEME_SIGNALING,REACTOME,R-HSA-9707616,Cellular responses to stimuli,Cellular stress and homeostasis,9,2,2,0
+REACTOME_REGULATION_OF_HMOX1_EXPRESSION_AND_ACTIVITY,REACTOME,R-HSA-9707587,Cellular responses to stimuli,Cellular stress and homeostasis,9,0,0,0
+REACTOME_REGULATION_OF_EXPRESSION_OF_SLITS_AND_ROBOS,REACTOME,R-HSA-9010553,Developmental Biology,Development and ECM,10,8,2,6
+REACTOME_SIGNALING_BY_ROBO_RECEPTORS,REACTOME,R-HSA-376176,Developmental Biology,Development and ECM,10,8,2,6
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION,HALLMARK,,"Not applicable (Hallmark, no KEGG/Reactome hierarchy)",Development and ECM,10,4,2,2
+REACTOME_TRANSCRIPTIONAL_REGULATION_OF_WHITE_ADIPOCYTE_DIFFERENTIATION,REACTOME,R-HSA-381340,Developmental Biology,Development and ECM,10,1,1,0
+REACTOME_RUNX1_REGULATES_TRANSCRIPTION_OF_GENES_INVOLVED_IN_DIFFERENTIATION_OF_HSCS,REACTOME,R-HSA-8939236,Gene expression (Transcription),Transcription and gene regulation,11,5,1,4
+REACTOME_REGULATION_OF_RUNX3_EXPRESSION_AND_ACTIVITY,REACTOME,R-HSA-8941858,Gene expression (Transcription),Transcription and gene regulation,11,2,1,1
+REACTOME_REGULATION_OF_RUNX2_EXPRESSION_AND_ACTIVITY,REACTOME,R-HSA-8939902,Gene expression (Transcription),Transcription and gene regulation,11,1,1,0
+REACTOME_TRANSCRIPTIONAL_REGULATION_BY_RUNX2,REACTOME,R-HSA-8878166,Gene expression (Transcription),Transcription and gene regulation,11,0,0,0

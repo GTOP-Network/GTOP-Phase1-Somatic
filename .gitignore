@@ -1,15 +1,16 @@
-# ---- data (never commit) ----
-data/
-input/
-output/
-results/
+# ---- analysis run artifacts (repository root only) ----
+/data/
+/input/
+/output/
+/results/
+/logs/
+/tmp/
+
+# ---- large sequencing products ----
 *.bam
 *.bai
 *.cram
 *.crai
-*.vcf
-*.vcf.gz
-*.vcf.gz.tbi
 *.fastq
 *.fastq.gz
 *.fq.gz
@@ -22,22 +23,17 @@ config.local.sh
 *.local.sh
 
 # ---- logs and temporary files ----
-logs/
 *.log
-*.out
-*.err
 *.tmp
 *.swp
 
 # ---- tool caches ----
 .nextflow/
-snakemake/.snakemake/
+.snakemake/
 .cache/
 __pycache__/
 *.pyc
 .Rhistory
-.RData
-.Rproj.user
 
 # ---- OS / editor ----
 .DS_Store
