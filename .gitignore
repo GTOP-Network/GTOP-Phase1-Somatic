@@ -1,0 +1,46 @@
+# ---- data (never commit) ----
+data/
+input/
+output/
+results/
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf
+*.vcf.gz
+*.vcf.gz.tbi
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bw
+*.bigwig
+
+# ---- per-user configuration ----
+config.sh
+config.local.sh
+*.local.sh
+
+# ---- logs and temporary files ----
+logs/
+*.log
+*.out
+*.err
+*.tmp
+*.swp
+
+# ---- tool caches ----
+.nextflow/
+snakemake/.snakemake/
+.cache/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
