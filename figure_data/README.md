@@ -6,9 +6,15 @@ Input tables, plotting scripts and rendered panels for the figures in the manusc
 
 ```
 figure_data/
-├── main_fig/            # Figure1, Figure2, Figure3
-├── Ext_fig/             # Extended_Figure1, 2, 3 and 8
-├── supp_fig/            # Supp_Figure_1 ... Supp_Figure_23
+├── Figure_1/                 # main figures
+├── Figure_2/
+├── Figure_3/
+├── Extended_Figures/         # Extended_Figure_1, 2, 3 and 8
+│   ├── Extended_Figure_1/
+│   ├── Extended_Figure_2/
+│   ├── Extended_Figure_3/
+│   └── Extended_Figure_8/
+├── Supp_Figures/             # Supp_Figure_1 ... Supp_Figure_23
 ├── mtDNA_figure_GitHub.zip
 ├── mtSNV_calling_GitHub.zip
 └── path
@@ -32,4 +38,4 @@ The two archives bundle the complete input data and plotting code for the mitoch
 
 ## Large files
 
-`supp_fig/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv` is stored with Git LFS because of its size. Run `git lfs install` before cloning or pulling, otherwise the file is a pointer rather than data.
+`Supp_Figures/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv` is stored with Git LFS because of its size. Run `git lfs install` before cloning or pulling, otherwise the file is a pointer rather than data.

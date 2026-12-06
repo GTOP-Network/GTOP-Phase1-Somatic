@@ -4,4 +4,4 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 *.json text eol=lf
-figure_data/supp_fig/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv filter=lfs diff=lfs merge=lfs -text
+figure_data/Supp_Figures/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv filter=lfs diff=lfs merge=lfs -text
