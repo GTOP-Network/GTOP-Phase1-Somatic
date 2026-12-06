@@ -1,9 +1,10 @@
+suppressPackageStartupMessages(library(ggplot2))
 
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
-suppressPackageStartupMessages(library(ggplot2))
-
 load(file.path(figure_dir, "input", "Suppl_Figure_3a.RData"))
+
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 
 p_vaf <- ggplot(vaf, aes(x = 1, y = value, group = 1)) +
   geom_violin(fill = "#B3B3B3", colour = "#B3B3B3", alpha = 0.8,
@@ -17,9 +18,9 @@ p_vaf <- ggplot(vaf, aes(x = 1, y = value, group = 1)) +
         plot.margin = margin(5, 5, 5, 5))
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p_vaf
-pdf(file.path(figure_dir, "Suppl_Figure_3a.pdf"), width = 6, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_3a.pdf"), width=6, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_3a.pdf\n")
+cat("[wrote] Suppl_Figure_3a.pdf\n")

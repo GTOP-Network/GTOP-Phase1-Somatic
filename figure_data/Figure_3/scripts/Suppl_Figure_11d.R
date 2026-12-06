@@ -57,9 +57,9 @@ for (i in seq_along(sample_labels)) {
 suppl_figure_11d <- wrap_plots(spectrum_plots, ncol = 1)
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- suppl_figure_11d
-pdf(file.path(figure_dir, "Suppl_Figure_11d.pdf"), width = 7, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_11d.pdf"), width=7, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_11d.pdf\n")
+cat("[wrote] Suppl_Figure_11d.pdf\n")

@@ -106,9 +106,9 @@ figure_3a <- wrap_plots(panels, ncol = 1,
   theme(legend.position = "right")
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- figure_3a
-pdf(file.path(figure_dir, "Figure_3a.pdf"), width = 12, height = 8)
+pdf(file.path(figure_dir, "Figure_3a.pdf"), width=12, height=8)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_3a.pdf\n")
+cat("[wrote] Figure_3a.pdf\n")

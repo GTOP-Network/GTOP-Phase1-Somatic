@@ -35,9 +35,9 @@ figure_3b <- ggplot(
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- figure_3b
-pdf(file.path(figure_dir, "Figure_3b.pdf"), width = 8, height = 5)
+pdf(file.path(figure_dir, "Figure_3b.pdf"), width=8, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_3b.pdf\n")
+cat("[wrote] Figure_3b.pdf\n")

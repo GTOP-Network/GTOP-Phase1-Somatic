@@ -39,9 +39,6 @@ plot_spectrum <- function(x, title) {
 
 n <- length(representatives)
 cols <- min(2L, n)
-
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
-pdf(file.path(figure_dir, "Extended_Figure_4.pdf"), width = 10, height = 6)
 grid.newpage()
 pushViewport(viewport(layout = grid.layout(ceiling(n / cols), cols)))
 for (i in seq_len(n)) {
@@ -52,5 +49,3 @@ for (i in seq_len(n)) {
   popViewport()
 }
 popViewport()
-dev.off()
-cat("[wrote] out/Extended_Figure_4.pdf\n")

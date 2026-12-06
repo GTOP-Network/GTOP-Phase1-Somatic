@@ -7,6 +7,9 @@ suppressPackageStartupMessages({
     library(data.table)
     library(ggplot2)
 })
+
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))

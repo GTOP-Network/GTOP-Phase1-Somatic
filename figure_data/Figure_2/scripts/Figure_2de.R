@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Figure_2de.RData")
+load(file.path(figure_dir, "input", "Figure_2de.RData"))
 
 # Figure 2d: Individual VAF observations by tissue-sharing fraction
 sharing_plot_title <- paste0("p = ", format(vaf_sharing_model_p, scientific = TRUE, digits = 3))
@@ -45,9 +45,9 @@ p <- p_vaf_sharing + p_germ_layer +
   plot_layout(ncol = 2, widths = c(3.5, 2.5))
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Figure_2de.pdf"), width = 9, height = 4)
+pdf(file.path(figure_dir, "Figure_2de.pdf"), width=9, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_2de.pdf\n")
+cat("[wrote] Figure_2de.pdf\n")

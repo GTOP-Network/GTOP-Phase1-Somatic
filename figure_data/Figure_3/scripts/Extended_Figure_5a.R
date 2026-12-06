@@ -71,11 +71,3 @@ show_plot <- grDevices::dev.cur() != 1L ||
 if (!show_plot) grDevices::pdf(NULL, width = 16, height = 5.5)
 tryCatch(print(extended_figure_5a),
          finally = if (!show_plot) invisible(grDevices::dev.off()))
-
-# ---- output (added by figure_data packaging) ----
-.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
-figure_dir <- dirname(dirname(normalizePath(.script_file)))
-pdf(file.path(figure_dir, "Extended_Figure_5a.pdf"), width = 16, height = 5.5)
-print(extended_figure_5a)
-dev.off()
-cat("[wrote] Extended_Figure_5a.pdf\n")

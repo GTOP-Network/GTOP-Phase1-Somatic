@@ -51,9 +51,9 @@ for (signature in signatures) {
 suppl_figure_11c <- wrap_plots(spectrum_plots, ncol = 1)
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- suppl_figure_11c
-pdf(file.path(figure_dir, "Suppl_Figure_11c.pdf"), width = 7, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_11c.pdf"), width=7, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_11c.pdf\n")
+cat("[wrote] Suppl_Figure_11c.pdf\n")

@@ -9,6 +9,9 @@ figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_di
 .paths<-figure_paths()
 set.seed(20261103)
 suppressPackageStartupMessages({library(data.table);library(ggplot2)})
+
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
 set.seed(20261103)
 
 d <- fread(file.path(input_dir, 'rolling_input.csv'))

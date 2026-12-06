@@ -58,9 +58,9 @@ p_mappability <- cowplot::plot_grid(
 )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p_mappability
-pdf(file.path(figure_dir, "Supp_Figure_4a.pdf"), width = 16, height = 3.4)
+pdf(file.path(figure_dir, "Supp_Figure_4a.pdf"), width=16, height=3.4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Supp_Figure_4a.pdf\n")
+cat("[wrote] Supp_Figure_4a.pdf\n")

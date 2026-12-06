@@ -42,9 +42,9 @@ suppl_figure_11a <- ggplot(
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- suppl_figure_11a
-pdf(file.path(figure_dir, "Suppl_Figure_11a.pdf"), width = 6, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_11a.pdf"), width=6, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_11a.pdf\n")
+cat("[wrote] Suppl_Figure_11a.pdf\n")

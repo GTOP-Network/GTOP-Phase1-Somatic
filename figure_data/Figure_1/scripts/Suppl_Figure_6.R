@@ -99,9 +99,9 @@ p_kendall <- ggplot(plot_data_kendall, aes(x = donor_display, y = kendall_tau, f
 combined_plot <- wrap_elements(full = p_fvalue) / p_kendall
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- combined_plot
-pdf(file.path(figure_dir, "Suppl_Figure_6.pdf"), width = 10, height = 8)
+pdf(file.path(figure_dir, "Suppl_Figure_6.pdf"), width=10, height=8)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_6.pdf\n")
+cat("[wrote] Suppl_Figure_6.pdf\n")

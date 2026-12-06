@@ -1,3 +1,6 @@
+
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 package <- dirname(dirname(normalizePath(script)))
 source(file.path(package, "shared", "sul25_permutation.R"))

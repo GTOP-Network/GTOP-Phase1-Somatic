@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Figure_2a.RData")
+load(file.path(figure_dir, "input", "Figure_2a.RData"))
 
 BAR_WIDTH <- 0.40
 
@@ -31,9 +31,9 @@ p <- ggplot(plot_data, aes(bar_x, mean_variants, fill = variant_type)) +
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Figure_2a.pdf"), width = 4, height = 4)
+pdf(file.path(figure_dir, "Figure_2a.pdf"), width=4, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_2a.pdf\n")
+cat("[wrote] Figure_2a.pdf\n")

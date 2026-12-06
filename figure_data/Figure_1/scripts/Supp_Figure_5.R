@@ -40,9 +40,9 @@ p <- ggplot(core_tissue_bins,
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Supp_Figure_5.pdf"), width = 12, height = 6)
+pdf(file.path(figure_dir, "Supp_Figure_5.pdf"), width=12, height=6)
 print(p_out)
 dev.off()
-cat("[wrote] out/Supp_Figure_5.pdf\n")
+cat("[wrote] Supp_Figure_5.pdf\n")

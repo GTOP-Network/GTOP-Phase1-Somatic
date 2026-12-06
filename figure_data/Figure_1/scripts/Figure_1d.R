@@ -59,9 +59,9 @@ p_pies <- plot_grid(
 )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p_pies
-pdf(file.path(figure_dir, "Figure_1d.pdf"), width = 11, height = 4.2)
+pdf(file.path(figure_dir, "Figure_1d.pdf"), width=11, height=4.2)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_1d.pdf\n")
+cat("[wrote] Figure_1d.pdf\n")

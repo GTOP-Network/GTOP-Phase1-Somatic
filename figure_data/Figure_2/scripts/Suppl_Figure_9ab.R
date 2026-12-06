@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Suppl_Figure_9ab.RData")
+load(file.path(figure_dir, "input", "Suppl_Figure_9ab.RData"))
 
 panel_theme <- theme_classic(base_size = 11) +
   theme(axis.text = element_text(color = "black"),
@@ -39,9 +39,9 @@ p_age <- ggplot(donor_asymmetry_null, aes(x = age, y = mean_asymmetry, color = v
 p <- p_variant_dist + p_age + plot_layout(ncol = 2, widths = c(8, 6))
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Suppl_Figure_9ab.pdf"), width = 8, height = 4)
+pdf(file.path(figure_dir, "Suppl_Figure_9ab.pdf"), width=8, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_9ab.pdf\n")
+cat("[wrote] Suppl_Figure_9ab.pdf\n")

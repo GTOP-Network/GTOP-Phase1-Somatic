@@ -84,9 +84,9 @@ spectrum_plot <- make_spectrum_plot("Our data") /
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- spectrum_plot
-pdf(file.path(figure_dir, "Suppl_Figure_3f.pdf"), width = 10, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_3f.pdf"), width=10, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_3f.pdf\n")
+cat("[wrote] Suppl_Figure_3f.pdf\n")

@@ -27,13 +27,16 @@ suppressPackageStartupMessages({
   library(grid)
 })
 
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
+
 # resolve the package root from this script's own location
 .args0 <- commandArgs(trailingOnly = FALSE)
 .script <- sub("^--file=", "", grep("^--file=", .args0, value = TRUE)[1])
 HERE <- dirname(dirname(normalizePath(.script)))
 OUTDIR    <- Sys.getenv("NETWORK_OUT_DIR", HERE)
 VARIANT   <- Sys.getenv("NETWORK_VARIANT", "bio_tech")
-input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input", "12_Sul22a_b"))
+input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input"))
 result_dir <- file.path(OUTDIR, "validation_results")
 dir.create(result_dir, showWarnings = FALSE, recursive = TRUE)
 NODES_CSV <- file.path(input_dir, "right_panel_network_nodes.csv")

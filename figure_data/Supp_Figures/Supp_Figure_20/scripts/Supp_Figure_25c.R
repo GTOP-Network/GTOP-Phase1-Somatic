@@ -10,6 +10,9 @@ figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_di
 #!/usr/bin/env Rscript
 # No-mito refitted model; original statistic, covariates, robust inference and visual layout retained.
 suppressPackageStartupMessages({library(data.table);library(ggplot2);library(sandwich)})
+
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
 arg <- grep('^--file=',commandArgs(FALSE),value=TRUE)[1]
 source_dir<-input_dir
 source_dir<-input_dir

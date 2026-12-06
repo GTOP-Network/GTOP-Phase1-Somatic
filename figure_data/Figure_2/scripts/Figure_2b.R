@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Figure_2b.RData")
+load(file.path(figure_dir, "input", "Figure_2b.RData"))
 
 p <- ggplot(mean_plot_data, aes(variant_type, mean, fill = ch_status)) +
   geom_col(position = position_dodge(width = 0.9), width = 0.5) +
@@ -47,9 +47,9 @@ p <- ggplot(mean_plot_data, aes(variant_type, mean, fill = ch_status)) +
   )
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Figure_2b.pdf"), width = 4, height = 4)
+pdf(file.path(figure_dir, "Figure_2b.pdf"), width=4, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_2b.pdf\n")
+cat("[wrote] Figure_2b.pdf\n")

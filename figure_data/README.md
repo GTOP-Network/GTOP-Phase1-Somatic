@@ -9,11 +9,16 @@ figure_data/
 ├── Figure_1/                 # main figures
 ├── Figure_2/
 ├── Figure_3/
-├── Extended_Figures/         # Extended_Figure_1, 2, 3 and 8
+├── Figure_4/
+├── Figure_5/
+├── Extended_Figures/
 │   ├── Extended_Figure_1/
 │   ├── Extended_Figure_2/
 │   ├── Extended_Figure_3/
-│   └── Extended_Figure_8/
+│   ├── Extended_Figure_3_cosine_similarity/
+│   ├── Extended_Figure_4/
+│   ├── Extended_Figure_5/
+│   └── Extended_Figure_6_method_overlap_burden/
 ├── Supp_Figures/             # Supp_Figure_1 ... Supp_Figure_23
 ├── mtDNA_figure_GitHub.zip
 ├── mtSNV_calling_GitHub.zip

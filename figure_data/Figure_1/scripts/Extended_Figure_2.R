@@ -248,9 +248,9 @@ p_pie_cna <- plot_variant_pie(CNA_comparison, "CNA events")
 p_b <- p_pie_snv | p_pie_indel | p_pie_mtdna | p_pie_cna
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p_b
-pdf(file.path(figure_dir, "Extended_Figure_2.pdf"), width = 16, height = 11)
+pdf(file.path(figure_dir, "Extended_Figure_2.pdf"), width=16, height=11)
 print(p_out)
 dev.off()
-cat("[wrote] out/Extended_Figure_2.pdf\n")
+cat("[wrote] Extended_Figure_2.pdf\n")

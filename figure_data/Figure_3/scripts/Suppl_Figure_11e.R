@@ -75,9 +75,9 @@ for (i in seq_len(nrow(annotations))) {
 suppl_figure_11e <- wrap_plots(spectrum_plots, ncol = 1, heights = rep(1, nrow(annotations)))
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- suppl_figure_11e
-pdf(file.path(figure_dir, "Suppl_Figure_11e.pdf"), width = 7, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_11e.pdf"), width=7, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_11e.pdf\n")
+cat("[wrote] Suppl_Figure_11e.pdf\n")

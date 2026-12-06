@@ -1,0 +1,7 @@
+group,metric,delta
+Early,pearson_r,-0.09273876980932338
+Early,mae,0.7876460958866005
+Infiltration,pearson_r,-0.02211650105314067
+Infiltration,mae,0.19670376060672456
+DSA,pearson_r,-0.07693502096516824
+DSA,mae,0.7499965496479577

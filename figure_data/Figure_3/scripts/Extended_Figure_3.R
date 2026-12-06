@@ -135,15 +135,3 @@ for (method in names(extended_figure_3_data$cross_tissue)) {
 }
 
 if (temporary_device) invisible(grDevices::dev.off())
-
-# ---- output (added by figure_data packaging) ----
-.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
-figure_dir <- dirname(dirname(normalizePath(.script_file)))
-for (.m in names(extended_figure_3$cross_tissue)) {
-  .p <- file.path(figure_dir, paste0("Extended_Figure_3_", .m, ".pdf"))
-  grDevices::pdf(.p, width = 11, height = 10)
-  grid::grid.newpage()
-  grid::grid.draw(extended_figure_3$cross_tissue[[.m]])
-  grDevices::dev.off()
-  cat("[wrote]", basename(.p), "\n")
-}

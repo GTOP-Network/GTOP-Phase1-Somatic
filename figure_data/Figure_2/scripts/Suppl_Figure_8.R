@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Suppl_Figure_8.RData")
+load(file.path(figure_dir, "input", "Suppl_Figure_8.RData"))
 
 arm_colors <- c(All = "#837190", Noninfiltrating = "#689d9b")
 dodge <- position_dodge(width = 0.75)
@@ -30,9 +30,9 @@ p <- (p_rarefied + p_permutation + plot_layout(ncol = 2, guides = "collect")) &
   theme(legend.position = "bottom")
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Suppl_Figure_8.pdf"), width = 5, height = 4)
+pdf(file.path(figure_dir, "Suppl_Figure_8.pdf"), width=5, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_8.pdf\n")
+cat("[wrote] Suppl_Figure_8.pdf\n")

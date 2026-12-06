@@ -105,9 +105,9 @@ figure_3e <- wrap_plots(spectra_plots, ncol = 1)
 figure_3cde <- list(c = figure_3c, d = figure_3d, e = figure_3e)
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- figure_3cde
-pdf(file.path(figure_dir, "Figure_3cde.pdf"), width = 14, height = 8)
+pdf(file.path(figure_dir, "Figure_3cde.pdf"), width=14, height=8)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_3cde.pdf\n")
+cat("[wrote] Figure_3cde.pdf\n")

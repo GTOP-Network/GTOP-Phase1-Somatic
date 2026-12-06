@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
 .script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
-load("input/Figure_2f.RData")
+load(file.path(figure_dir, "input", "Figure_2f.RData"))
 
 if (!"star" %in% names(non_object$edges)) non_object$edges[, star := NA_character_]
 if (!"q_value" %in% names(non_object$edges)) non_object$edges[, q_value := NA_real_]
@@ -161,9 +161,9 @@ p <- ggplot() +
   theme(legend.position = "bottom", plot.margin = margin(5, 12, 4, 6))
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
-pdf(file.path(figure_dir, "Figure_2f.pdf"), width = 7, height = 6)
+pdf(file.path(figure_dir, "Figure_2f.pdf"), width=7, height=6)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_2f.pdf\n")
+cat("[wrote] Figure_2f.pdf\n")

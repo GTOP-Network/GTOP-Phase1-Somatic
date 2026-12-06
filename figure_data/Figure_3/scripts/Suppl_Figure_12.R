@@ -75,9 +75,9 @@ suppl_figure_12 <- wrap_plots(suppl_figure_12a, suppl_figure_12b, ncol = 1) +
   plot_annotation(tag_levels = "a")
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- suppl_figure_12
-pdf(file.path(figure_dir, "Suppl_Figure_12.pdf"), width = 8, height = 5)
+pdf(file.path(figure_dir, "Suppl_Figure_12.pdf"), width=8, height=5)
 print(p_out)
 dev.off()
-cat("[wrote] out/Suppl_Figure_12.pdf\n")
+cat("[wrote] Suppl_Figure_12.pdf\n")

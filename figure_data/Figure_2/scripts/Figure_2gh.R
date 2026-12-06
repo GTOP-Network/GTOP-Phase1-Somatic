@@ -5,7 +5,7 @@ suppressPackageStartupMessages({
   library(ggplot2)
 })
 
-.script_file <- sub("--file=", "", grep("--file=", commandArgs(FALSE), value = TRUE)[1])
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
 load(file.path(figure_dir, "input", "Figure_2gh.RData"))
@@ -82,14 +82,11 @@ p_2h <- ggplot(main_data_for_plot, aes(age, mean_ratio, color = variant_type)) +
   theme(legend.position = "top")
 
 # ---- output (added by figure_data packaging) ----
-dir.create(figure_dir, showWarnings = FALSE, recursive = TRUE)
-if (!requireNamespace("patchwork", quietly = TRUE)) stop("patchwork required for Figure_2gh")
+dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
+if (!requireNamespace("patchwork", quietly=TRUE)) stop("need patchwork")
 library(patchwork)
-
-.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
-
-p_out <- p_2g / p_2h + plot_layout(ncol = 2, widths = c(1, 1))
-pdf(file.path(figure_dir, "Figure_2gh.pdf"), width = 10, height = 4)
+p_out <- p_2g / p_2h + plot_layout(ncol=2, widths=c(1,1))
+pdf(file.path(figure_dir, "Figure_2gh.pdf"), width=10, height=4)
 print(p_out)
 dev.off()
-cat("[wrote] out/Figure_2gh.pdf\n")
+cat("[wrote] Figure_2gh.pdf\n")
