@@ -37,4 +37,4 @@ Run the scripts from inside their figure directory. Each script reads the tables
 
 ## Large files
 
-`Supp_Figures/Supp_Figure_19/input/06_Sul24a_b/keep_tissue_shared/permutation/per_tissue_permutation_values.csv` is stored with Git LFS because of its size. Run `git lfs install` before cloning or pulling, otherwise the file is a pointer rather than data.
+All input tables are small enough to be stored directly in the repository; Git LFS is no longer used.

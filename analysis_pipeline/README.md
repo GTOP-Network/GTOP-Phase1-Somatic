@@ -6,7 +6,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** long-read and Hi-C reads for one sample, the reference genomes used for comparison, and the libraries used for completeness and flagging assessment.
 
-**Workflow:** This workflow, located in `01_genome_assembly_and_assessment/`, builds a diploid assembly for the sample, corrects small errors, and assesses its continuity, completeness and accuracy against the references.
+**Workflow:** This workflow, located in `genome_assembly_and_assessment/`, builds a diploid assembly for the sample, corrects small errors, and assesses its continuity, completeness and accuracy against the references.
 
 **Expected output:** one assembly per haplotype in FASTA format, together with assembly statistics, completeness reports and per-base assessment tracks.
 
@@ -14,7 +14,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** aligned whole-genome sequencing data for the donor, the reference genomes, the panel resources used to exclude recurrent artefacts, and the sample list.
 
-**Workflow:** This workflow, located in `02_variant_calling_and_filtering/`, calls and filters SNVs, indels and structural variants, phases the calls, and applies panel-based filtering against a reference assembly panel. It is run once per reference build.
+**Workflow:** This workflow, located in `variant_calling_and_filtering/`, calls and filters SNVs, indels and structural variants, phases the calls, and applies panel-based filtering against a reference assembly panel. It is run once per reference build.
 
 **Expected output:** filtered SNV/indel and structural-variant calls per reference, phased genotypes, and the summary statistics of the panel comparison.
 
@@ -22,7 +22,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** the aligned reads, the germline calls, phasing metadata for the samples in the run, and the cohort resources used for depth, copy-number and reference-bias correction.
 
-**Workflow:** This workflow, located in `03_mCA_calling/`, phases the germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic copy-number alterations with the cohort priors.
+**Workflow:** This workflow, located in `mCA_calling/`, phases the germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic copy-number alterations with the cohort priors.
 
 **Expected output:** phased genotype files, per-sample mCA calls with copy-number classification, and the event-level depth annotations used downstream.
 
@@ -30,7 +30,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** the unified mutation table and the coding annotation resources.
 
-**Workflow:** This workflow, located in `04_deleterious_variant_scoring/`, annotates coding consequences and protein-level predictions and labels high-confidence loss-of-function variants.
+**Workflow:** This workflow, located in `deleterious_variant_scoring/`, annotates coding consequences and protein-level predictions and labels high-confidence loss-of-function variants.
 
 **Expected output:** an annotated variant table with consequence, prediction scores and loss-of-function labels.
 
@@ -38,7 +38,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** the unified mutation table, the regulatory annotation resources, the tissue ontology mapping and the precomputed model scores.
 
-**Workflow:** This workflow, located in `05_regulatory_variant_scoring/`, prepares model inputs, collects per-variant regulatory predictions, annotates motif disruption and combines the predictions into a per-variant score.
+**Workflow:** This workflow, located in `regulatory_variant_scoring/`, prepares model inputs, collects per-variant regulatory predictions, annotates motif disruption and combines the predictions into a per-variant score.
 
 **Expected output:** per-variant regulatory scores, the combined score table and the annotation files behind the corresponding figures.
 
@@ -46,7 +46,7 @@ Each workflow directory contains one entry script, named after the directory, to
 
 **Input:** the unified mutation table, the measured sequencing depths and the curated driver-gene catalogue.
 
-**Workflow:** This workflow, located in `06_selection_inference/`, prepares per-sample inputs, fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
+**Workflow:** This workflow, located in `selection_inference/`, prepares per-sample inputs, fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
 
 **Expected output:** per-sample selection estimates, model fits, summary tables and dN/dS results.
 
