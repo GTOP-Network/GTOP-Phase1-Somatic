@@ -1,6 +1,6 @@
 # Figure Data
 
-Input tables and plotting scripts for the figures in the manuscript.
+Input tables and plotting scripts for the figures in the manuscript. See [FIGURES.md](FIGURES.md) for what each figure and panel shows.
 
 ## Layout
 
