@@ -67,6 +67,8 @@ Panels c-e are drawn as a single three-page file.
 
 ## Extended Data figures
 
+The directory names follow the delivered numbering. The extended-data figure numbering in the current manuscript differs (the manuscript starts with the assembly assessment figure, which is not present here), so always match a directory to the manuscript legend by content.
+
 ### Extended_Figures/Extended_Figure_1 - mtDNA and copy-number landscape
 
 | Panel | Content |
