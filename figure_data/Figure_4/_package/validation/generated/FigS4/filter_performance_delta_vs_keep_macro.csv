@@ -1,0 +1,2 @@
+scenario,n_donor_total,n_unique_donors,pearson_r,pearson_ci_low,pearson_ci_high,pearson_p,pearson_p_norm,mae,mae_ci_low,mae_ci_high,mae_p,mae_p_norm
+remove_DSA_unique,293,68,-0.0837028145323826,-0.132243722229812,-0.0414730743463756,3.9992e-04,3.1784e-04,0.651599223586941,0.311734457633591,1.01840450667546,3.9992e-04,3.3738e-04

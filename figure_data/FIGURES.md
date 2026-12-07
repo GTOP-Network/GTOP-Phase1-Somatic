@@ -116,29 +116,48 @@ Panels c-e are drawn as a single three-page file.
 
 ## Supplementary figures
 
-`Supp_Figures/` holds one directory per supplementary figure. The panel content follows the supplementary legends:
+`Supp_Figures/` contains two naming families:
 
-- `Supp_Figure_1` - genetic ancestry of the cohort (a, b).
-- `Supp_Figure_2` - sequencing and assembly quality control (a-j).
-- `Supp_Figure_3` - somatic variant quality control (a, d, e, f).
-- `Supp_Figure_4` - alignment quality of assembly-only variants (a-e, f, g, h).
-- `Supp_Figure_5` - mutation burden against gene expression.
-- `Supp_Figure_6` - mutation burden across tissues and donors.
-- `Supp_Figure_7` - model for blood-derived variants (a, b, c).
-- `Supp_Figure_8` - lineage reconstruction with and without blood-derived variants.
-- `Supp_Figure_9` - VAF asymmetry of early developmental variants (a, b, c).
-- `Supp_Figure_10` - donor age against VAF asymmetry within tissue pairs.
-- `Supp_Figure_11` - SBSN comparison with COSMIC signatures and muscle spectra (a, b, d, e).
-- `Supp_Figure_12` - mutational process comparison across tissues and donors.
-- `Supp_Figure_13` - within-donor signature and spectrum variation (a, b, c).
-- `Supp_Figure_14` - age association of SNV counts and feature selection (a-c).
-- `Supp_Figure_15` - permutation tests and selected-feature variation (a-d).
-- `Supp_Figure_16` - within-donor tissue age-gap heterogeneity (a-d).
-- `Supp_Figure_18` - priority of regulatory somatic variants (a, b).
-- `Supp_Figure_19` - enrichment and selection of deleterious variants (a-d).
-- `Supp_Figure_20` - representative candidate driver mutations (a-f).
-- `Supp_Figure_21` - pathway-level summary of age-related modules.
-- `Supp_Figure_23` - tissue-level correlation of age gaps.
+- `Supp_Figure_N` - the numbered supplementary series.
+- `FigureX_related_Supp_Figure_N` - supplementary panels that belong with main figure X.
+
+Both families are kept under their delivered names so that file names continue to match the source analyses. The panels of each figure follow the supplementary legends.
+
+| Directory |
+|-----------|
+| `Supp_Figure_1` |
+| `Supp_Figure_2` |
+| `Supp_Figure_3` |
+| `Supp_Figure_4` |
+| `Supp_Figure_5` |
+| `Supp_Figure_7` |
+| `Supp_Figure_9` |
+| `Supp_Figure_10` |
+| `Supp_Figure_11` |
+| `Supp_Figure_12` |
+| `Supp_Figure_13` |
+| `Supp_Figure_14` |
+| `Supp_Figure_18` |
+| `Supp_Figure_19` |
+| `Supp_Figure_20` |
+| `Supp_Figure_21` |
+| `Supp_Figure_23` |
+| `Figure1_related_Supp_Figure_6` |
+| `Figure3_related_Supp_Figure_16` |
+| `Figure3_related_Supp_Figure_17` |
+| `Figure4_related_Supp_Figure_1` |
+| `Figure4_related_Supp_Figure_2` |
+| `Figure4_related_Supp_Figure_3` |
+| `Figure4_related_Supp_Figure_4` |
+| `Figure4_related_Supp_Figure_5` |
+| `Figure5_related_Supp_Figure_1` |
+| `Figure5_related_Supp_Figure_2` |
+| `Figure5_related_Supp_Figure_27` |
+| `Figure5_related_Supp_Figure_28` |
+| `Figure5_related_Supp_Figure_29` |
+| `Figure5_related_Supp_Figure_30` |
+| `Figure5_related_Supp_Figure_31` |
+| `Figure5_related_Supp_Figure_32` |
 
 ## Adding a new figure
 

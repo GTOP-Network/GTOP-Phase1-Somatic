@@ -10,9 +10,15 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
+# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
-figure_dir <- project_dir
 figure_data <- readRDS(file.path(project_dir, 'input', 'Extended_Figure1.rds'))
+# LOY uses signed cell-fraction estimates, including negative values near zero.
+# Require an updated input so an older nonnegative-only fit cannot be plotted.
+if (!identical(figure_data$c$negative_value_policy, 'retain')) {
+    stop('LOY plotting input is outdated: rebuild panel c retaining negative estimates.')
+}
+figure_dir <- project_dir
 image_dir <- figure_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
@@ -54,14 +60,13 @@ p_density <- ggplot(density_data, aes(heteroplasmy, density)) +
     labs(x='Heteroplasmy (%)', y='Density') +
     theme_classic(base_size=11, base_family=plot_family)
 save_mito(p_density, 'a', 3.4, 3.1)
-# Source ZIP colours and ordering are preserved for faithful restoration.
+# Preserve spectrum colours and wedge order; use single-base legend labels.
 spectrum_colours <- c('T>C'='#8EAD60','C>T'='#A0605F','C>A'='#5086A0',
     'C>G'='#1E1F1F','T>G'='#BEAEC5','T>A'='#C5C5C5')
-spectrum_labels <- c('T>C'='A:T>G:C','C>T'='C:G>T:A','C>A'='G:C>T:A',
-    'C>G'='C:G>C:G','T>G'='T:A>G:C','T>A'='T:A>A:T')
+spectrum_legend_order <- c('T>A','T>C','T>G','C>A','C>G','C>T')
 function_colours <- c('D-loop'='#ADB5BD','Synonymous'='#2D898B','Missense'='#FFB703',
     'LoF'='#E5383B','rRNA'='#E4C1F9','tRNA'='#B9DCE8','Intergenic'='#E8E8E8')
-make_mito_pie <- function(data, colours, labels=names(colours)) {
+make_mito_pie <- function(data, colours, labels=names(colours), legend_order=names(colours)) {
     d <- as.data.table(copy(data))
     d[, category:=factor(category, levels=names(colours))]
     setorder(d,category)
@@ -78,13 +83,17 @@ make_mito_pie <- function(data, colours, labels=names(colours)) {
         geom_polygon(colour='white',linewidth=.2) +
         geom_text(data=d[percent>=5],aes(x,y,label=sprintf('%.1f%%',percent)),
             inherit.aes=FALSE,family=plot_family,size=3) +
-        scale_fill_manual(values=colours,breaks=names(colours),labels=labels,drop=FALSE) +
+        scale_fill_manual(values=colours,breaks=legend_order,
+            labels=labels[match(legend_order,names(colours))],drop=FALSE) +
         coord_fixed(xlim=c(-1.03,1.03),ylim=c(-1.03,1.03),expand=FALSE) +
         theme_void(base_size=11,base_family=plot_family) +
         theme(legend.position='bottom',legend.title=element_blank(),legend.text=element_text(size=9)) +
         guides(fill=guide_legend(ncol=2,byrow=TRUE))
 }
-save_mito(make_mito_pie(mito$spectrum,spectrum_colours,spectrum_labels), 'b', 3.2, 3.7)
+spectrum_plot <- make_mito_pie(mito$spectrum,spectrum_colours,
+    legend_order=spectrum_legend_order) +
+    theme(legend.position='right') + guides(fill=guide_legend(ncol=1))
+save_mito(spectrum_plot, 'b', 3.2, 3.7)
 save_mito(make_mito_pie(mito$function_counts,function_colours), 'c', 3.2, 3.9)
 
 #%% ------------------------ 2. Original circos drawing functions, panel d

@@ -12,9 +12,10 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
+# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
-figure_dir <- project_dir
 figure_data <- readRDS(file.path(project_dir, 'input', 'Extended_Figure6.rds'))
+figure_dir <- project_dir
 image_dir <- figure_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
@@ -189,15 +190,15 @@ save_panel(combined_plot, 'd', 18, 11)
 
 #%% ------------------------ 4. Mitochondrial variant function by gene, panel c
 #%% ------------------------ 1. Final data and original drawing functions
-# All tissues; refresh using prepare/41.1_prepare_Extended_Figure6.R.
+# All tissues; unique plotting counts from prepare/41.1_set_unique_variant_counts.R.
 stopifnot(identical(figure_data$mito$tissue_scope$mode, 'all_sampled_tissues'))
 gene_counts <- as.data.table(figure_data$mito$gene_counts)
 gene_summary <- as.data.table(figure_data$mito$gene_summary)
-# Same allele in different donors counts separately; repeated tissues within a donor collapse.
-stopifnot(all(gene_counts$counting_unit == 'donor_variant'),
-    all(gene_summary$counting_unit == 'donor_variant'),
-    all(gene_counts$plot_n_variants == gene_counts$n_donor_variants),
-    all(gene_summary$plot_n_variants == gene_summary$n_donor_variants))
+# Count the same CHROM/POS/REF/ALT allele once across donors and tissues.
+stopifnot(all(gene_counts$counting_unit == 'unique_genomic_variant'),
+    all(gene_summary$counting_unit == 'unique_genomic_variant'),
+    all(gene_counts$plot_n_variants == gene_counts$n_unique_alleles),
+    all(gene_summary$plot_n_variants == gene_summary$n_unique_alleles))
 tissue_burden <- as.data.table(figure_data$mito$tissue_burden)
 tissue_burden_summary <- as.data.table(figure_data$mito$tissue_burden_summary)
 tissue_labels <- setNames(tissue_burden_summary$Tissue_label, tissue_burden_summary$Tissue)
@@ -297,14 +298,29 @@ plot_gene_panel <- function(panel, levels, palette, tag=NULL, legend_columns=4, 
     guides(fill=guide_legend(ncol=legend_columns, byrow=TRUE))
 }
 
-#%% ------------------------ 2. Protein-coding genes, panel c
-protein_plot <- plot_gene_panel('Protein-coding genes', protein_levels,
-    severity_palette[protein_levels], title = NULL)
-protein_grob <- function() fixed_category_grob(protein_plot,
-    gene_summary[gene_panel == 'Protein-coding genes' & displayed == TRUE, .N],
-    spacing_mm = 14, panel_height_mm = 65)
-save_pdf(protein_grob, 'Extended_Figure6c', 9, 4.5, bar_width_mm = 8.5)
-
+#%% ------------------------ 2. Unique protein-coding variants, panel c
+protein_data <- copy(gene_counts[gene_panel == 'Protein-coding genes' & plot_n_variants > 0L])
+protein_totals <- copy(gene_summary[gene_panel == 'Protein-coding genes' & displayed == TRUE])
+gene_order <- protein_totals[order(-plot_n_variants, gene_start), gene]
+classes <- protein_levels[protein_levels %chin% protein_data$prediction_class]
+protein_data[, `:=`(gene = factor(gene, levels = rev(gene_order)),
+    prediction_class = factor(prediction_class, levels = classes))]
+protein_plot <- ggplot(protein_data,
+    aes(x = plot_n_variants, y = gene, fill = prediction_class)) +
+    geom_col(width = .75, colour = NA, orientation = 'y',
+        position = position_stack(reverse = TRUE)) +
+    scale_fill_manual(values = severity_palette[classes], breaks = classes, drop = FALSE) +
+    scale_y_discrete(expand = expansion(add = .5)) +
+    scale_x_continuous(breaks = function(x) pretty(x, n = 5),
+        expand = expansion(mult = c(0, .04))) +
+    labs(x = '# mtDNA variants', y = NULL, fill = NULL) + theme_base +
+    theme(axis.text.y = element_text(face = 'italic', colour = 'black'),
+        axis.text.x = element_text(colour = 'black'),
+        legend.position = c(.82, .29), legend.justification = c(.5, .5),
+        legend.text = element_text(size = 9.5),
+        legend.key.size = grid::unit(.34, 'cm')) +
+    guides(fill = guide_legend(ncol = 1))
+save_pdf(protein_plot, 'Extended_Figure6c', 5.2, 4.7)
 
 # Final output permissions
 Sys.chmod(list.files(image_dir, pattern = "[.]pdf$", full.names = TRUE), "0755")

@@ -135,3 +135,32 @@ for (method in names(extended_figure_3_data$cross_tissue)) {
 }
 
 if (temporary_device) invisible(grDevices::dev.off())
+
+# ---- output (added by figure_data packaging) ----
+# Panels are grabbed grobs, so each needs its own device; nesting follows the
+# source objects: pairwise is comparison -> tissue -> grob, cross_tissue is
+# method -> grob.
+out_dir <- figure_dir
+dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+save_grob <- function(grob, name, width, height) {
+  pdf(file.path(out_dir, name), width = width, height = height)
+  grid.newpage()
+  grid.draw(grob)
+  invisible(dev.off())
+  cat("[wrote]", name, "\n")
+}
+for (comparison in names(extended_figure_3$pairwise)) {
+  panels <- extended_figure_3$pairwise[[comparison]]
+  for (tissue in names(panels)) {
+    save_grob(panels[[tissue]],
+              paste0("Extended_Figure3_cosine_similarity_", comparison,
+                     "_", tissue, ".pdf"),
+              10, 8)
+  }
+}
+heat_inch <- 7
+for (method in names(extended_figure_3$cross_tissue)) {
+  save_grob(extended_figure_3$cross_tissue[[method]],
+            paste0("Extended_Figure3_cosine_similarity_", method, ".pdf"),
+            heat_inch + 5, heat_inch + 1.5)
+}

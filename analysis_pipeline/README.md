@@ -1,67 +1,36 @@
 # GTOP Phase 1 Somatic Analysis Pipeline
 
-Each workflow directory contains one entry script, named after the directory, together with the helper scripts it calls. Paths to inputs, references and outputs are set at the top of the entry script. The numbered workflows are run in order; the two unnumbered directories are standalone workflows.
+The pipeline is organised in three parts. Each directory holds its own entry scripts, the helper scripts they call, and a README with the exact inputs and outputs.
 
-## 1. Genome assembly and assessment
+## Variant calling
 
-**Input:** long-read and Hi-C reads for one sample, the reference genomes used for comparison, and the libraries used for completeness and flagging assessment.
+`variant_calling/` detects and filters somatic SNVs and indels from whole-genome sequencing.
 
-**Workflow:** This workflow, located in `genome_assembly_and_assessment/`, builds a diploid assembly for the sample, corrects small errors, and assesses its continuity, completeness and accuracy against the references.
+- **Single-sample calling** (`single-sample/`): one script per caller, run on each sample without a matched normal.
+- **Paired-sample calling** (`paired-sample/`): one script per caller, run on a tumour-normal pair.
+- **Filtering** (`filter_variants.py`): the exclusion rules applied to the merged candidate set, including consensus support, region overlap, clustering, homopolymer context and recurrent sites.
 
-**Expected output:** one assembly per haplotype in FASTA format, together with assembly statistics, completeness reports and per-base assessment tracks.
+**Input:** aligned sequencing data for the sample or pair, the reference genome, the callable regions, and the resources named at the top of each script.
 
-## 2. Variant calling and filtering
-
-**Input:** aligned whole-genome sequencing data for the donor, the reference genomes, the panel resources used to exclude recurrent artefacts, and the sample list.
-
-**Workflow:** This workflow, located in `variant_calling_and_filtering/`, calls and filters SNVs, indels and structural variants, phases the calls, and applies panel-based filtering against a reference assembly panel. It is run once per reference build.
-
-**Expected output:** filtered SNV/indel and structural-variant calls per reference, phased genotypes, and the summary statistics of the panel comparison.
-
-## 3. mCA calling
-
-**Input:** the aligned reads, the germline calls, phasing metadata for the samples in the run, and the cohort resources used for depth, copy-number and reference-bias correction.
-
-**Workflow:** This workflow, located in `mCA_calling/`, phases the germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic copy-number alterations with the cohort priors.
-
-**Expected output:** phased genotype files, per-sample mCA calls with copy-number classification, and the event-level depth annotations used downstream.
-
-## 4. Deleterious variant scoring
-
-**Input:** the unified mutation table and the coding annotation resources.
-
-**Workflow:** This workflow, located in `deleterious_variant_scoring/`, annotates coding consequences and protein-level predictions and labels high-confidence loss-of-function variants.
-
-**Expected output:** an annotated variant table with consequence, prediction scores and loss-of-function labels.
-
-## 5. Regulatory variant scoring
-
-**Input:** the unified mutation table, the regulatory annotation resources, the tissue ontology mapping and the precomputed model scores.
-
-**Workflow:** This workflow, located in `regulatory_variant_scoring/`, prepares model inputs, collects per-variant regulatory predictions, annotates motif disruption and combines the predictions into a per-variant score.
-
-**Expected output:** per-variant regulatory scores, the combined score table and the annotation files behind the corresponding figures.
-
-## 6. Selection inference
-
-**Input:** the unified mutation table, the measured sequencing depths and the curated driver-gene catalogue.
-
-**Workflow:** This workflow, located in `selection_inference/`, prepares per-sample inputs, fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
-
-**Expected output:** per-sample selection estimates, model fits, summary tables and dN/dS results.
+**Expected output:** per-sample or per-pair candidate calls, the merged candidate set, and the filtered variant table used by the downstream analyses.
 
 ## Mitochondrial SNV calling
 
-**Input:** a manifest listing one alignment file per sample with its donor, tissue and QC status, and the mitochondrial references used for calling.
+`mtSNV_calling/` calls somatic mtDNA SNVs from matched tissues. It takes a manifest with one alignment file per sample, prepares mitochondrial alignments, calls and filters SNVs, and builds the consensus call set.
 
-**Workflow:** This workflow, located in `mtSNV_calling/`, prepares mitochondrial alignments, calls somatic mtDNA SNVs, applies strand-bias and NUMT filters, and builds a consensus call set.
+**Input:** the sample manifest, the mitochondrial references, and the caller resources listed in the script.
 
-**Expected output:** per-sample and cohort-level somatic mtDNA SNV calls with heteroplasmy estimates.
+**Expected output:** per-sample and cohort-level somatic mtDNA calls with heteroplasmy estimates.
 
-## Somatic-age modelling
+## Genome, mCA and selection analyses
 
-**Input:** the nuclear feature matrix, the candidate feature list, the per-tissue feature eligibility table and the mitochondrial coverage table.
+`zhangyun_analysis_pipeline/` contains the analyses built on the donor assemblies and germline calls:
 
-**Workflow:** This workflow, located in `somatic_age_elastic_net/`, adjusts mitochondrial features for coverage, selects features per tissue, tunes and fits the elastic-net model with donor-level cross-validation, and evaluates the predictions.
+- `genome_assembly_and_assessment/` - diploid assembly of each donor and its quality assessment.
+- `mCA_calling/` - phasing, copy-number classification and mosaic chromosomal alteration calling.
+- `variant_annotation_and_scoring/` - coding and regulatory annotation and scoring of somatic variants.
+- `selection_inference/` - clonal-selection modelling and dN/dS inference.
 
-**Expected output:** selected features, out-of-fold and donor-level predictions, per-tissue performance tables and the fitted models.
+**Input:** long-read and Hi-C data, aligned WGS data, germline calls and the reference resources named at the top of each entry script.
+
+**Expected output:** assemblies with quality metrics, phased genotypes and mCA calls, per-variant annotation and scores, and per-sample selection estimates.

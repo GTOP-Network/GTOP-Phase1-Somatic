@@ -11,9 +11,10 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
+# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
-figure_dir <- project_dir
 figure_data <- readRDS(file.path(project_dir, 'input', 'Supp_Figure_20.rds'))
+figure_dir <- project_dir
 image_dir <- figure_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'

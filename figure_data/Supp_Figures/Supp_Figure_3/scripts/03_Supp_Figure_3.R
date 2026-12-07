@@ -9,9 +9,10 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
+# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
-figure_dir <- project_dir
 figure_data <- readRDS(file.path(project_dir, 'input', 'Supp_Figure_3.rds'))
+figure_dir <- project_dir
 image_dir <- figure_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
@@ -27,7 +28,8 @@ draw_support <- function(summary) {
     stopifnot(plot_family %in% names(grDevices::pdfFonts()))
     plot_colours <- c(Whole_Blood = "#000000")
     plot_data <- copy(summary)
-    plot_data[, threshold := factor(minimum_hifi_alt_reads, levels = 1:3)]
+    stopifnot(setequal(plot_data$minimum_hifi_alt_reads, 1:2))
+    plot_data[, threshold := factor(minimum_hifi_alt_reads, levels = 1:2)]
     p <- ggplot(plot_data, aes(threshold, supported_percent, fill = tissue)) +
         geom_col(width = 0.65, colour = NA) +
         scale_fill_manual(values = plot_colours, guide = "none") +

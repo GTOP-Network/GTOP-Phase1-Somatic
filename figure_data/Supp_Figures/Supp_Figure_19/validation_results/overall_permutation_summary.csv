@@ -1,0 +1,2 @@
+n_profiles,n_unique_donors,pearson_r,mae,pearson_permutation_p,mae_permutation_p,n_permutations
+293,68,0.801446641357918,3.9078987639459,9.99990000099999e-06,9.99990000099999e-06,100000
