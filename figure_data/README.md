@@ -19,10 +19,7 @@ figure_data/
 │   ├── Extended_Figure_4/
 │   ├── Extended_Figure_5/
 │   └── Extended_Figure_6_method_overlap_burden/
-├── Supp_Figures/             # Supp_Figure_1 ... Supp_Figure_23
-├── mtDNA_figure_GitHub.zip
-├── mtSNV_calling_GitHub.zip
-└── path
+└── Supp_Figures/             # Supp_Figure_1 ... Supp_Figure_23
 ```
 
 Each figure directory follows the same layout:
@@ -37,8 +34,6 @@ Each figure directory follows the same layout:
 ## Running a figure script
 
 Run the scripts from inside their figure directory. Each script reads the tables in `input/` and draws the corresponding panel. The file names of the inputs match the panel names, so a panel can be traced back to its input table and script directly.
-
-The two archives bundle the complete input data and plotting code for the mitochondrial figure and the mitochondrial SNV calling figure.
 
 ## Large files
 
