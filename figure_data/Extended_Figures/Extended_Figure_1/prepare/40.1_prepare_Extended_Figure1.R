@@ -3,7 +3,8 @@
 suppressPackageStartupMessages(library(data.table))
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
 project_dir <- dirname(dirname(normalizePath(script_file)))
-source_dir <- '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-03-30-Somatic/2026-10-17-mCAs_WGS'
+source_dir <- Sys.getenv("EXT1_SOURCE_DIR")
+if (!nzchar(source_dir)) stop("Set EXT1_SOURCE_DIR to the upstream 2026-10-17-mCAs_WGS directory")
 input_dir <- file.path(project_dir, 'input')
 validation_dir <- file.path(project_dir, 'validation')
 manifest <- list()

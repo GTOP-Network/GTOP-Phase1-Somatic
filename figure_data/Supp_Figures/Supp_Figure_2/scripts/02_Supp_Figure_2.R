@@ -9,11 +9,9 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Supp_Figure_2.rds'))
-figure_dir <- project_dir
-image_dir <- figure_dir
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -96,8 +94,6 @@ make_inspector_barplot <- function(data, y_variable, y_label, percent_axis = FAL
     plot_object
 }
 p_inspector_qv <- make_inspector_barplot(inspector_qv_mapping, "QV", "Quality value")
-p_inspector_mapping_rate <- make_inspector_barplot(inspector_qv_mapping, "mapping_rate", "Read mapping rate (%)", 
-    percent_axis = TRUE)
 make_mapping_rate_boxplot <- function(y_label, metric_name) {
     panel_data <- mapping_plot_data[metric == metric_name]
     panel_significance <- mapping_significance[metric == metric_name]
@@ -112,7 +108,6 @@ make_mapping_rate_boxplot <- function(y_label, metric_name) {
 }
 p_gapless_rate <- make_mapping_rate_boxplot("Gapless mapping rate (%)", "gapless_rate")
 p_perfect_mapping_rate <- make_mapping_rate_boxplot("Perfect mapping rate (%)", "perfectly_mapped_rate")
-p_properly_paired_rate <- make_mapping_rate_boxplot("Properly paired rate (%)", "properly_paired_rate")
 p_contig <- ggplot(contig_curve_plot_data, aes(x = cumulative_gb, y = contig_mb, group = assembly, colour = source, 
     linewidth = source)) + geom_step(na.rm = TRUE) + geom_hline(yintercept = hprc_mean_n50, colour = unname(contig_source_colours["HPRC-DSA"]), 
     linetype = "dashed", linewidth = 0.8) + annotate("text", x = 3.15, y = hprc_mean_n50, label = sprintf("HPRC mean N50: %.1f Mb", 
@@ -135,41 +130,12 @@ p_compleasm_length <- ggplot(compleasm_long, aes(x = x_position, y = percent, fi
     y = "BUSCO genes (%)", fill = NULL) + theme_classic(base_size = 12) + theme(axis.text = element_text(colour = "black"), 
     axis.text.x = element_text(size = 9, angle = 45, hjust = 1, vjust = 1), axis.ticks.x = element_blank(), 
     legend.position = "right")
-p_unique_region_length <- ggplot(unique_genome_fraction_summary, aes(x = x_position, y = mean_unique_region_length_mb, 
-    fill = source)) + geom_col(width = 0.55, colour = NA) + geom_errorbar(aes(ymin = unique_length_lower, 
-    ymax = unique_length_upper), width = 0.18, colour = "#4D4D4D", linewidth = 0.5) + scale_fill_manual(values = assembly_source_colours, 
-    guide = "none") + labs(x = NULL, y = "Length of GTOP-DSA unique regions (Mb)") + two_bar_x_scale + 
-    scale_y_continuous(expand = expansion(mult = c(0, 0.08))) + theme_classic(base_size = 12) + theme(axis.text = element_text(colour = "black"), 
-    axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1))
-p_genome_fraction <- ggplot(unique_genome_fraction_summary, aes(x = x_position, y = mean_genome_fraction, 
-    fill = source)) + geom_col(width = 0.55, colour = NA) + geom_errorbar(aes(ymin = genome_fraction_lower, 
-    ymax = genome_fraction_upper), width = 0.18, colour = "#4D4D4D", linewidth = 0.5) + scale_fill_manual(values = assembly_source_colours, 
-    guide = "none") + two_bar_x_scale + labs(x = NULL, y = "Genome fraction (%)") + scale_y_continuous(breaks = seq(90, 
-    100, by = 2), expand = expansion(mult = c(0, 0.02))) + coord_cartesian(ylim = c(90, 100)) + theme_classic(base_size = 12) + 
-    theme(axis.text = element_text(colour = "black"), axis.text.x = element_text(angle = 45, hjust = 1, 
-        vjust = 1))
-p_unique_composition <- ggplot(unique_composition_long, aes(x = x_position, y = percent, fill = region_type)) + 
-    geom_col(width = 1, position = position_stack(reverse = TRUE)) + scale_fill_manual(values = c(Non_repeat = "#E15759", 
-    segmental_duplication = "#F28E2B", Satellite = "#4E79A7", Simple_repeat = "#76B7B2", LINE = "#59A14F", 
-    SINE = "#EDC948", LTR = "#B07AA1", DNA = "#C4598A", Unclassified = "#9C755F", Low_complexity = "#7F8080"), 
-    labels = c(Non_repeat = "Non-repeat", segmental_duplication = "Segmental duplication", Satellite = "Satellite", 
-        Simple_repeat = "Simple repeat", LINE = "LINE", SINE = "SINE", LTR = "LTR", DNA = "DNA", Unclassified = "Unclassified", 
-        Low_complexity = "Low complexity")) + guides(fill = guide_legend(ncol = 1)) + scale_x_continuous(breaks = composition_group_axis$x_position, 
-    labels = as.character(composition_group_axis$plot_group), expand = expansion(mult = c(0.005, 0.005))) + 
-    scale_y_continuous(breaks = seq(0, 100, by = 20), expand = expansion(mult = c(0, 0))) + coord_cartesian(ylim = c(0, 
-    100)) + labs(x = NULL, y = "Repeat composition of GTOP-DSA unique\n regions (vs. GRCh38) (%)", fill = NULL) + 
-    theme_classic(base_size = 12) + theme(axis.text = element_text(colour = "black"), axis.text.x = element_text(angle = 45, 
-    hjust = 1, vjust = 1), axis.ticks.x = element_blank(), legend.position = "right")
 
 
 #%% ------------------------ 3. BUSCO and composition display labels
 p_compleasm_length <- p_compleasm_length + labs(y = 'Percentage of BUSCO genes (%)') +
     scale_fill_manual(values = c(S = '#4E79A7', D = '#59A14F', F = '#E15759', I = '#F28E2B', M = '#B07AA1'),
         labels = c(S = 'S', D = 'D', F = 'F1', I = 'F2', M = 'M'))
-p_unique_composition <- p_unique_composition +
-    guides(fill = guide_legend(ncol = 5, byrow = FALSE)) +
-    labs(y = 'Repeat composition of\nDSA unique regions (%)') +
-    theme(legend.position = 'bottom', axis.text.x = element_text(angle = 0))
 #%% ------------------------ 4. Paired coverage variability, panel j
 # Match the updated assembly/nonT2T coverage SD plot; DSA averages Hap1/Hap2.
 coverage_reference_colours <- c('GTOP-DSA' = '#af6d4b', 'GRCh38' = '#76a6ce')

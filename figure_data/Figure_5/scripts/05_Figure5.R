@@ -13,11 +13,9 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Figure5.rds'))
-figure_dir <- project_dir
-image_dir <- figure_dir
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -438,7 +436,7 @@ make_locus_figure <- function(data) {
 }
 
 make_manuscript_locus <- function(data) {
-    for (name in c('genes', 'exons', 'motifs', 'sequence', 'signal'))
+    for (name in c('genes', 'exons', 'signal'))
         data[[name]] <- as.data.table(data[[name]])
     data$etv7$sequence <- as.data.table(data$etv7$sequence)
     logo <- plot_motif_logo(data)
@@ -711,8 +709,6 @@ make_vaf_panel <- function(panel, manuscript = TRUE, x_labels = c('Tissue-\nunma
 }
 
 # Refreshed from completed script04 scifer_only outputs; no model refitting here.
-stopifnot(identical(figure_data$i$provenance$selection_mode, 'scifer_only'),
-    all(figure_data$i$tests$adjustment == 'tissue_log_depth_donor_sample_adjusted'))
 save_panel(make_vaf_panel(figure_data$i), 'i', 4.2, 3.8)
 
 

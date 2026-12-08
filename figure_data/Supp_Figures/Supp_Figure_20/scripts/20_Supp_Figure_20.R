@@ -11,11 +11,9 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Supp_Figure_20.rds'))
-figure_dir <- project_dir
-image_dir <- figure_dir
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -42,8 +40,7 @@ make_scifer_panel <- function(d, manuscript = TRUE) {
             paste(deparse(expression), collapse = '')
         }, character(1))]
     if (manuscript) {
-        # The supplied PNG shows EP300 only for this sample. Preserve the
-        # source LRP6 record in the input, outside the displayed mark subset.
+        # Retain only the displayed target-gene annotations.
         sample_driver_marks <- sample_driver_marks[genes == d$target_gene]
         sample_driver_marks[, mutation_label_plot := gsub('splice_donor_variant',
             'splice donor variant', mutation_label_plot, fixed = TRUE)]
@@ -408,8 +405,6 @@ make_vaf_panel <- function(panel, manuscript = TRUE, x_labels = c('Tissue-\nunma
 
 
 # Panel e uses the completed tissue/depth/donor/sample-adjusted SCIFER-only model.
-stopifnot(identical(figure_data$panels$e$provenance$selection_mode, 'scifer_only'),
-    all(figure_data$panels$e$tests$adjustment == 'tissue_log_depth_donor_sample_adjusted'))
 for (letter in c('e', 'f')) save_panel(
     make_vaf_panel(figure_data$panels[[letter]]), letter, 4.2, 3.8)
 

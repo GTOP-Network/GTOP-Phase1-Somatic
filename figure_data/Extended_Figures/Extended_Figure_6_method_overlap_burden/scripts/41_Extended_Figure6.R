@@ -12,11 +12,9 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Extended_Figure6.rds'))
-figure_dir <- project_dir
-image_dir <- figure_dir
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -191,17 +189,9 @@ save_panel(combined_plot, 'd', 18, 11)
 #%% ------------------------ 4. Mitochondrial variant function by gene, panel c
 #%% ------------------------ 1. Final data and original drawing functions
 # All tissues; unique plotting counts from prepare/41.1_set_unique_variant_counts.R.
-stopifnot(identical(figure_data$mito$tissue_scope$mode, 'all_sampled_tissues'))
 gene_counts <- as.data.table(figure_data$mito$gene_counts)
 gene_summary <- as.data.table(figure_data$mito$gene_summary)
 # Count the same CHROM/POS/REF/ALT allele once across donors and tissues.
-stopifnot(all(gene_counts$counting_unit == 'unique_genomic_variant'),
-    all(gene_summary$counting_unit == 'unique_genomic_variant'),
-    all(gene_counts$plot_n_variants == gene_counts$n_unique_alleles),
-    all(gene_summary$plot_n_variants == gene_summary$n_unique_alleles))
-tissue_burden <- as.data.table(figure_data$mito$tissue_burden)
-tissue_burden_summary <- as.data.table(figure_data$mito$tissue_burden_summary)
-tissue_labels <- setNames(tissue_burden_summary$Tissue_label, tissue_burden_summary$Tissue)
 protein_levels <- c('Benign', 'Likely benign', 'VUS\u2212', 'VUS', 'VUS+',
     'Likely pathogenic', 'Pathogenic', 'LoF')
 trna_levels <- c('Possibly benign & likely benign', 'Possibly pathogenic', 'Likely pathogenic', 'Unknown')

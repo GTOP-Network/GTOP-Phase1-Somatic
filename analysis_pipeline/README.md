@@ -1,6 +1,6 @@
 # GTOP Phase 1 Somatic Analysis Pipeline
 
-The pipeline is organised as six workflow directories at the top level. Each directory holds its entry script, the helper scripts it calls, and (where needed) a README with the exact inputs and outputs.
+The pipeline is organised as seven workflow directories at the top level. Each directory holds its entry scripts, the helper scripts they call, and (where needed) a README with the exact inputs and outputs.
 
 ## Variant calling
 
@@ -16,11 +16,19 @@ The pipeline is organised as six workflow directories at the top level. Each dir
 
 ## Mitochondrial SNV calling
 
-`mtSNV_calling/` calls somatic mtDNA SNVs from matched tissues. The entry script `mtSNV_calling.sh` drives the workflow; the helper modules it calls live in `mtSNV_calling/mtSNV/`.
+`mtSNV_calling/` calls somatic mtDNA SNVs from matched tissues. The workflow runs in five steps in the same directory: `prepare_alignments.sh` realigns mitochondrial reads, `filter_fragments.py` removes fragments linking chrM to nuclear chromosomes, `run_mutect2.sh` and `run_mutserve.sh` run the two callers, and `filter_variants.py` with `strand_bias.R` applies the site filters. See the README in that directory for the exact order.
 
-**Input:** the sample manifest, the mitochondrial references, and the caller resources listed in the script.
+**Input:** the alignment file for each sample, the mitochondrial references and the caller resources listed in the scripts.
 
-**Expected output:** per-sample and cohort-level somatic mtDNA calls with heteroplasmy estimates.
+**Expected output:** per-sample somatic mtDNA calls with heteroplasmy estimates.
+
+## Tissue-shared variant classification
+
+`tissue_shared/` classifies tissue-shared variants as blood-derived or early developmental with a Beta mixture model and a phylogenetic EM. It provides R functions, not a command-line entry point; `blood_origin_functions.R` is sourced by the downstream analyses.
+
+**Input:** a variant table (donor, variant, tissue, VAF, depth) and the matched blood VAF table.
+
+**Expected output:** posterior blood-derived probabilities per variant and a per-variant origin classification.
 
 ## Genome assembly and assessment
 

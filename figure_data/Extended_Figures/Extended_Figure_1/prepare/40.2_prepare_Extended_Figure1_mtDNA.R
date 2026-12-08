@@ -7,7 +7,8 @@ suppressPackageStartupMessages(library(data.table))
 script <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value=TRUE)[1L])
 project <- dirname(dirname(normalizePath(script)))
 args <- commandArgs(TRUE)
-zip_path <- if (length(args)) args[1L] else '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-03-30-Somatic/Extended_Data_Fig1_abc_GitHub.zip'
+# 上游数据目录由环境变量提供
+zip_path <- if (length(args)) args[1L] else Sys.getenv("UP_2026_03_30_SOMATIC_EXTENDED_DATA_FIG1_ABC_GITHUB_ZIP")
 
 # 1. Validate the supplied 903 observations and 357 consistently annotated alleles.
 member <- 'Extended Data Figure/Extended_Figure1/input/mtDNA_903_plot.tsv'

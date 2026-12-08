@@ -15,13 +15,14 @@ Rules
 Entries are exact copies of the previous 147-row table wherever the pathway is
 unchanged, so this only edits what the official rule changes.
 """
+import os
 import csv, json, collections, re
 
-OUT      = "/media/dubai/home/limingshi/.arkexp/tmpworkspace/-media-dubai-home-limingshi"
-OLD147   = "/media/london_A/limingshi/somatic/figure_data/supp_fig/Supp_Figure_21/input/12_Sul22a_b/left_panel_147_major_category.csv"
-NATURE   = "/media/london_A/limingshi/somatic/Aging_analysis/_archive_20261202/RNA_age_gap_validation_20261024/results/nature_concordance_all/nature_human_aging_significant_classified.csv"
-UNIVERSE = "/media/dubai/home/limingshi/bioage_vs_age_rnaseqc_20261110/results/pathway_universe.csv"
-DEST     = "/media/london_A/limingshi/somatic/Aging_analysis/BioAge_embedding_20261202/SuppFig21_noBatch_20261205/figure/input/left_panel_152_major_category.csv"
+OUT      = os.environ.get("S21_OUT_DIR", ".")
+OLD147   = os.environ.get("S21_OLD147_TABLE", "input/left_panel_147_major_category.csv")
+NATURE   = os.environ["S21_NATURE_CONCORDANCE"]
+UNIVERSE = os.environ["S21_PATHWAY_UNIVERSE"]
+DEST     = os.environ.get("S21_DEST_TABLE", "input/left_panel_152_major_category.csv")
 
 
 def norm_k(s):

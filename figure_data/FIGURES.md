@@ -134,7 +134,9 @@ The directory names follow the delivered numbering. The extended-data figure num
 `Supp_Figures/` holds one directory per supplementary figure, numbered `Supp_Figure_N` as in the supplementary legends. The delivered series contains:
 
 `Supp_Figure_1`, `_2`, `_3`, `_4`, `_5`, `_7`, `_9`, `_10`, `_11`, `_12`, `_13`,
-`_14`, `_15`, `_16`, `_17`, `_18`, `_19`, `_20`, `_21` and `_23`.
+`_14`, `_15`, `_16`, `_17`, `_18`, `_19`, `_20` and `_23`.
+
+`Supp_Figure_17` also carries the pathway-network inputs (`input/network_152/`) that were previously delivered under a separate figure directory.
 
 Figures 14-17 cover the age-model analyses (SNV burden, permutation tests, tissue age-gap heterogeneity and the signature-removal comparison).
 

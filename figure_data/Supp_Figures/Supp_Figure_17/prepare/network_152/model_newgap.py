@@ -8,12 +8,13 @@ scripts/model_nobatch.py, so only the gap column changes.
 """
 import numpy as np, pandas as pd
 from scipy.stats import rankdata
+import os
 from pathlib import Path
 import sys
 
-WORK   = Path("/media/dubai/home/limingshi/.arkexp/tmpworkspace/-media-dubai-home-limingshi/rerun")
-SRC    = Path("/media/london_A/limingshi/somatic/Aging_analysis/BioAge_embedding_20261202/SuppFig21_covariate_20261205/data")
-EXPR   = Path("/media/dubai/home/limingshi/bioage_vs_age_rnaseqc_20261110")
+WORK   = Path(os.environ.get("S21_WORK_DIR", "rerun"))
+SRC    = Path(os.environ["S21_SRC_DATA"])
+EXPR   = Path(os.environ["S21_EXPR_DIR"])
 T9 = ["Adrenal_Gland", "Gallbladder", "Heart", "Liver", "Lung", "Muscle",
       "Pancreas", "Skin", "Whole_Blood"]
 

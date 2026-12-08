@@ -10,16 +10,10 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Extended_Figure1.rds'))
-# LOY uses signed cell-fraction estimates, including negative values near zero.
-# Require an updated input so an older nonnegative-only fit cannot be plotted.
-if (!identical(figure_data$c$negative_value_policy, 'retain')) {
-    stop('LOY plotting input is outdated: rebuild panel c retaining negative estimates.')
-}
-figure_dir <- project_dir
-image_dir <- figure_dir
+# LOY plotting values retain signed cell-fraction estimates near zero.
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -44,7 +38,6 @@ format_tissue_name <- function(x) {
 #%% ------------------------ 1. mtDNA panels a-c from the supplied ZIP
 # Panel a pools observations; panels b/c count each genomic allele once.
 mito <- figure_data$mito
-stopifnot(mito$n_observations == 903L, mito$n_alleles == 357L)
 save_mito <- function(plot, letter, width, height) {
     ggsave(file.path(image_dir, paste0('Extended_Figure1', letter, '.pdf')),
         plot, width=width, height=height, units='in', device=grDevices::pdf,

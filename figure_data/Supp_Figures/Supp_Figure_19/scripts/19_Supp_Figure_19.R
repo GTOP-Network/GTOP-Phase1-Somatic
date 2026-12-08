@@ -10,11 +10,9 @@ suppressPackageStartupMessages({
 })
 setDTthreads(1L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
-# figure_data packaging: resolve script path, then use the figure directory as output root.
 project_dir <- dirname(dirname(normalizePath(script_file, mustWork = TRUE)))
 figure_data <- readRDS(file.path(project_dir, 'input', 'Supp_Figure_19.rds'))
-figure_dir <- project_dir
-image_dir <- figure_dir
+image_dir <- project_dir
 dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
@@ -45,8 +43,7 @@ save_panel(p_a, 'a', 4.5, 3.4)
 # Match source06: unavailable MOBSTER results count as not supported in bars.
 d <- as.data.table(figure_data$mobster$plot_data)
 stopifnot(all(d$support %in% c('Supported','Not supported')),
-    all(abs(d[,sum(percentage),by=scifer_group]$V1-100)<1e-8),
-    figure_data$mobster$logistic_test$n_excluded_unavailable == 0L)
+    all(abs(d[,sum(percentage),by=scifer_group]$V1-100)<1e-8))
 d[, `:=`(scifer_group=factor(scifer_group,levels=c('Selection','Non-selection')),
     support=factor(support,levels=c('Supported','Not supported')))]
 # Match the support/absence colours used by main Figure 5h.

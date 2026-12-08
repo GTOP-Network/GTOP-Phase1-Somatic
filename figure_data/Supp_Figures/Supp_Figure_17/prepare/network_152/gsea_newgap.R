@@ -1,5 +1,11 @@
+# 上游数据目录由环境变量提供（不硬编码绝对路径）
+UNIVERSE <- Sys.getenv("S21_PATHWAY_UNIVERSE")
+NATURE   <- Sys.getenv("S21_NATURE_CONCORDANCE")
+if (!nzchar(UNIVERSE) || !nzchar(NATURE)) {
+  stop("Set S21_PATHWAY_UNIVERSE and S21_NATURE_CONCORDANCE")
+}
 suppressPackageStartupMessages({library(fgsea); library(data.table)})
-uni <- fread("/media/dubai/home/limingshi/bioage_vs_age_rnaseqc_20261110/results/pathway_universe.csv")
+uni <- fread(UNIVERSE)
 pathways <- lapply(split(uni$gene_symbol, uni$gs_name), unique)
 clean_rank <- function(dt, col) {
   v <- as.numeric(dt[[col]]); ok <- is.finite(v) & !is.na(dt$gene_symbol)
@@ -28,7 +34,7 @@ for (t in tis) {
 g <- rbindlist(res, fill=TRUE)
 fwrite(g, "gsea_newgap.csv")
 cat("\n=== 152 分母覆盖 ===\n")
-a <- fread("/media/london_A/limingshi/somatic/Aging_analysis/_archive_20261202/RNA_age_gap_validation_20261024/results/nature_concordance_all/nature_human_aging_significant_classified.csv")
+a <- fread(NATURE)
 sz <- uni[, .N, by=gs_name]; R152 <- a$gs_name[a$gs_name %in% sz$gs_name]
 for (md in unique(g$analysis)) {
   s <- g[analysis==md & padj<0.05]

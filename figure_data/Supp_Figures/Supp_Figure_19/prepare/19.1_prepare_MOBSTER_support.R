@@ -6,7 +6,8 @@ figure_dir <- dirname(dirname(normalizePath(.script_file)))
 suppressPackageStartupMessages(library(data.table))
 script <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value=TRUE)[1L])
 project <- dirname(dirname(normalizePath(script)))
-source_dir <- '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-03-30-Somatic/2026-11-12-mobster/output/06_plot_scifer_support'
+source_dir <- Sys.getenv("S19_MOBSTER_DIR")
+if (!nzchar(source_dir)) stop("Set S19_MOBSTER_DIR to the upstream 06_plot_scifer_support directory")
 paths <- file.path(source_dir,c('stacked_bar_data.tsv','logistic_mixed_test.tsv'))
 d <- fread(paths[1]); test <- fread(paths[2])
 stopifnot(nrow(test)==1L,all(d$support %in% c('Supported','Not supported')),

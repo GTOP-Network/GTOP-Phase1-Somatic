@@ -10,10 +10,12 @@ figure_dir <- dirname(dirname(normalizePath(.script_file)))
 setDTthreads(4L)
 script_file <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value = TRUE)[1L])
 project_dir <- dirname(dirname(normalizePath(script_file)))
-analysis_dir <- '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-03-30-Somatic'
+# 上游数据目录由环境变量提供
+analysis_dir <- Sys.getenv("UP_2024_2_19_ASIAN_GTEX_2026_03_30_SOMATIC")
 previous_dir <- commandArgs(TRUE)[1L]
 if (is.na(previous_dir)) stop('Supply the archived pre-v13 code directory.')
-comparison_dir <- '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-10-30-T2T/2026-12-04-compare'
+# 上游数据目录由环境变量提供
+comparison_dir <- Sys.getenv("UP_2026_10_30_T2T_2026_12_04_COMPARE")
 input_dir <- file.path(project_dir, 'input')
 validation_dir <- file.path(project_dir, 'validation')
 write_input <- function(data, name) {

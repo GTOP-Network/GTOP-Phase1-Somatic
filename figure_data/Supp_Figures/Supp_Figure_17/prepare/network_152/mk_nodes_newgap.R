@@ -1,3 +1,6 @@
+.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
+figure_dir <- dirname(dirname(normalizePath(.script_file)))
+
 suppressPackageStartupMessages(library(data.table))
 # The major category of every pathway comes from the 152-row table built by
 # build_major_category_152.py: Reactome and KEGG from their official hierarchies,
@@ -6,12 +9,12 @@ suppressPackageStartupMessages(library(data.table))
 # universe lacks had no category here and were silently dumped into "Other
 # cellular processes" below. That fallback is gone: the table now covers the whole
 # 152-pathway set, so a lookup miss is a genuine error and must fail loudly.
-IN2  <- "/media/london_A/limingshi/somatic/Aging_analysis/BioAge_embedding_20261202/SuppFig21_noBatch_20261205/figure/input"
+IN2  <- Sys.getenv("S21_INPUT_DIR", unset = file.path(figure_dir, "input"))
 OUT  <- "."; dir.create(file.path(OUT,"final"), showWarnings=FALSE)
 GSEA <- Sys.getenv("MK_GSEA_CSV", "gsea_newgap.csv")
-uni  <- fread("/media/dubai/home/limingshi/bioage_vs_age_rnaseqc_20261110/results/pathway_universe.csv")
+uni  <- fread(Sys.getenv("S21_PATHWAY_UNIVERSE"))
 gs   <- split(uni$gene_symbol, uni$gs_name)
-a    <- fread("/media/london_A/limingshi/somatic/Aging_analysis/_archive_20261202/RNA_age_gap_validation_20261024/results/nature_concordance_all/nature_human_aging_significant_classified.csv")
+a    <- fread(Sys.getenv("S21_NATURE_CONCORDANCE"))
 sz   <- uni[, .N, by=gs_name]; R152 <- a$gs_name[a$gs_name %in% sz$gs_name]
 lp   <- fread(file.path(IN2,"left_panel_152_major_category.csv"))[, .(pathway, major_category)]
 setkey(lp, pathway)

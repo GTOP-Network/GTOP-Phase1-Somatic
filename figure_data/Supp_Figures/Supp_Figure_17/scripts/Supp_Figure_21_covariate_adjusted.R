@@ -33,7 +33,7 @@ suppressPackageStartupMessages({
 HERE <- dirname(dirname(normalizePath(.script)))
 OUTDIR    <- Sys.getenv("NETWORK_OUT_DIR", HERE)
 VARIANT   <- Sys.getenv("NETWORK_VARIANT", "bio_tech")
-input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input"))
+input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input", "network_152"))
 result_dir <- file.path(OUTDIR, "validation_results")
 dir.create(result_dir, showWarnings = FALSE, recursive = TRUE)
 NODES_CSV <- file.path(input_dir, "right_panel_network_nodes.csv")

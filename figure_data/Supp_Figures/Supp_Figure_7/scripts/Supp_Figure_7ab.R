@@ -6,7 +6,8 @@ library(ggplot2)
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
 if (!requireNamespace("ggpointdensity", quietly = TRUE)) {
-  .libPaths(c(.libPaths(), "/media/Rome/home/kewei/R/x86_64-pc-linux-gnu-library/4.3"))
+  # 可选的本地 R 库路径，由环境变量提供
+if (nzchar(Sys.getenv("GGPOINTDENSITY_LIB"))) .libPaths(c(.libPaths(), Sys.getenv("GGPOINTDENSITY_LIB")))
 }
 
 # Mappability scores and summaries of differences in read ratios.

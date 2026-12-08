@@ -6,7 +6,8 @@ figure_dir <- dirname(dirname(normalizePath(.script_file)))
 suppressPackageStartupMessages(library(data.table))
 script <- sub('^--file=', '', grep('^--file=', commandArgs(FALSE), value=TRUE)[1L])
 project <- dirname(dirname(normalizePath(script)))
-source_dir <- '/media/dubai/home/zhangyun/2024-2-19-Asian-GTEx/2026-03-30-Somatic/2026-10-27-mtDNA/output/04_plot_functional_mtDNA_variants'
+# 上游数据目录由环境变量提供
+source_dir <- Sys.getenv("UP_OUTPUT_04_PLOT_FUNCTIONAL_MTDNA_VARIANTS")
 inclusion <- fread(file.path(source_dir, 'tissue_inclusion.tsv'))
 stopifnot(all(inclusion$included))
 z <- fread(file.path(source_dir, 'gene_donor_variants.tsv'))[gene_panel=='Protein-coding genes']
