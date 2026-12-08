@@ -45,11 +45,14 @@ Panels c-e are drawn as a single three-page file.
 
 | Panel | Content |
 |-------|---------|
-| a | Overview of the tissue-specific age-prediction model (schematic). |
 | b | Chronological age against predicted age, one panel per tissue. |
-| c | Age profiles of the selected features across tissues, grouped by coefficient sign. |
-| d | Heatmap of tissue age gaps across donors with covariate annotations. |
-| e | Change in prediction error after removing selected variants, relative to matched random deletions. |
+| c | Age profiles of the selected features across tissues, grouped by coefficient sign and feature family. |
+| c_vertical | Vertical-layout variant of panel c. |
+| d | Change in prediction error after removing assembly-unique variants, relative to matched random deletions. |
+| e | Per-donor tissue age-gap heatmap with covariate annotations. |
+| f_g | Signature-removal comparison of age-gap changes. |
+
+Panel letters follow the delivered scripts. The current manuscript legend renumbers the age estimates, so match panels by content rather than by letter.
 
 ### Figure_5 - putatively functional variants
 
@@ -87,7 +90,17 @@ The directory names follow the delivered numbering. The extended-data figure num
 | a | Mutation burden in the newly profiled tissue types. |
 | b | Proportion of unique variants found in the newly profiled tissues. |
 
-### Extended_Figures/Extended_Figure_3 - de novo component comparison
+### Extended_Figures/Extended_Figure_3 - mitochondrial DNA
+
+| Panel | Content |
+|-------|---------|
+| a | mtDNA coverage along the mitochondrial genome, one line per tissue. |
+| b | Estimated mtDNA copy number across tissues. |
+| c | Heteroplasmy distribution of mtDNA variants. |
+| d | Substitution classes of mtDNA variants. |
+| e | Functional annotation of mtDNA variants. |
+
+### Extended_Figures/Extended_Figure_3_cosine_similarity - de novo component comparison
 
 | Panel | Content |
 |-------|---------|
@@ -118,48 +131,12 @@ The directory names follow the delivered numbering. The extended-data figure num
 
 ## Supplementary figures
 
-`Supp_Figures/` contains two naming families:
+`Supp_Figures/` holds one directory per supplementary figure, numbered `Supp_Figure_N` as in the supplementary legends. The delivered series contains:
 
-- `Supp_Figure_N` - the numbered supplementary series.
-- `FigureX_related_Supp_Figure_N` - supplementary panels that belong with main figure X.
+`Supp_Figure_1`, `_2`, `_3`, `_4`, `_5`, `_7`, `_9`, `_10`, `_11`, `_12`, `_13`,
+`_14`, `_15`, `_16`, `_17`, `_18`, `_19`, `_20`, `_21` and `_23`.
 
-Both families are kept under their delivered names so that file names continue to match the source analyses. The panels of each figure follow the supplementary legends.
-
-| Directory |
-|-----------|
-| `Supp_Figure_1` |
-| `Supp_Figure_2` |
-| `Supp_Figure_3` |
-| `Supp_Figure_4` |
-| `Supp_Figure_5` |
-| `Supp_Figure_7` |
-| `Supp_Figure_9` |
-| `Supp_Figure_10` |
-| `Supp_Figure_11` |
-| `Supp_Figure_12` |
-| `Supp_Figure_13` |
-| `Supp_Figure_14` |
-| `Supp_Figure_18` |
-| `Supp_Figure_19` |
-| `Supp_Figure_20` |
-| `Supp_Figure_21` |
-| `Supp_Figure_23` |
-| `Figure1_related_Supp_Figure_6` |
-| `Figure3_related_Supp_Figure_16` |
-| `Figure3_related_Supp_Figure_17` |
-| `Figure4_related_Supp_Figure_1` |
-| `Figure4_related_Supp_Figure_2` |
-| `Figure4_related_Supp_Figure_3` |
-| `Figure4_related_Supp_Figure_4` |
-| `Figure4_related_Supp_Figure_5` |
-| `Figure5_related_Supp_Figure_1` |
-| `Figure5_related_Supp_Figure_2` |
-| `Figure5_related_Supp_Figure_27` |
-| `Figure5_related_Supp_Figure_28` |
-| `Figure5_related_Supp_Figure_29` |
-| `Figure5_related_Supp_Figure_30` |
-| `Figure5_related_Supp_Figure_31` |
-| `Figure5_related_Supp_Figure_32` |
+Figures 14-17 cover the age-model analyses (SNV burden, permutation tests, tissue age-gap heterogeneity and the signature-removal comparison).
 
 ## Adding a new figure
 

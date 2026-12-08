@@ -27,7 +27,7 @@ Each figure directory follows the same layout:
 
 ## Supplementary figures
 
-`Supp_Figures/` contains two naming families. Directories named `Supp_Figure_N` come from the numbered supplementary series; directories named `FigureX_related_Supp_Figure_N` group the supplementary panels that belong with main figure X. Both are kept as delivered so that file names continue to match the source analyses.
+`Supp_Figures/` holds one directory per supplementary figure, numbered `Supp_Figure_N` as in the supplementary legends.
 
 ## Running a figure script
 

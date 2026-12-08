@@ -50,3 +50,8 @@ if (!exists('.tissue_original_textGrob', envir=.GlobalEnv, inherits=FALSE)) {
   assign('textGrob',replacement,envir=ns)
   lockBinding('textGrob',ns)
 }
+
+# Accept the legacy model feature name in archived source tables.
+region_feature_name <- function(feature) {
+  replace(feature, !is.na(feature) & feature == "Unknown", "unlifted")
+}

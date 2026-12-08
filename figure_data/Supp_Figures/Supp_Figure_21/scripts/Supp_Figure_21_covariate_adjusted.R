@@ -27,9 +27,6 @@ suppressPackageStartupMessages({
   library(grid)
 })
 
-.script_file <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])
-figure_dir <- dirname(dirname(normalizePath(.script_file)))
-
 # resolve the package root from this script's own location
 .args0 <- commandArgs(trailingOnly = FALSE)
 .script <- sub("^--file=", "", grep("^--file=", .args0, value = TRUE)[1])

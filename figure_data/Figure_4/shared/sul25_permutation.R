@@ -28,7 +28,10 @@ plot_sul25_permutation <- function(folder, output, metric, x_label, percent = FA
       bins <- (seq(positions[1] - 0.5, positions[2] + 0.5) * 100 / n)
       observed_label <- sprintf("%.1f%% vs %.1f%%", observed, perm_mean)
     } else {
-      bins <- seq(1.8, 2.30, by = 0.025)
+      bin_width <- 0.025
+      lower <- min(1.8, floor(min(x, observed) / bin_width) * bin_width)
+      upper <- max(2.30, ceiling(max(x, observed) / bin_width) * bin_width)
+      bins <- seq(lower, upper, by = bin_width)
       observed_label <- sprintf("%.3f vs %.3f", observed, perm_mean)
     }
 
@@ -50,13 +53,13 @@ plot_sul25_permutation <- function(folder, output, metric, x_label, percent = FA
     mtext(x_label, side = 1, line = 2.3)
   }
 
-  grDevices::pdf(output, width = if (paired) 5.0 else 3.0, height = if (paired) 2.2 else 2.5, pointsize = 9)
+  grDevices::pdf(output, width = if (paired) 5.0 else 3.0, height = if (paired) 2.0 else 2.5, pointsize = 9)
   if (paired) par(mfrow = c(1, 2))
   for (i in seq_along(metric)) {
-    left_margin <- if (i == 1L) 4.3 else 2.65
-    par(mar = c(6.15, left_margin, 2.55, 0.85), mgp = c(2, 0.55, 0), tcl = -0.25)
+    par(mar = c(if (paired) 5.65 else 6.15, 4.3, if (paired) 2.4 else 2.55, .85),
+        mgp = c(2, .55, 0), tcl = -.25)
     draw_panel(metric[i], x_label[i], percent[i], complement[i])
-    if (i == 1L) mtext("Permutations per bin", side = 2, line = 2.9, cex = 0.93)
+    mtext("Permutations per bin", side = 2, line = 2.9, cex = .93)
   }
   par(fig = c(0, 1, 0, 0.19), mar = rep(0, 4), new = TRUE)
   plot.new()
