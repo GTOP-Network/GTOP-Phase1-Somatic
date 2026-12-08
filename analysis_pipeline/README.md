@@ -1,6 +1,6 @@
 # GTOP Phase 1 Somatic Analysis Pipeline
 
-The pipeline is organised in three parts. Each directory holds its own entry scripts, the helper scripts they call, and a README with the exact inputs and outputs.
+The pipeline is organised as six workflow directories at the top level. Each directory holds its entry script, the helper scripts it calls, and (where needed) a README with the exact inputs and outputs.
 
 ## Variant calling
 
@@ -16,21 +16,40 @@ The pipeline is organised in three parts. Each directory holds its own entry scr
 
 ## Mitochondrial SNV calling
 
-`mtSNV_calling/` calls somatic mtDNA SNVs from matched tissues. It takes a manifest with one alignment file per sample, prepares mitochondrial alignments, calls and filters SNVs, and builds the consensus call set.
+`mtSNV_calling/` calls somatic mtDNA SNVs from matched tissues. The entry script `mtSNV_calling.sh` drives the workflow; the helper modules it calls live in `mtSNV_calling/mtSNV/`.
 
 **Input:** the sample manifest, the mitochondrial references, and the caller resources listed in the script.
 
 **Expected output:** per-sample and cohort-level somatic mtDNA calls with heteroplasmy estimates.
 
-## Genome, mCA and selection analyses
+## Genome assembly and assessment
 
-`zhangyun_analysis_pipeline/` contains the analyses built on the donor assemblies and germline calls:
+`genome_assembly_and_assessment/` builds a haplotype-resolved diploid assembly for each donor, corrects small errors and assesses completeness and accuracy.
 
-- `genome_assembly_and_assessment/` - diploid assembly of each donor and its quality assessment.
-- `mCA_calling/` - phasing, copy-number classification and mosaic chromosomal alteration calling.
-- `variant_annotation_and_scoring/` - coding and regulatory annotation and scoring of somatic variants.
-- `selection_inference/` - clonal-selection modelling and dN/dS inference.
+**Input:** long-read (and, where available, Hi-C) data for the sample, the comparison references and the assessment libraries.
 
-**Input:** long-read and Hi-C data, aligned WGS data, germline calls and the reference resources named at the top of each entry script.
+**Expected output:** assemblies per haplotype with quality metrics and per-base assessment tracks.
 
-**Expected output:** assemblies with quality metrics, phased genotypes and mCA calls, per-variant annotation and scores, and per-sample selection estimates.
+## mCA calling
+
+`mCA_calling/` phases germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic chromosomal alterations with the cohort priors.
+
+**Input:** aligned WGS data, germline calls, phasing metadata and the cohort depth/copy-number resources.
+
+**Expected output:** phased genotypes, per-sample mCA calls with copy-number classification, and the event-level annotations.
+
+## Variant annotation and scoring
+
+`variant_annotation_and_scoring/` prepares model inputs, collects regulatory predictions, annotates motif disruption and scores coding and non-coding somatic variants.
+
+**Input:** the unified mutation table, the annotation resources, the tissue ontology and the precomputed model scores.
+
+**Expected output:** per-variant annotation and score tables.
+
+## Selection inference
+
+`selection_inference/` fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
+
+**Input:** the unified mutation table, measured sequencing depths and the curated driver-gene catalogue.
+
+**Expected output:** per-sample selection estimates, model fits, summary tables and dN/dS results.

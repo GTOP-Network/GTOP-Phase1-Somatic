@@ -8,7 +8,7 @@ import re
 import subprocess
 import sys
 
-spec = importlib.util.spec_from_file_location("hybrid_core", Path(__file__).with_name("02.2_hybrid_phasing.py"))
+spec = importlib.util.spec_from_file_location("hybrid_core", Path(__file__).with_name("hybrid_phasing.py"))
 core = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = core
 spec.loader.exec_module(core)

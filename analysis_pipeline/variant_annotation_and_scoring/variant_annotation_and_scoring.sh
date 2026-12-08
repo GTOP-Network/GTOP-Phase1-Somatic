@@ -11,7 +11,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 VARIANTS_VCF=/path/to/input/variants.vcf
 VARIANT_TISSUE=/path/to/input/variant_tissue.tsv
 MOTIF_VARIANTS=/path/to/input/motif_variants.tsv
-OUT=/path/to/output/03_variant_scoring
+OUT=/path/to/output/variant_scoring
 
 REF=/path/to/reference/hg38/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
 VEP_CACHE=/path/to/reference/vep
@@ -79,19 +79,19 @@ function functional_annotation() {
 
 # ---- 2. RNA-seq gene-mask AlphaGenome scores, including signed quantiles ----
 function alphagenome_prediction() {
-    python3 "$SCRIPT_DIR/03.1_generate_alphagenome_scores.py" \
+    python3 "$SCRIPT_DIR/generate_alphagenome_scores.py" \
         "$VARIANT_TISSUE" "$ONTOLOGY" "$ALPHAGENOME"
 }
 
 # ---- 3. Sei model inference and histone-adjusted sequence-class effects ----
 function sei_prediction() {
-    python3 "$SCRIPT_DIR/03.2_generate_sei_scores.py" \
+    python3 "$SCRIPT_DIR/generate_sei_scores.py" \
         "$VARIANTS_VCF" "$SEI_FRAMEWORK" "$OUT/sei_predictions" "$SEI"
 }
 
 # ---- 4. Strong JASPAR2022 motif effects ----
 function motifbreakr_prediction() {
-    Rscript "$SCRIPT_DIR/03.3_generate_motifbreakr.R" \
+    Rscript "$SCRIPT_DIR/generate_motifbreakr.R" \
         "$MOTIF_VARIANTS" 1e-4 > "$MOTIFBREAKR"
 }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Sourced by 02_mCA_calling.sh; uses its phasing inputs, references and outputs.
+# Sourced by mCA_calling.sh; uses its phasing inputs, references and outputs.
 # Beagle 5.1; original WhatsHap blocks supplied as reads.vcf.
 
 # ---- 1. Cohort statistical phasing from prepared targets and references ----
@@ -52,7 +52,7 @@ function hybrid_phasing() {
             mkdir -p "$work"
             bcftools view -s "$donor" -Ov "$PHASING_OUT/$scope/beagle.normalized.vcf" \
                 > "$work/statistical.vcf"
-            python3 "$SCRIPT_DIR/02.2_hybrid_phasing.py" \
+            python3 "$SCRIPT_DIR/hybrid_phasing.py" \
                 "$PHASING_INPUT/$scope/$donor/observed.vcf" "$work/statistical.vcf" \
                 "$PHASING_INPUT/$scope/$donor/reads.vcf" "$work/corrected.vcf" "$MIN_GQ"
             bgzip -c "$work/corrected.vcf" > "$work/corrected.vcf.gz"
@@ -73,11 +73,11 @@ function export_phased_genotypes() {
                 if [[ "$chromosome" == chrX && "$sex" == F ]]; then
                     file="$PHASING_OUT/chrX_female/$donor/corrected.vcf.gz"
                 else
-                    python3 "$SCRIPT_DIR/02.3_export_phased_genotypes.py" sex \
+                    python3 "$SCRIPT_DIR/export_phased_genotypes.py" sex \
                         "$PHASING_INPUT/$chromosome/$donor/observed.vcf" \
                         "$sex" "$donor" "$MIN_GQ" "$work/sex.vcf"
                     if [[ "$chromosome" == chrX ]]; then
-                        python3 "$SCRIPT_DIR/02.3_export_phased_genotypes.py" overlay \
+                        python3 "$SCRIPT_DIR/export_phased_genotypes.py" overlay \
                             "$work/sex.vcf" "$PHASING_OUT/PAR1/$donor/corrected.vcf" \
                             "$PHASING_OUT/PAR2/$donor/corrected.vcf" "$work/final.vcf"
                     else
@@ -97,7 +97,7 @@ function export_phased_genotypes() {
         else
             bcftools merge -m none -Ob -o "$PHASING_OUT/$chromosome.donors.bcf" "${files[@]}"
         fi
-        python3 "$SCRIPT_DIR/02.3_export_phased_genotypes.py" tissues \
+        python3 "$SCRIPT_DIR/export_phased_genotypes.py" tissues \
             "$PHASING_METADATA" "$PHASING_OUT/$chromosome.donors.bcf" \
             "$PHASING_OUT/$chromosome.tissues.vcf"
         bcftools view -Ob -o "$PHASING_OUT/$chromosome.tissues.bcf" "$PHASING_OUT/$chromosome.tissues.vcf"

@@ -22,7 +22,7 @@ curl -fL --retry 3 -o "$NUMT_SITES" \
 
 **Study inputs.** The manifest comprised 353 samples. Supply coordinate-sorted, indexed GRCh38 WGS BAMs with read groups and record the Haplocheck status of each sample in the manifest (`NO` → `PASS`, `YES` → `FAIL`, undetermined → `UNKNOWN`). The pipeline aligns mitochondrial reads to the standard and shifted references for Mutect2. If the original WGS BAMs for Mutserve are supplied separately, set `MUTSERVE_WGS_DIR` to the directory containing `<sample>.bam`.
 
-From `02_Variant_calling/`, run:
+From `mtSNV_calling/`, run:
 
 ```bash
 bash mtSNV_calling.sh samples.tsv results

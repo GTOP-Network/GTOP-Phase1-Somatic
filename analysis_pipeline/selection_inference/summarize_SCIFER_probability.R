@@ -5,7 +5,7 @@ setDTthreads(1L)
 
 # ---- 0. Inputs and the thresholds used by the current analysis ----
 args <- commandArgs(TRUE)
-if (length(args) != 4L) stop('Usage: Rscript 04.3_summarize_SCIFER_probability.R posterior_dir metadata.tsv samples.txt output_dir')
+if (length(args) != 4L) stop('Usage: Rscript summarize_SCIFER_probability.R posterior_dir metadata.tsv samples.txt output_dir')
 posterior_dir <- args[1L]
 metadata <- fread(args[2L])
 samples <- trimws(readLines(args[3L], warn = FALSE))

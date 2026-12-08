@@ -26,9 +26,9 @@ BEAGLE_SEED=20261020
 REF=/path/to/reference/hg38/resources_broad_hg38_v0_Homo_sapiens_assembly38.fasta
 APP=/path/to/software/mCAs_WGS
 RESOURCE=/path/to/reference/mCAs_WGS
-OUT=/path/to/output/02_mCA/existing_pcs/without_imputation/sample_id
-PHASING_OUT=/path/to/output/02_mCA/phasing
-LOY_OUT=/path/to/output/02_mCA/existing_pcs/without_imputation/LOY
+OUT=/path/to/output/mCA/existing_pcs/without_imputation/sample_id
+PHASING_OUT=/path/to/output/mCA/phasing
+LOY_OUT=/path/to/output/mCA/existing_pcs/without_imputation/LOY
 SAMPLE_RESULTS=/path/to/input/sample_results.tsv  # sample, donor, sex, result_dir; PAR1 counts only.
 PAR1_PHASE_MAP=/path/to/input/long_read_PAR1_phase_map.tsv
 # PAR1 map columns: donor,pos,ref,alt,phase_set,hap1_allele (long-read WhatsHap blocks).
@@ -59,7 +59,7 @@ SEX_MASK=/path/to/input/sample.sex_chromosome_cnv_mask.txt  # Optional x_candida
 
 # Run phasing once and sample once per prepared sample.
 # The cohort step only pools male PAR1 counts to infer LOY; it does not merge mCA events.
-source "$SCRIPT_DIR/02.1_phase_genotypes.sh"
+source "$SCRIPT_DIR/phase_genotypes.sh"
 
 main() {
     case "${1:-sample}" in
@@ -133,7 +133,7 @@ function classify_autosomal_calls() {
             "$PC_PREFIX" "$GC_MASKS" "$OUT/%s.counts.bin.bgz" 0.08 20 \
             "$OUT/$CHR/depth.tsv" "$OUT/$CHR/depth.1kb.tsv"
     fi
-    python3 "$SCRIPT_DIR/02.4_classify_copy_number.py" \
+    python3 "$SCRIPT_DIR/classify_copy_number.py" \
         "$OUT/$CHR" "$ARTIFACT" "$TISSUE" "$SEX_FILE"
 }
 
@@ -164,7 +164,7 @@ function raw_X_PAR_candidates() {
 
 # ---- 9. Read-backed PAR1 haplotype counts, using the actual public X REF-bias ----
 function par1_allele_counts() {
-    python3 "$SCRIPT_DIR/02.5_infer_PAR1_LOY.py" sample \
+    python3 "$SCRIPT_DIR/infer_PAR1_LOY.py" sample \
         --sample "$SAMPLE" --donor "$DONOR" --ad-bcf "$OUT/chrX/AD.bcf" \
         --ref-bias-file "$RESOURCE/10k.WGS.ref_bias.txt.gz" \
         --par1-phase-map "$PAR1_PHASE_MAP" --output "$OUT/PAR1.counts.json"
@@ -172,7 +172,7 @@ function par1_allele_counts() {
 
 # ---- 10. Pool tissues within donor/phase-set to orient Y, then CF = 1 - Y/X ----
 function infer_PAR1_LOY() {
-    python3 "$SCRIPT_DIR/02.5_infer_PAR1_LOY.py" cohort "$SAMPLE_RESULTS" "$LOY_OUT"
+    python3 "$SCRIPT_DIR/infer_PAR1_LOY.py" cohort "$SAMPLE_RESULTS" "$LOY_OUT"
 }
 
 main "$@"
