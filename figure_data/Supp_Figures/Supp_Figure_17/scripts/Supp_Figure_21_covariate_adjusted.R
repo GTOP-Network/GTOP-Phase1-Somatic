@@ -99,7 +99,12 @@ nodes[, module := factor(module, levels = mod_lv)]
 # colliding. Scaling the canvas keeps the data-to-label ratio, and the panel
 # limits are derived from the content afterwards, so nothing is printed smaller.
 CANVAS_SCALE <- as.numeric(Sys.getenv("NETWORK_CANVAS_SCALE", "1"))
-W <- 104 * CANVAS_SCALE; H <- 64 * CANVAS_SCALE
+# The canvas the class discs are packed onto. A separate width factor stretches
+# the packing horizontally, which is what widens the network itself; NETWORK_PAGE_ASPECT
+# only widens the paper. Without this the packing stays square (span x/y ~ 0.96)
+# no matter how wide the page is, so the extra width just becomes white margin.
+W <- 104 * CANVAS_SCALE * as.numeric(Sys.getenv("NETWORK_CANVAS_STRETCH", "1"))
+H <- 64 * CANVAS_SCALE
 # Surface gap between circles of one module. 0.12 reproduces the published panel
 # for the 128-node set; a set with more pathways per cluster needs a little more
 # room or the module label has nowhere to sit inside its own disc.
@@ -312,6 +317,32 @@ nodes[, c("x", "y") := {
        yc0 + dx * sin(ROT_TH) + dy * cos(ROT_TH))
 }]
 
+# Widen the finished packing along x. The packing algorithm seats each class
+# disc at the grid point nearest the canvas centre, so feeding it a wider canvas
+# does not widen the result -- it just re-centres the same roughly circular blob.
+# Stretching AFTER the packing is what actually moves discs apart horizontally.
+# Only x is scaled, and every radius and every y coordinate is left alone, so the
+# circles stay round and no two of them can start to overlap from this step.
+XSTRETCH <- as.numeric(Sys.getenv("NETWORK_XSTRETCH", "1"))
+if (XSTRETCH != 1) {
+  # Stretch the gap BETWEEN the class discs, not the discs themselves. Scaling
+  # every x coordinate widened the spaces inside each cluster too, which is what
+  # turned every module into an ellipse (x/y extent ratio 1.3-1.4, matching
+  # XSTRETCH). Each module is now moved as a rigid body along x, so its internal
+  # shape -- and therefore its roundness -- is preserved exactly; only the
+  # distance to the other modules grows.
+  gcx <- mean(range(nodes$x))
+  for (m in levels(nodes$module)) {
+    z <- which(nodes$module == m)
+    # Translate the cluster; never scale its internal coordinates.
+    cx <- mean(nodes$x[z])
+    nodes$x[z] <- nodes$x[z] + (gcx + (cx - gcx) * XSTRETCH - cx)
+  }
+  cat(sprintf("x stretched by %.2f between modules: span x %.1f -> %.1f units\n",
+              XSTRETCH, (max(nodes$x) - min(nodes$x)) / XSTRETCH,
+              max(nodes$x) - min(nodes$x)))
+}
+
 # A pure rotation leaves the four bottom clusters at noticeably different heights
 # (at 70 degrees they span about seven units), so their text would print as a
 # ragged row. Set their centroids on one shared baseline instead: each cluster is
@@ -420,7 +451,11 @@ lab[, c("lx", "ly") := NA_real_]
 # does not touch any label already placed, and stays clear of the legend's corner.
 # The circle test is the important one: it is what keeps text off the nodes.
 LEG_PAD <- 3.0 * 2 / 3            # mm of clear space demanded around the legend box
-NODE_LAB_GAP <- 1.10 * 2 / 3      # mm between a label box and a circle outline
+# mm between a label box and a circle outline. 1.10 mm prints about 0.7 pt and
+# reads as the text sitting on the disc; the default is widened so a label that
+# has to sit directly above a cluster still shows clear white between them.
+NODE_LAB_GAP_MM <- as.numeric(Sys.getenv("NETWORK_LABEL_GAP_MM", "1.60"))
+NODE_LAB_GAP <- NODE_LAB_GAP_MM * 2 / 3
 LEG_BOX <- NULL
 free_slot <- function(i, cx, cy, hw, hh, rad = nodes$r_plot) {
   o <- setdiff(seq_len(nrow(lab)), i)
