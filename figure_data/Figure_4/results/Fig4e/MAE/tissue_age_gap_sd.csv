@@ -1,0 +1,10 @@
+tissue,n_donors,age_gap_sd_scaled,y_plot,fill_color,gap_scale
+Pancreas,41,1.12289763078697,9,#EFC88B,tissue MAE
+Muscle,34,1.07815660432765,8,#EFC88B,tissue MAE
+Liver,40,1.06858280800681,7,#EFC88B,tissue MAE
+Skin,26,1.06031123806334,6,#EFC88B,tissue MAE
+Adrenal_Gland,37,0.978296656077477,5,#EFC88B,tissue MAE
+Gallbladder,33,0.911925080331483,4,#EFC88B,tissue MAE
+Heart,10,0.893177311124359,3,#EFC88B,tissue MAE
+Whole_Blood,62,0.750751210328517,2,#EFC88B,tissue MAE
+Lung,10,0.64935893942811,1,#EFC88B,tissue MAE
