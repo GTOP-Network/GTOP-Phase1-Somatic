@@ -61,7 +61,7 @@ primary[,(adjusted_outcome):=get(outcome)-
           rowSums(sapply(controls,function(v)beta[[v]]*(primary[[v]]-cov_medians[[v]])))]
 
 colors <- c('<50'='#56B4E9','50-59'='#8F8495','>=60'='#D46A48')
-labels <- c('<50'='<50 years','50-59'='50-59 years','>=60'='60+ years')
+labels <- c('<50'='<=49','50-59'='50–59','>=60'='>=60')
 annot_label <- sprintf('P = %.4f', full$row$p)
 p <- ggplot(primary,aes(age,.data[[adjusted_outcome]]))+
  geom_point(aes(colour=age_group),size=1.6,alpha=.85)+
@@ -80,5 +80,6 @@ p <- ggplot(primary,aes(age,.data[[adjusted_outcome]]))+
        legend.text=element_text(size=8,colour='black'),legend.key.size=grid::unit(8,'pt'),
        legend.box.margin=margin(t=1),plot.margin=margin(6,7,4,6))
 points_dir <- out_dir
-grDevices::pdf(file.path(points_dir,'S16c.pdf'),width=2.95,height=2.20,useDingbats=FALSE)
+grDevices::pdf(file.path(points_dir,'S16c.pdf'),width=2.95,height=2.20,useDingbats=FALSE,
+               encoding='WinAnsi.enc')
 print(p);dev.off()

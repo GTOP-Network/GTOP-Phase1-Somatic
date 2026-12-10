@@ -38,17 +38,17 @@ The pipeline is organised as seven workflow directories at the top level. Each d
 
 **Expected output:** assemblies per haplotype with quality metrics and per-base assessment tracks.
 
-## mCA calling
+## Somatic CNA calling
 
-`mCA_calling/` phases germline genotypes, corrects phase blocks, exports observed genotypes and calls mosaic chromosomal alterations with the cohort priors.
+`somatic_CNA_calling/` calls mosaic chromosomal alterations from the phased genotypes with the cohort priors. The entry script `somatic_CNA_calling.sh` runs the call, then `classify_copy_number.py` assigns copy-number states and `infer_PAR1_LOY.py` infers PAR1 status and loss of Y.
 
-**Input:** aligned WGS data, germline calls, phasing metadata and the cohort depth/copy-number resources.
+**Input:** aligned WGS data, germline calls, the cohort depth and copy-number resources.
 
-**Expected output:** phased genotypes, per-sample mCA calls with copy-number classification, and the event-level annotations.
+**Expected output:** per-sample somatic CNA calls with copy-number classification, PAR1 and LOY status, and the event-level annotations.
 
 ## Variant annotation and scoring
 
-`variant_annotation_and_scoring/` prepares model inputs, collects regulatory predictions, annotates motif disruption and scores coding and non-coding somatic variants.
+`variant_annotation_and_scoring/` annotates coding variants with `deleterious_variant_annotation.sh`, then collects regulatory predictions and annotates motif disruption with `generate_alphagenome_scores.py`, `generate_sei_scores.py` and `generate_motifbreakr.R`.
 
 **Input:** the unified mutation table, the annotation resources, the tissue ontology and the precomputed model scores.
 
@@ -56,7 +56,7 @@ The pipeline is organised as seven workflow directories at the top level. Each d
 
 ## Selection inference
 
-`selection_inference/` fits clonal-selection models, summarises the fitted parameters and estimates coding dN/dS.
+`selection_inference/` fits the clonal-selection models (`fit_SCIFER.py`, `fit_MOBSTER.R`) and estimates coding dN/dS with `dNdS_inference.R`.
 
 **Input:** the unified mutation table, measured sequencing depths and the curated driver-gene catalogue.
 

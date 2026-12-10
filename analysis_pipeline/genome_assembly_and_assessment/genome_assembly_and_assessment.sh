@@ -156,9 +156,6 @@ function hmm_flagger_assessment() {
         --inputBed "$OUT/hmm_flagger/final_flagger_prediction.bed" \
         --outputBed "$OUT/hmm_flagger/final_flagger_prediction.conservative.bed" \
         --threads "$THREADS"
-    # Preserve raw output; publish conservative calls for downstream masking.
-    cp "$OUT/hmm_flagger/final_flagger_prediction.bed" "$OUT/flagger.raw.bed"
-    cp "$OUT/hmm_flagger/final_flagger_prediction.conservative.bed" "$OUT/flagger.bed"
 }
 
 main "$@"

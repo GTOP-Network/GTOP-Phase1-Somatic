@@ -29,26 +29,25 @@ plot_sul23_pearson <- function(package, panel, data_file, count_column, y_label,
                       slope_ci_lower_per_decade = 10 * (slope - critical * slope_se),
                       slope_ci_upper_per_decade = 10 * (slope + critical * slope_se))
 
-  # Display log-transformed counts adjusted to the cohort's mean tissue composition.
-  d$adjusted_log_count <- mean(d$log_count) + slope * (d$age - mean(d$age)) + resid(fit)
-  age <- seq(min(d$age), max(d$age), length.out = 100L)
-  reference <- matrix(rep(colMeans(design), each = length(age)), nrow = length(age),
-                      dimnames = list(NULL, colnames(design)))
-  reference[, "age"] <- age
-  pred <- drop(reference %*% coef(fit))
-  margin <- critical * sqrt(pmax(0, rowSums((reference %*% covariance) * reference)))
-  line <- data.frame(age = age, pred = pred, lower = pred - margin, upper = pred + margin)
+  # The residualized slope equals the age coefficient in the tissue-adjusted model.
+  d$age_residual <- age_residual
+  d$count_residual <- count_residual
+  age_grid <- sort(unique(c(seq(min(age_residual), max(age_residual), length.out = 100L), 0)))
+  pred <- slope * age_grid
+  margin <- critical * slope_se * abs(age_grid)
+  line <- data.frame(age_residual = age_grid, pred = pred,
+                     lower = pred - margin, upper = pred + margin)
   results <- file.path(package, "results", panel)
   dir.create(results, recursive = TRUE, showWarnings = FALSE)
   write.table(stats, file.path(results, "pearson_age_statistics.tsv"), sep = "\t", row.names = FALSE)
   write.table(line, file.path(results, "pearson_age_predictions.tsv"), sep = "\t", row.names = FALSE)
 
   d$panel <- panel_title
-  labels <- data.frame(panel = d$panel[1], x = min(age) - .035 * diff(range(age)), text = sprintf("%s = %.2f\nP = %s", pearson_label, r, format.pval(p, digits = 3)))
-  plot <- ggplot2::ggplot(d, ggplot2::aes(age, adjusted_log_count)) +
-    ggplot2::geom_ribbon(data = line, ggplot2::aes(age, ymin = lower, ymax = upper),
+  labels <- data.frame(panel = d$panel[1], x = min(age_residual) - .035 * diff(range(age_residual)), text = sprintf("%s = %.2f\nP = %s", pearson_label, r, format.pval(p, digits = 3)))
+  plot <- ggplot2::ggplot(d, ggplot2::aes(age_residual, count_residual)) +
+    ggplot2::geom_ribbon(data = line, ggplot2::aes(age_residual, ymin = lower, ymax = upper),
                          inherit.aes = FALSE, fill = "grey75", alpha = .4) +
-    ggplot2::geom_line(data = line, ggplot2::aes(age, pred), inherit.aes = FALSE,
+    ggplot2::geom_line(data = line, ggplot2::aes(age_residual, pred), inherit.aes = FALSE,
                       colour = "grey25", linewidth = .65) +
     ggplot2::geom_point(ggplot2::aes(colour = tissue_group), size = 1.9) +
     ggplot2::geom_text(data = labels, ggplot2::aes(x = x, y = Inf, label = text),
@@ -60,7 +59,9 @@ plot_sul23_pearson <- function(package, panel, data_file, count_column, y_label,
     ggplot2::scale_x_continuous(breaks = seq(20, 80, 10), expand = ggplot2::expansion(mult = c(.06, .08))) +
     ggplot2::scale_y_continuous(expand = ggplot2::expansion(mult = c(.06, .22))) +
     ggplot2::facet_wrap(~panel) +
-    ggplot2::labs(x = "Chronological age (y)", y = bquote(atop("Tissue-adjusted", log[10]*"("*.(y_label)*" + 1)")), colour = NULL) +
+    ggplot2::labs(x = "Age residual (years)",
+                  y = bquote(atop(log[10]*"("*.(y_label)*" + 1)", "residual")),
+                  colour = NULL) +
     ggplot2::guides(colour = ggplot2::guide_legend(ncol = 3, byrow = TRUE)) +
     ggplot2::theme_bw(base_size = 11) +
     ggplot2::theme(panel.grid = ggplot2::element_blank(),

@@ -1,5 +1,6 @@
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
 package <- dirname(dirname(normalizePath(script)))
+dir.create(file.path(package, "reproduced"), recursive = TRUE, showWarnings = FALSE)
 # Fig4e 结果在主图目录下（S16d 复用）。优先本地，回退到 main_fig/Figure4
 results <- file.path(package, "results/Fig4e/MAE")
 if (!dir.exists(results)) {

@@ -4,7 +4,7 @@ plot_sul25_permutation <- function(folder, output, metric, x_label, percent = FA
   paired <- length(metric) == 2L
   summary <- read.csv(file.path(folder, "summary.csv"), row.names = "statistic")
   null <- read.csv(file.path(folder, "null_distribution.csv"))
-  stopifnot(nrow(null) == 1000L)
+  stopifnot(nrow(null) == 10000L)
   n <- unique(summary$eligible_donors)
   stopifnot(length(n) == 1L)
 
@@ -26,13 +26,11 @@ plot_sul25_permutation <- function(folder, output, metric, x_label, percent = FA
     if (percent) {
       positions <- range(round(c(x, observed) * n / 100))
       bins <- (seq(positions[1] - 0.5, positions[2] + 0.5) * 100 / n)
-      observed_label <- sprintf("%.1f%% vs %.1f%%", observed, perm_mean)
     } else {
       bin_width <- 0.025
       lower <- min(1.8, floor(min(x, observed) / bin_width) * bin_width)
       upper <- max(2.30, ceiling(max(x, observed) / bin_width) * bin_width)
       bins <- seq(lower, upper, by = bin_width)
-      observed_label <- sprintf("%.3f vs %.3f", observed, perm_mean)
     }
 
     distribution <- hist(x, breaks = bins, plot = FALSE)
@@ -48,12 +46,12 @@ plot_sul25_permutation <- function(folder, output, metric, x_label, percent = FA
     box(bty = "l")
     abline(v = perm_mean, col = mean_color, lty = 2, lwd = 1.15)
     abline(v = observed, col = observed_color, lwd = 1.6)
-    mtext(sprintf("%s   |   P = %.3f", observed_label, stats$p_lower),
+    mtext(sprintf("P = %#.2g", stats$p_lower),
           side = 3, line = 1, cex = 0.83)
     mtext(x_label, side = 1, line = 2.3)
   }
 
-  grDevices::pdf(output, width = if (paired) 5.0 else 3.0, height = if (paired) 2.0 else 2.5, pointsize = 9)
+  grDevices::pdf(output, width = if (paired) 5.6 else 3.0, height = if (paired) 2.0 else 2.5, pointsize = 9)
   if (paired) par(mfrow = c(1, 2))
   for (i in seq_along(metric)) {
     par(mar = c(if (paired) 5.65 else 6.15, 4.3, if (paired) 2.4 else 2.55, .85),

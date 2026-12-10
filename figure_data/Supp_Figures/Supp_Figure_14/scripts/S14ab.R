@@ -2,11 +2,9 @@ script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)
 package <- dirname(dirname(normalizePath(script)))
 source(file.path(package, "shared/sul23_raw_count_pearson.R"))
 nuclear <- plot_sul23_pearson(package, "S14a", "nuclear_burden_cohort.tsv",
-                             "total_count", "nuclear SNV count", "Nuclear SNV", 300L, 65L,
-                             pearson_label = "Pearson r")
+                             "total_count", "nuclear SNV count", "Nuclear SNV", 300L, 65L)
 mito <- plot_sul23_pearson(package, "S14b", "mitochondrial_burden_cohort.tsv",
-                          "Mutation_count", "mtDNA SNV count", "Mito SNV", 294L, 62L,
-                          pearson_label = "Pearson r")
+                          "Mutation_count", "mtDNA SNV count", "Mito SNV", 294L, 62L)
 combined <- patchwork::wrap_plots(nuclear, mito, nrow = 1L, guides = "collect") &
   ggplot2::guides(colour = ggplot2::guide_legend(nrow = 1L)) &
   ggplot2::theme(

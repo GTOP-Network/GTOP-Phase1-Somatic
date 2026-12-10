@@ -32,7 +32,7 @@ suppressPackageStartupMessages({
 .script <- sub("^--file=", "", grep("^--file=", .args0, value = TRUE)[1])
 HERE <- dirname(dirname(normalizePath(.script)))
 OUTDIR    <- Sys.getenv("NETWORK_OUT_DIR", HERE)
-VARIANT   <- Sys.getenv("NETWORK_VARIANT", "bio_tech")
+VARIANT   <- Sys.getenv("NETWORK_VARIANT", "age_gap_noBatch")
 input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input", "network_152"))
 result_dir <- file.path(OUTDIR, "validation_results")
 dir.create(result_dir, showWarnings = FALSE, recursive = TRUE)

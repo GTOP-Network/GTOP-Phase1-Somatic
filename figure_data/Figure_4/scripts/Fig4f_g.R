@@ -20,7 +20,7 @@ combined <- fread(file.path(base, "performance_filtered_age_gap.csv"))
 joint <- fread(file.path(base, "joint_summary_all.csv"))
 
 variant_counts <- fread(file.path(base, "signature_variant_counts.csv"))
-perf <- merge(combined[n_samples >= 3], variant_counts, by = "signature")
+perf <- merge(combined[n_samples > 3], variant_counts, by = "signature")
 perf[, `:=`(impact_signed = overall_dMAE - overall_random_median,
             impact_p = overall_p)]
 signature_label <- function(signature) {
@@ -28,7 +28,7 @@ signature_label <- function(signature) {
 }
 perf[, label := signature_label(signature)]
 eligible <- merge(
-  combined[n_samples >= 3 & overall_p > p_cutoff, .(signature, n_samples)],
+  combined[n_samples > 3 & overall_p > p_cutoff, .(signature, n_samples)],
   variant_counts, by = "signature"
 )
 eligible[, label := signature_label(signature)]
