@@ -1,6 +1,6 @@
 # Figure Data
 
-Input tables and plotting scripts for the figures in the manuscript. See [FIGURES.md](FIGURES.md) for what each figure and panel shows.
+Input tables and plotting scripts for the five main figures in the manuscript. See [FIGURES.md](FIGURES.md) for what each figure and panel shows.
 
 ## Layout
 
@@ -10,8 +10,7 @@ figure_data/
 ├── Figure_2/
 ├── Figure_3/
 ├── Figure_4/
-├── Figure_5/
-
+└── Figure_5/
 ```
 
 Each figure directory follows the same layout:
