@@ -54,7 +54,7 @@ save_pdf <- function(plot, filename, width, height) {
   dev.off()
 }
 note <- '* Muscle refit excluding D141-0087'
-palette <- fread(file.path(PACKAGE, "input", "S14b", "tissues.tsv"))
+palette <- fread(file.path(PACKAGE, "input", "tissues.tsv"))
 stopifnot(!anyDuplicated(palette$tissue_group), setequal(order_t, palette$tissue_group))
 cols <- setNames(palette$colour, palette$tissue_group)
 p <- ggplot(dat, aes(true_age, predicted_age)) +
