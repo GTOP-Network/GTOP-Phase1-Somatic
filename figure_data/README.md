@@ -11,8 +11,7 @@ figure_data/
 ├── Figure_3/
 ├── Figure_4/
 ├── Figure_5/
-├── Extended_Figures/
-└── Supp_Figures/
+
 ```
 
 Each figure directory follows the same layout:
@@ -24,9 +23,7 @@ Each figure directory follows the same layout:
 └── scripts/             # the plotting code
 ```
 
-## Supplementary figures
-
-`Supp_Figures/` holds one directory per supplementary figure, numbered `Supp_Figure_N` as in the supplementary legends.
+Only the five main figures are included in this release; the extended-data and supplementary figures are not part of this repository.
 
 ## Running a figure script
 

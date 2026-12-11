@@ -1,2 +1,0 @@
-"n_samples"	"n_donors"	"n_tissues"	"partial_pearson_r"	"donor_cluster_HC3_p"	"cluster_df"	"log10_count_plus1_change_per_decade"	"slope_ci_lower_per_decade"	"slope_ci_upper_per_decade"
-300	65	9	0.204212226570627	0.00897281094871981	64	0.0643146314462307	0.0166459785826477	0.111983284309814

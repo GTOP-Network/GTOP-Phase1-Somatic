@@ -18,7 +18,7 @@ Codes for data processing and downstream analyses are available in the [analysis
 
 ## Figure data
 
-Input tables and plotting scripts for the main, extended and supplementary figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md), and the content of every panel is listed in [figure_data/FIGURES.md](figure_data/FIGURES.md).
+Input tables and plotting scripts for the five main figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md), and the content of every panel is listed in [figure_data/FIGURES.md](figure_data/FIGURES.md).
 
 ## Data access
 

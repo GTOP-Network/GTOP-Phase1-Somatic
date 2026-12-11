@@ -1,12 +1,12 @@
 # Figure Guide
 
-What each figure directory contains, panel by panel. The panel letters follow the manuscript figure legends; the file that draws a panel carries the same letters (for example `Figure_4/03_Fig4d.pdf` belongs to panel d of Figure 4).
+What each main figure directory contains, panel by panel. The panel letters follow the manuscript figure legends; the file that draws a panel carries the same letters (for example `Figure_4/Fig4d.pdf` belongs to panel d of Figure 4).
+
+Only the main figures are included in this repository. The extended-data and supplementary figure inputs are not part of this release.
 
 Panels that are schematic drawings rather than code-generated plots are listed without an input table. All other panels have their data in the `input/` directory of the same figure.
 
-## Main figures
-
-### Figure_1 - atlas overview and variant discovery
+## Figure_1 - atlas overview and variant discovery
 
 | Panel | Content |
 |-------|---------|
@@ -16,7 +16,7 @@ Panels that are schematic drawings rather than code-generated plots are listed w
 | d | Genomic stratification of the variants shared between the two references and of the assembly-only variants. |
 | e | Per-sample nuclear SNV/indel burden, mtDNA variant counts and CNA events across tissues, with base-substitution composition and donor annotations. |
 
-### Figure_2 - tissue sharing and variant origin
+## Figure_2 - tissue sharing and variant origin
 
 | Panel | Content |
 |-------|---------|
@@ -29,7 +29,7 @@ Panels that are schematic drawings rather than code-generated plots are listed w
 | g | Mean absolute VAF ratio between tissue pairs at fixed VAF-ratio percentiles. |
 | h | Donor age against the absolute log2 VAF ratio for tissue pairs with marked asymmetry. |
 
-### Figure_3 - mutational signatures
+## Figure_3 - mutational signatures
 
 | Panel | Content |
 |-------|---------|
@@ -41,7 +41,7 @@ Panels that are schematic drawings rather than code-generated plots are listed w
 
 Panels c-e are drawn as a single three-page file.
 
-### Figure_4 - mutation-based age estimates
+## Figure_4 - mutation-based age estimates
 
 | Panel | Content |
 |-------|---------|
@@ -52,9 +52,9 @@ Panels c-e are drawn as a single three-page file.
 | e | Per-donor tissue age-gap heatmap with covariate annotations. |
 | f_g | Signature-removal comparison of age-gap changes. |
 
-Panel letters follow the delivered scripts. The current manuscript legend renumbers the age estimates, so match panels by content rather than by letter.
+Panels follow the delivered scripts and match the current manuscript legend by content.
 
-### Figure_5 - putatively functional variants
+## Figure_5 - putatively functional variants
 
 | Panel | Content |
 |-------|---------|
@@ -68,78 +68,6 @@ Panel letters follow the delivered scripts. The current manuscript legend renumb
 | h | Proportion of samples with selection evidence by variant class. |
 | i | VAF distributions of deleterious variants by gene class. |
 
-## Extended Data figures
-
-The directory names follow the delivered numbering. The extended-data figure numbering in the current manuscript differs (the manuscript starts with the assembly assessment figure, which is not present here), so always match a directory to the manuscript legend by content.
-
-### Extended_Figures/Extended_Figure_1 - mtDNA and copy-number landscape
-
-| Panel | Content |
-|-------|---------|
-| a | Heteroplasmy distribution of mtDNA variants. |
-| b | Substitution classes of mtDNA variants. |
-| c | Functional annotation of mtDNA variants. |
-| d | Distribution of autosomal CNAs across chromosomes and tissues. |
-| e | Age against median cell fraction of autosomal CNAs. |
-| f | Age against Y-chromosome loss. |
-
-### Extended_Figures/Extended_Figure_2 - mutation burden across tissues
-
-| Panel | Content |
-|-------|---------|
-| a | Mutation burden in the newly profiled tissue types. |
-| b | Proportion of unique variants found in the newly profiled tissues. |
-
-### Extended_Figures/Extended_Figure_3 - mitochondrial DNA
-
-| Panel | Content |
-|-------|---------|
-| a | mtDNA coverage along the mitochondrial genome, one line per tissue. |
-| b | Estimated mtDNA copy number across tissues. |
-| c | Heteroplasmy distribution of mtDNA variants. |
-| d | Substitution classes of mtDNA variants. |
-| e | Functional annotation of mtDNA variants. |
-
-### Extended_Figures/Extended_Figure_3_cosine_similarity - de novo component comparison
-
-| Panel | Content |
-|-------|---------|
-| a | Cosine similarity between SPE and HDP components within each tissue. |
-| b | Cosine similarity between SPE and MuSiCal components within each tissue. |
-| c-e | Cross-tissue cosine similarity matrices for SPE, HDP and MuSiCal. |
-
-### Extended_Figures/Extended_Figure_4 - mutation spectra of the extracted components
-
-96-class substitution spectra of the nine de novo components, one spectrum per component.
-
-### Extended_Figures/Extended_Figure_5 - signature distribution
-
-| Panel | Content |
-|-------|---------|
-| a | Mutation burden and signature contributions per sample. |
-| b | Proportions of the clock-like signatures SBS1, SBS5 and SBS40a across tissues. |
-| c | Reconstruction cosine similarity with and without mismatch-repair signatures. |
-
-### Extended_Figures/Extended_Figure_6 - deleterious variant predictions
-
-| Panel | Content |
-|-------|---------|
-| a | Overlap of the deleteriousness predictions from the seven methods. |
-| b | Proportion of variants supported by at least one method. |
-| c | Functional annotation of somatic mtDNA variants per gene. |
-| d | Number of deleterious variants per donor, by tissue. |
-
-## Supplementary figures
-
-`Supp_Figures/` holds one directory per supplementary figure, numbered `Supp_Figure_N` as in the supplementary legends. The delivered series contains:
-
-`Supp_Figure_1`, `_2`, `_3`, `_4`, `_5`, `_7`, `_9`, `_10`, `_11`, `_12`, `_13`,
-`_14`, `_15`, `_16`, `_17`, `_18`, `_19`, `_20` and `_23`.
-
-`Supp_Figure_17` also carries the pathway-network inputs (`input/network_152/`) that were previously delivered under a separate figure directory.
-
-Figures 14-17 cover the age-model analyses (SNV burden, permutation tests, tissue age-gap heterogeneity and the signature-removal comparison).
-
 ## Adding a new figure
 
-Create a directory named `Figure_N`, `Extended_Figure_N` or `Supp_Figure_N`, put the data tables in `input/` (with shared helper functions in `input/shared/`) and the plotting code in `scripts/`. Name the output file after the panels it contains, using the same letters as the manuscript legend.
+Create a directory named `Figure_N`, put the data tables in `input/` (with shared helper functions in `input/shared/`) and the plotting code in `scripts/`. Name the output file after the panels it contains, using the same letters as the manuscript legend.
