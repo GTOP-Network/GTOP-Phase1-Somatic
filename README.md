@@ -13,7 +13,7 @@ GTOP-Phase1-Somatic/
 
 ## Figure data
 
-Input tables and plotting scripts for the five main figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md), and the content of every panel is listed in [figure_data/FIGURES.md](figure_data/FIGURES.md).
+Input tables and plotting scripts for the five main figures are available in the [figure_data/](figure_data/) directory. The layout of each figure directory is described in [figure_data/README.md](figure_data/README.md).
 
 ## Data access
 

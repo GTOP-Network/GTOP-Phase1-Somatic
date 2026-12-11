@@ -1,6 +1,6 @@
 # Figure Data
 
-Input tables and plotting scripts for the five main figures in the manuscript. See [FIGURES.md](FIGURES.md) for what each figure and panel shows.
+Input tables and plotting scripts for the five main figures in the manuscript.
 
 ## Layout
 
