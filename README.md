@@ -1,6 +1,6 @@
 # GTOP: Phase 1 Somatic
 
-GTOP (Genotype Tissues-Plasma Omics Project) is a long-read multi-omics resource built on paired tissue and plasma samples from a Chinese donor cohort. This repository contains the code and the figure inputs for the Phase 1 somatic analyses: somatic variant calling and filtering, mitochondrial SNV calling, genome assembly and assessment, mosaic copy-number calling, variant annotation and scoring, and selection inference.
+GTOP (Genotype Tissues-Plasma Omics Project) is a long-read multi-omics resource built on paired tissue and plasma samples from a Chinese donor cohort. This repository contains the code and the figure inputs for the Phase 1 somatic analyses: somatic mutation calling, genome assembly and assessment, variant annotation and scoring, and positive selection inference.
 
 ## Repository layout
 
