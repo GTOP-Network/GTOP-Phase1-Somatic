@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 # Somatic CNA calling from observed phased genotypes, without imputation.
-# bcftools 1.22; mCAs_WGS e055191 with 32-bit AD patch.
 set -euo pipefail
 
 # ---- 0. Inputs, references and parameters ----
@@ -20,7 +19,6 @@ DEPTH_MASK=/path/to/input/sample.cnv_mask.metadata_sex.txt.gz
 REF_BIAS=/path/to/input/reestimated_ref_bias.txt.gz
 
 # Public masks, bias counts and PCs: https://data.broadinstitute.org/lohlab/mCAs_WGS/
-# DONOR_MASK, DEPTH_MASK and REF_BIAS are fitted cohort inputs.
 
 main() {
     mkdir -p "$OUT"/chr{1..22} "$OUT/chrX"
