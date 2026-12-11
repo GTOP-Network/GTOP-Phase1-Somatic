@@ -34,15 +34,18 @@ HERE <- dirname(dirname(normalizePath(.script)))
 OUTDIR    <- Sys.getenv("NETWORK_OUT_DIR", HERE)
 VARIANT   <- Sys.getenv("NETWORK_VARIANT", "age_gap_noBatch")
 input_dir <- Sys.getenv("NETWORK_INPUT_DIR", file.path(HERE, "input", "network_152"))
-result_dir <- file.path(OUTDIR, "validation_results")
+result_dir <- OUTDIR
 dir.create(result_dir, showWarnings = FALSE, recursive = TRUE)
 NODES_CSV <- file.path(input_dir, "right_panel_network_nodes.csv")
 EDGES_CSV <- file.path(input_dir, "right_panel_network_edges.csv")
 
-# file stems carry the analysis variant so old and new panels never overwrite
-# each other
-STEM_PDF <- sprintf("Supplementary_Figure_21_%s.pdf", VARIANT)
-STEM_PNG <- sprintf("Supplementary_Figure_21_%s.png", VARIANT)
+# The Python panel (plot_pathway_tissue_network.py) is the delivered version and
+# owns Supplementary_Figure_21_<VARIANT>.{pdf,png}. This R renderer is the
+# ensemble-style variant, so its files carry an _Rvariant suffix and never
+# overwrite the delivered panel. Both land in the figure root, keeping the
+# directory to input/, scripts/ and rendered figures only.
+STEM_PDF <- sprintf("Supplementary_Figure_21_%s_Rvariant.pdf", VARIANT)
+STEM_PNG <- sprintf("Supplementary_Figure_21_%s_Rvariant.png", VARIANT)
 
 # ---------------- page geometry ----------------
 # Only the network panel remains, so the page is sized to hold it at the same

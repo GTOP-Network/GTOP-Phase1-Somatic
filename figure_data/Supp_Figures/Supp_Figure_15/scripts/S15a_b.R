@@ -2,9 +2,9 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-dirname(dirname(normalizePath(code_file)));KEY<-'S15a_b'
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'results',KEY)
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'input',KEY)
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE);dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
+source(file.path(PACKAGE,'input/shared/common.R'))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
 suppressPackageStartupMessages({library(data.table);library(ggplot2);library(patchwork);library(jsonlite)})
@@ -37,9 +37,9 @@ fwrite(data.table(n_profiles=293L,n_unique_donors=68L,pearson_r=overall_r,
   n_permutations=100000L),file.path(result_dir,'overall_permutation_summary.csv'))
 fwrite(pooled_null,file.path(result_dir,'overall_permutation_values.csv'))
 order_t <- as.character(stats[order(-pearson_r),tissue])
-colors <- c(Adrenal_Gland='#89B58B',Gallbladder='#8F8495',Heart='#9C5CA1',
-            Liver='#69AE6A',Lung='#56B4E9',Muscle='#7080BD',Pancreas='#AB5F2C',
-            Skin='#3A71A4',Whole_Blood='#CC418D')
+palette <- fread(file.path(PACKAGE, "input", "S14b", "tissues.tsv"))
+stopifnot(!anyDuplicated(palette$tissue_group), setequal(order_t, palette$tissue_group))
+colors <- setNames(palette$colour, palette$tissue_group)[order_t]
 stats <- stats[match(order_t,tissue)]
 legend_labels <- setNames(gsub('_',' ',stats$tissue),stats$tissue)
 null[,tissue:=factor(tissue,levels=order_t)]
@@ -51,15 +51,15 @@ overlay <- function(metric) {
     g <- null[,.(tissue,value=permuted_r)]
     observed <- stats[,.(tissue,value=pearson_r)]
     breaks <- seq(-1,1,length.out=61)
-    title <- 'Pearson r'; xlab <- 'Pearson r'
-    overall_label <- sprintf('Overall r = %.3f; empirical P = %.2g',overall_r,overall_r_p)
+    title <- "Pearson's r"; xlab <- "Pearson's r"
+    overall_label <- bquote(.(sprintf("Overall r = %.3f,", overall_r)) ~ italic(P) ~ .(sprintf("= %.2g", overall_r_p)))
   } else {
     g <- null[,.(tissue,value=permuted_mae)]
     observed <- stats[,.(tissue,value=actual_mae)]
     extent <- range(g$value,observed$value)
     breaks <- seq(floor(extent[[1]]),ceiling(extent[[2]]),length.out=61)
     title <- 'MAE'; xlab <- 'MAE (years)'
-    overall_label <- sprintf('Overall MAE = %.2f years; empirical P = %.2g',overall_mae,overall_mae_p)
+    overall_label <- bquote(.(sprintf("Overall MAE = %.2f years,", overall_mae)) ~ italic(P) ~ .(sprintf("= %.2g", overall_mae_p)))
   }
   stopifnot(all(is.finite(g$value)),min(g$value)>=min(breaks),max(g$value)<=max(breaks))
   p <- ggplot(g,aes(value,fill=tissue,colour=tissue))+
@@ -108,7 +108,7 @@ print(figure)
 dev.off()
 fwrite(rbindlist(render_checks),file.path(result_dir,'histogram_render_audit.csv'))
 write_json(list(output='S15a_b.pdf',width_inches=8,height_inches=3.4,
-  layout='Pearson r left; MAE right; nine tissue distributions overlaid in each panel',
+  layout="Pearson's r left; MAE right; nine tissue distributions overlaid in each panel",
   fill_alpha=fill_alpha,observed_lines='dashed and matched to each tissue color',
   n_permutations_per_tissue=100000,tissue_colors=as.list(colors),
   legend='Tissue',legend_columns=9,legend_rows=1,n_tissues=9,

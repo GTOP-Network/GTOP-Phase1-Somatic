@@ -4,11 +4,11 @@ code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1])
 PACKAGE<-dirname(dirname(normalizePath(code_file)));KEY<-'Fig4c'
 vertical_panel <- identical(basename(code_file), "Fig4c_vertical.R")
 main_panel <- vertical_panel || identical(basename(code_file), "Fig4c.R")
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'validation_results')
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-PACKAGE
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE)
 if (!main_panel) dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
-source(file.path(PACKAGE, "shared/mean_feature_zscore_legend.R"))
+source(file.path(PACKAGE,'input/shared/common.R'))
+source(file.path(PACKAGE, "input/shared/mean_feature_zscore_legend.R"))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
 suppressPackageStartupMessages({library(data.table);library(ggplot2)})
@@ -112,7 +112,7 @@ if (main_panel) {
                             theme = theme(legend.title.position = "top"),
                             override.aes = list(fill = "grey70")))
   )
-  dot_dir <- file.path(PACKAGE, "results", KEY)
+  dot_dir <- file.path(PACKAGE, "input", KEY)
   dir.create(dot_dir, recursive = TRUE, showWarnings = FALSE)
   fwrite(dots, file.path(dot_dir, "dotplot_source.csv"))
 } else {

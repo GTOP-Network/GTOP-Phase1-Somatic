@@ -142,4 +142,4 @@ Figures 14-17 cover the age-model analyses (SNV burden, permutation tests, tissu
 
 ## Adding a new figure
 
-Create a directory named `Figure_N`, `Extended_Figure_N` or `Supp_Figure_N`, put the data tables in `input/`, the plotting code in `scripts/`, and (optionally) the code that builds the input tables in `prepare/`. Name the output file after the panels it contains, using the same letters as the manuscript legend.
+Create a directory named `Figure_N`, `Extended_Figure_N` or `Supp_Figure_N`, put the data tables in `input/` (with shared helper functions in `input/shared/`) and the plotting code in `scripts/`. Name the output file after the panels it contains, using the same letters as the manuscript legend.

@@ -2,12 +2,12 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-dirname(dirname(normalizePath(code_file)));KEY<-'Fig4b'
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'results',KEY)
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'input',KEY)
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE);dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
+source(file.path(PACKAGE,'input/shared/common.R'))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
-source(file.path(PACKAGE,'shared/tissue_abbreviations.R'))
+source(file.path(PACKAGE,'input/shared/tissue_abbreviations.R'))
 suppressPackageStartupMessages({
   library(data.table)
   library(ggplot2)
@@ -33,12 +33,13 @@ dat[, tissue := factor(tissue, levels = order_t)]
 stats <- if ('pearson_p' %in% names(perf)) perf else merge(
   perf, pvals[, .(tissue, pearson_p)], by = 'tissue')
 stats[, tissue := factor(tissue, levels = order_t)]
-stats[, label := sprintf('Pearson r = %.2f\np = %.2g\nMAE = %.2f y',
-                         pearson_r, pearson_p, mae)]
-stats[, label := sprintf('Pearson r = %.2f\np = %s\nMAE = %.2f y',
-                         pearson_r, ifelse(pearson_p < .001, sprintf('%.2g', pearson_p),
-                                          sprintf('%.3f', pearson_p)), mae)]
-stats[, `:=`(x = 18, y = 69)]
+stats[, `:=`(
+  r_label = sprintf("r = %.2f", pearson_r),
+  p_label = sprintf('italic(P)~"= %s"',
+                    ifelse(pearson_p < .001, sprintf('%.2g', pearson_p), sprintf('%.3f', pearson_p))),
+  mae_label = sprintf('MAE = %.2f y', mae),
+  x = 18, y = 75
+)]
 base_theme <- theme_bw(base_size = 9) + theme(
   panel.grid.minor = element_blank(), panel.grid.major.x = element_blank(),
   axis.text = element_text(color = 'black', face = 'plain'),
@@ -52,22 +53,26 @@ save_pdf <- function(plot, filename, width, height) {
   print(plot)
   dev.off()
 }
-note <- '* Muscle refit excluding GS8445-0087'
-cols <- c(Adrenal_Gland = '#89B58B', Gallbladder = '#8F8495', Heart = '#9C5CA1',
-          Liver = '#69AE6A', Lung = '#56B4E9', Muscle = '#7080BD',
-          Pancreas = '#AB5F2C', Skin = '#3A71A4', Whole_Blood = '#CC418D')
+note <- '* Muscle refit excluding D141-0087'
+palette <- fread(file.path(PACKAGE, "input", "S14b", "tissues.tsv"))
+stopifnot(!anyDuplicated(palette$tissue_group), setequal(order_t, palette$tissue_group))
+cols <- setNames(palette$colour, palette$tissue_group)
 p <- ggplot(dat, aes(true_age, predicted_age)) +
   geom_abline(slope = 1, intercept = 0, linetype = 'dashed', color = 'grey50') +
   geom_smooth(method = 'lm', se = TRUE, color = 'grey25', fill = 'grey70',
               linewidth = 0.5, alpha = 0.35) +
   geom_point(aes(color = tissue), size = 1.4, show.legend = FALSE) +
-  geom_text(data = stats, aes(x = x, y = y, label = label),
+  geom_text(data = stats, aes(x = x, y = y, label = r_label),
+            hjust = 0, size = 2.4, inherit.aes = FALSE) +
+  geom_text(data = stats, aes(x = x, y = y - 7.5, label = p_label),
+            parse = TRUE, hjust = 0, size = 2.4, inherit.aes = FALSE) +
+  geom_text(data = stats, aes(x = x, y = y - 15, label = mae_label),
             hjust = 0, size = 2.4, inherit.aes = FALSE) +
   scale_colour_manual(values = cols, drop = TRUE) +
   facet_wrap(~tissue, ncol = 3, nrow = 3, scales = 'fixed',
              labeller = labeller(tissue = label_t)) +
   coord_cartesian(xlim = c(15, 75), ylim = c(15, 80)) +
-  labs(x = 'Chronological age, years', y = 'Predicted age, years') +
+  labs(x = 'Chronological age (years)', y = 'Predicted age (years)') +
   theme_bw(base_size = 9) +
   theme(panel.background = element_rect(fill = 'white'),
         panel.grid.major = element_blank(), panel.grid.minor = element_blank(),

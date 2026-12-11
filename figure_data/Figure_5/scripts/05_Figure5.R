@@ -24,20 +24,28 @@ save_panel <- function(plot, letter, width, height) {
         width = width, height = height, units = 'in', device = grDevices::pdf,
         family = plot_family, useDingbats = FALSE, limitsize = FALSE)
 }
+# Display labels follow the manuscript; analytical tissue keys stay unchanged.
 format_tissue_name <- function(x) {
-    heart <- c(Heart_Left_Ventricle='Heart - ventricle (left)', Heart_Right_Ventricle='Heart - ventricle (right)',
-        Heart_Left_Atrium='Heart - atrium (left)', Heart_Right_Atrium='Heart - atrium (right)',
-        Heart_Mitral_Valve='Heart - mitral valve', Heart_Tricuspid_Valve='Heart - tricuspid valve')
-    out <- gsub('_', ' ', as.character(x), fixed = TRUE)
-    out <- paste0(toupper(substr(out, 1L, 1L)), tolower(substring(out, 2L)))
-    hit <- x %in% names(heart)
-    out[hit] <- unname(heart[x[hit]])
-    out
+    manuscript_labels <- c(
+        Heart_Left_Ventricle = 'Heart left ventricle',
+        Heart_Right_Ventricle = 'Heart right ventricle',
+        Heart_Left_Atrium = 'Heart left atrium',
+        Heart_Right_Atrium = 'Heart right atrium',
+        Heart_Mitral_Valve = 'Heart mitral valve',
+        Heart_Tricuspid_Valve = 'Heart tricuspid valve',
+        Thoracic = 'Thoracic aorta'
+    )
+    labels <- gsub('_', ' ', as.character(x), fixed = TRUE)
+    labels <- paste0(toupper(substr(labels, 1L, 1L)), tolower(substring(labels, 2L)))
+    matched <- x %in% names(manuscript_labels)
+    labels[matched] <- unname(manuscript_labels[x[matched]])
+    labels
 }
 
 #%% ------------------------ 1. Tissue burden, panel a
 bar_data <- as.data.table(figure_data$a$bars)
 tissue_summary <- as.data.table(figure_data$a$summary)
+tissue_summary[, tissue_label := format_tissue_name(subtissue)]
 tissue_palette <- figure_data$a$tissue_palette
 burden_palette <- horizontal_burden_palette <- figure_data$a$burden_palette
 pku_red <- horizontal_point_colour <- '#902222'

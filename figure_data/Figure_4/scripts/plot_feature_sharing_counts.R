@@ -2,9 +2,9 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-figure_dir;KEY<-'S15c'
-input_dir<-file.path(figure_dir,"input",KEY);result_dir<-file.path(figure_dir,"validation_results")
+input_dir<-file.path(figure_dir,"input",KEY);result_dir<-figure_dir
 dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(figure_dir,"shared/common.R"))
+source(file.path(figure_dir, "input/shared/common.R"))
 figure_paths<-function(...)list(input=input_dir,output=result_dir,results=result_dir)
 .paths<-figure_paths()
 suppressPackageStartupMessages(library(ggplot2))

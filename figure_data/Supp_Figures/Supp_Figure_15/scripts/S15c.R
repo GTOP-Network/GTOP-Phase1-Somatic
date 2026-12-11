@@ -2,9 +2,9 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-dirname(dirname(normalizePath(code_file)));KEY<-'S15d'
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'results',KEY)
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'input',KEY)
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE);dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
+source(file.path(PACKAGE,'input/shared/common.R'))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
 suppressPackageStartupMessages({library(data.table);library(ggplot2)})

@@ -3,7 +3,7 @@
 figure_dir <- dirname(dirname(normalizePath(.script_file)))
 script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE))
 package <- dirname(dirname(normalizePath(script)))
-source(file.path(package, "shared", "sul25_permutation.R"))
+source(file.path(package, "input", "shared", "sul25_permutation.R"))
 plot_sul25_permutation(
   file.path(package, "input", "Sul25_permutation"),
   file.path(package, "Supp_Figure_25ab.pdf"),

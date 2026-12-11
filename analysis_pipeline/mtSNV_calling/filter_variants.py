@@ -1,5 +1,3 @@
-"""Somatic mtDNA SNV selection from normalized, allele-specific calls."""
-
 SNV = ["CHROM", "POS", "REF", "ALT"]
 BLACKLIST = [(66, 71), (300, 316), (513, 526), (566, 573),
              (3106, 3107), (12418, 12425), (16181, 16194)]
@@ -35,7 +33,7 @@ def somatic_candidates(calls, samples):
 
 
 def filter_variants(calls, numt_sites):
-    keep = (calls.MPOS >= 4) & calls.strand_pass.eq(True)
+    keep = calls.MPOS >= 4
     for caller in ["Mutect2", "Mutserve"]:
         keep &= calls[f"{caller}_AF"].between(0.005, 0.95, inclusive="neither")
         keep &= calls[f"{caller}_ALT_AD"] >= 3

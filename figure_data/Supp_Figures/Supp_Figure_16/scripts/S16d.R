@@ -1,10 +1,9 @@
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
 package <- dirname(dirname(normalizePath(script)))
-dir.create(file.path(package, "reproduced"), recursive = TRUE, showWarnings = FALSE)
 # Fig4e 结果在主图目录下（S16d 复用）。优先本地，回退到 main_fig/Figure4
-results <- file.path(package, "results/Fig4e/MAE")
+results <- file.path(package, "input/Fig4e/MAE")
 if (!dir.exists(results)) {
-  results <- file.path(dirname(dirname(package)), "main_fig/Figure4/results/Fig4e/MAE")
+  results <- file.path(dirname(dirname(package)), "main_fig/Figure4/input/Fig4e/MAE")
 }
 if (!dir.exists(results)) stop("Fig4e results not found; run main_fig/Figure4/scripts/Fig4e.R first")
 d <- read.csv(file.path(results, "across_donor_cv_10year_windows.csv"))
@@ -40,7 +39,7 @@ line_colour <- "#245D77"
 highlight <- "#AD493B"
 x_range <- range(d$midpoint) + c(-.6, .6)
 
-grDevices::pdf(file.path(package, "reproduced/S16d.pdf"),
+grDevices::pdf(file.path(package, "S16d.pdf"),
                width = 4, height = 2.9, useDingbats = FALSE)
 layout(matrix(c(1, 2), ncol = 1), heights = c(1.85, 1.05))
 par(mar = c(.7, 4.1, .75, 1), mgp = c(2.45, .65, 0), tcl = -.25, las = 1,
@@ -59,8 +58,6 @@ points(peak$midpoint, 100*peak$cv, pch = 21, bg = highlight, col = "white", cex 
 text(peak$midpoint, 100*peak$cv + 4,
      sprintf("%d-%d years  %.1f%%", peak$age_start, peak$age_end, 100*peak$cv),
      cex = .76, col = highlight)
-legend("topleft", inset = .01, legend = "Pointwise 95% CI", fill = "#DEEAF0",
-       border = NA, cex = .72, bty = "n")
 
 par(mar = c(3.1, 4.1, .15, 1))
 plot(d$midpoint, d$donors_in_window, type = "n", xlim = x_range, ylim = c(0, 32),

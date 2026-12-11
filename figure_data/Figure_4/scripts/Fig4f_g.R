@@ -10,7 +10,7 @@ suppressPackageStartupMessages({
 script <- normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)))
 package <- dirname(dirname(script))
 base <- file.path(package, "input", "Fig4f_g")
-output <- file.path(package, "reproduced")
+output <- package
 dir.create(output, recursive = TRUE, showWarnings = FALSE)
 p_cutoff <- .05
 output_name <- "Fig4f_g.pdf"

@@ -2,9 +2,9 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-dirname(dirname(normalizePath(code_file)));KEY<-'Fig4d'
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'results',KEY)
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-PACKAGE;result_dir<-file.path(PACKAGE,'input',KEY)
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE);dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
+source(file.path(PACKAGE,'input/shared/common.R'))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
 suppressPackageStartupMessages({library(data.table); library(ggplot2); library(patchwork)})
@@ -40,7 +40,7 @@ one_histogram <- function(group_name, metric_name) {
     coord_cartesian(xlim = lim + c(-pad, pad)) +
     labs(title = if (metric_name == "pearson_r") unname(labels[group_name]) else NULL,
          subtitle = sprintf("BH q = %.3f", s$q_display),
-         x = if (metric_name == "pearson_r") "Pearson r decrease" else "MAE increase (years)",
+         x = if (metric_name == "pearson_r") "Pearson's r decrease" else "MAE increase (years)",
          y = "Frequency") +
     theme_classic(base_size = 10) +
     theme(plot.title = element_text(face = "plain", colour = "black", size = 11),
@@ -86,7 +86,7 @@ count_comparison <- function(group_name) {
             legend.key.width = grid::unit(11, "pt"), legend.margin = margin(0, 0, 0, 0),
             plot.margin = margin(5, 6, 3, 6))
   }
-  pr <- make_panel("pearson_r", "pearson_ci_low", "pearson_ci_high", "Pearson r") +
+  pr <- make_panel("pearson_r", "pearson_ci_low", "pearson_ci_high", "Pearson's r") +
     labs(title = unname(labels[group_name])) +
     theme(plot.title = element_text(face = "plain", colour = "black", size = 11))
   pm <- make_panel("mae", "mae_ci_low", "mae_ci_high", "MAE (years)") + theme(legend.position="none")
@@ -101,9 +101,11 @@ plots <- list()
 for (index in 2L) {
   metric <- metrics[index]
   annotation_x <- mean(range(c(draws$loss[draws$group=='DSA' & draws$metric==metric],stats$target_degradation[stats$group=='DSA' & stats$metric==metric],0)))
+  p_value <- stats$empirical_p[stats$group == 'DSA' & stats$metric == metric]
+  p_label <- if (p_value < 0.005) 'italic(P)~"< 0.005"' else sprintf('italic(P)~"= %#.2g"', p_value)
   right <- one_histogram('DSA', metric) + labs(title = NULL, subtitle = NULL) +
     scale_y_continuous(expand = expansion(mult = c(0.05, 0.20))) +
-    annotate('text', x = annotation_x, y = Inf, label = sprintf('Empirical P = %#.2g', stats$empirical_p[stats$group == 'DSA' & stats$metric == metric]), hjust = 0.5, vjust = 1.3, size = 3) +
+    annotate('text', x = annotation_x, y = Inf, label = p_label, parse = TRUE, hjust = 0.5, vjust = 1.3, size = 3) +
     theme(plot.margin = margin(6, 16, 5, 7))
   left_panel <- left[[index]]
   if (index == 1L) {

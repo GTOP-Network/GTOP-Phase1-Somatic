@@ -47,7 +47,7 @@ distribution <- ggplot(data.table(delta = random), aes(delta)) +
         legend.spacing.x = grid::unit(3, "pt"),
         legend.margin = margin(2, 0, 0, 0))
 
-out <- file.path(package, "reproduced")
+out <- package
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
 grDevices::pdf(file.path(out, "S17b.pdf"), width = 3.2, height = 2.23, useDingbats = FALSE)
 print(distribution)

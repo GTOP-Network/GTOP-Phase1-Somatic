@@ -96,16 +96,22 @@ for (name in names(figure_data$phenotype)) {
     if (is.data.frame(value)) value <- as.data.table(value)
     assign(name, value)
 }
+# Display labels follow the manuscript; analytical tissue keys stay unchanged.
 format_tissue_name <- function(x) {
-    heart <- c(Heart_Left_Ventricle = 'Heart - ventricle (left)',
-        Heart_Right_Ventricle = 'Heart - ventricle (right)',
-        Heart_Left_Atrium = 'Heart - atrium (left)', Heart_Right_Atrium = 'Heart - atrium (right)',
-        Heart_Mitral_Valve = 'Heart - mitral valve', Heart_Tricuspid_Valve = 'Heart - tricuspid valve')
-    result <- gsub('_', ' ', as.character(x), fixed = TRUE)
-    result <- paste0(toupper(substr(result, 1, 1)), tolower(substring(result, 2)))
-    hit <- x %in% names(heart)
-    result[hit] <- unname(heart[x[hit]])
-    result
+    manuscript_labels <- c(
+        Heart_Left_Ventricle = 'Heart left ventricle',
+        Heart_Right_Ventricle = 'Heart right ventricle',
+        Heart_Left_Atrium = 'Heart left atrium',
+        Heart_Right_Atrium = 'Heart right atrium',
+        Heart_Mitral_Valve = 'Heart mitral valve',
+        Heart_Tricuspid_Valve = 'Heart tricuspid valve',
+        Thoracic = 'Thoracic aorta'
+    )
+    labels <- gsub('_', ' ', as.character(x), fixed = TRUE)
+    labels <- paste0(toupper(substr(labels, 1L, 1L)), tolower(substring(labels, 2L)))
+    matched <- x %in% names(manuscript_labels)
+    labels[matched] <- unname(manuscript_labels[x[matched]])
+    labels
 }
 donor_labels <- paste("Column", seq_along(plot_order))
 x_scale <- scale_x_discrete(limits = plot_order, expand = expansion(add = 0.3))

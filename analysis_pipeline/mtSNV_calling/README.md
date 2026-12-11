@@ -9,7 +9,6 @@ mtSNV_calling/
 ├── run_mutect2.sh
 ├── run_mutserve.sh
 ├── filter_variants.py
-├── strand_bias.R
 └── README.md
 ```
 
@@ -57,21 +56,20 @@ curl -fLO https://raw.githubusercontent.com/xlilab/mitoclock/61eab48a13c58d2149e
 
 ## Somatic SNV filtering
 
-The functions in `filter_variants.py` implement the criteria in Supplementary Methods 4.6. Tissue sharing is assessed after sample QC and before applying the VAF and read count thresholds.
+The functions in `filter_variants.py` implement the criteria in Supplementary Methods 4.7. Tissue sharing is assessed after sample QC and before applying the VAF and read count thresholds.
 
 | Step | Selection criterion |
 | --- | --- |
-| 1 | PASS in both callers with positive VAF and alternate read support for the same sample and allele |
+| 1 | PASS in both callers (including built-in strand-bias filtering) with positive VAF and alternate read support for the same sample and allele |
 | 2 | Haplocheck PASS and at least two remaining tissue types per donor |
 | 3 | Detected in a subset of the donor's remaining tissue types |
 | 4 | 0.5% < VAF < 95% and at least three alternate reads in each caller |
 | 5 | MPOS ≥4 bp |
-| 6 | Pass the strand bias test for variants with Mutect2 VAF <50% |
-| 7 | Outside the seven blacklisted chrM intervals and the 381 NUMT-associated positions |
+| 6 | Outside the seven blacklisted chrM intervals and the 381 NUMT-associated positions |
 
 Supply normalized chrM SNVs as pandas tables keyed by `sample`, `CHROM`, `POS`, `REF` and `ALT`. Preserve the source allele index when splitting multiallelic records and decomposing complex variants with `bcftools norm`.
 
-- **Mutect2** — Supply `FILTER`, allele-specific `AS_FilterStatus`, `Mutect2_AF`, `Mutect2_ALT_AD`, `MPOS` and `strand_pass`. Compute `strand_pass` with `strand_bias.R` using `AS_SB_TABLE` or, for biallelic sites, `SB` as a fallback. Set MPOS and strand counts to missing for SNVs derived from complex alleles.
+- **Mutect2** — Supply `FILTER`, allele-specific `AS_FilterStatus`, `Mutect2_AF`, `Mutect2_ALT_AD` and `MPOS`. Set `MPOS` to missing for SNVs derived from complex alleles.
 - **Mutserve** — Supply `Filter` and integer `Type` from the calls table. Use `mutserve_support` to obtain `Mutserve_ALT_AD` and `Mutserve_AF` for each alternate allele from the raw counts and fractions.
 
 ```python

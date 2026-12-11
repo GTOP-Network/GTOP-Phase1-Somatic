@@ -6,9 +6,9 @@ args <- commandArgs(trailingOnly = FALSE)
 script <- normalizePath(sub("^--file=", "", grep("^--file=", args, value = TRUE)[1]))
 figure_dir <- normalizePath(file.path(dirname(script), ".."))
 input_dir <- file.path(figure_dir, "input/S15e")
-output_dir <- file.path(figure_dir, "reproduced")
+output_dir <- figure_dir
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
-result_dir <- file.path(figure_dir, "results/S15e")
+result_dir <- file.path(figure_dir, "input/S15e")
 dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
 d <- fread(file.path(input_dir, "rfe_union_random_performance.csv"))
 target <- d[model == "RFE_SBS96_union"]
@@ -48,7 +48,7 @@ deletion_colour <- scale_colour_gradient(
   guide = guide_colourbar(order = 1, barheight = grid::unit(42, "pt"))
 )
 p_size <- scale_size_continuous(
-  name = "p-value", range = c(2.2, 4.8),
+  name = expression(italic(P)*"-value"), range = c(2.2, 4.8),
   trans = "reverse", limits = rev(range(p_values)), breaks = p_values,
   labels = function(x) ifelse(x < 0.005, "<0.005", ifelse(x > 0.05, ">0.05", sprintf("%.5f", x))),
   guide = guide_legend(order = 2, override.aes = list(colour = "grey40"))
@@ -71,7 +71,7 @@ p_r <- ggplot(stats, aes(y = tissue)) +
   deletion_colour + p_size +
   scale_y_discrete(labels = label_map) +
   scale_x_continuous(expand = expansion(mult = c(.08, .24))) +
-  labs(title = "Pearson r effect", x = expression(Delta * "Pearson r"), y = NULL) +
+  labs(title = "Pearson's r effect", x = expression(Delta * "Pearson's r"), y = NULL) +
   base_theme + theme(
     axis.line.y = element_line(colour = "black", linewidth = .4),
     axis.ticks.y = element_blank(),
@@ -104,7 +104,7 @@ for (i in seq_len(nrow(stats))) {
 }
 manifest <- list()
 manifest$status <- "PASS"
-manifest$pdf <- file.path("reproduced", pdf_name)
+manifest$pdf <- pdf_name
 manifest$random_controls_per_tissue <- 200L
 write_json(manifest, file.path(result_dir, "validation.json"), pretty = TRUE, auto_unbox = TRUE)
 cat("Wrote", file.path(output_dir, pdf_name), "\n")

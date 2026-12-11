@@ -18,20 +18,22 @@ dir.create(image_dir, recursive = TRUE, showWarnings = FALSE)
 plot_family <- 'Helvetica'
 stopifnot(plot_family %in% names(grDevices::pdfFonts()))
 state_colours <- c(LOSS = '#3A71A4', GAIN = '#E35656', 'CN-LOH' = '#E7C08D')
+# Display labels follow the manuscript; analytical tissue keys stay unchanged.
 format_tissue_name <- function(x) {
-    heart_labels <- c(
-        Heart_Left_Ventricle = "Heart - ventricle (left)",
-        Heart_Right_Ventricle = "Heart - ventricle (right)",
-        Heart_Left_Atrium = "Heart - atrium (left)",
-        Heart_Right_Atrium = "Heart - atrium (right)",
-        Heart_Mitral_Valve = "Heart - mitral valve",
-        Heart_Tricuspid_Valve = "Heart - tricuspid valve"
+    manuscript_labels <- c(
+        Heart_Left_Ventricle = 'Heart left ventricle',
+        Heart_Right_Ventricle = 'Heart right ventricle',
+        Heart_Left_Atrium = 'Heart left atrium',
+        Heart_Right_Atrium = 'Heart right atrium',
+        Heart_Mitral_Valve = 'Heart mitral valve',
+        Heart_Tricuspid_Valve = 'Heart tricuspid valve',
+        Thoracic = 'Thoracic aorta'
     )
-    result <- gsub("_", " ", as.character(x), fixed = TRUE)
-    result <- paste0(toupper(substr(result, 1, 1)), tolower(substring(result, 2)))
-    matched <- x %in% names(heart_labels)
-    result[matched] <- unname(heart_labels[x[matched]])
-    result
+    labels <- gsub('_', ' ', as.character(x), fixed = TRUE)
+    labels <- paste0(toupper(substr(labels, 1L, 1L)), tolower(substring(labels, 2L)))
+    matched <- x %in% names(manuscript_labels)
+    labels[matched] <- unname(manuscript_labels[x[matched]])
+    labels
 }
 
 

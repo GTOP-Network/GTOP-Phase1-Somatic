@@ -20,9 +20,8 @@ Each figure directory follows the same layout:
 ```
 <figure>/
 ├── input/               # the data tables the panels are drawn from
-├── scripts/             # the plotting code
-├── prepare/             # optional, code that prepares the input tables
-└── reference/           # optional, reference renderings used for comparison
+│   └── shared/          # helper functions shared by the scripts of this figure
+└── scripts/             # the plotting code
 ```
 
 ## Supplementary figures

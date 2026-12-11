@@ -236,7 +236,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data', type=Path, default=root / 'input/mtDNA_plot_data.357.tsv.gz')
     parser.add_argument('--font-dir', type=Path, help='Directory containing Arial TTF files')
-    parser.add_argument('--out', type=Path, default=root / 'render', help='Output directory')
+    parser.add_argument('--out', type=Path, default=root,
+                        help='Output directory; defaults to the figure root so the '
+                             'panel lands next to the other deliverables')
     parser.add_argument('--dpi', type=int, default=400)
     args = parser.parse_args()
     data = load_data(args.data)
@@ -250,7 +252,7 @@ def main():
     for letter, x, y in [('a', 3, 198), ('b', 3, 131), ('c', 3, 59), ('d', 63, 59), ('e', 118, 59)]:
         fig.text(x / 180, y / 200, letter, fontsize=11, fontweight='bold', va='top')
     args.out.mkdir(parents=True, exist_ok=True)
-    stem = 'mtDNA_five_panels_357.180x200mm'
+    stem = 'Extended_Figure_3'
     for extension in ['pdf', 'png', 'svg']:
         fig.savefig(args.out / f'{stem}.{extension}', dpi=args.dpi)
     plt.close(fig)

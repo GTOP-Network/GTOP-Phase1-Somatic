@@ -2,9 +2,9 @@
 args0<-commandArgs(trailingOnly=FALSE)
 code_file<-normalizePath(sub('^--file=','',grep('^--file=',args0,value=TRUE)[1]))
 PACKAGE<-dirname(dirname(code_file));KEY<-'11_Sul25c'
-input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-file.path(PACKAGE);result_dir<-file.path(PACKAGE,'validation_results')
+input_dir<-file.path(PACKAGE,'input',KEY);out_dir<-file.path(PACKAGE);result_dir<-PACKAGE
 dir.create(out_dir,recursive=TRUE,showWarnings=FALSE);dir.create(result_dir,recursive=TRUE,showWarnings=FALSE)
-source(file.path(PACKAGE,'shared/common.R'))
+source(file.path(PACKAGE,'input/shared/common.R'))
 figure_paths<-function(...)list(input=input_dir,output=out_dir,results=result_dir)
 .paths<-figure_paths()
 #!/usr/bin/env Rscript

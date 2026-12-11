@@ -1,9 +1,9 @@
 script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE))
 package <- dirname(dirname(normalizePath(script)))
 # Fig4e 的结果在主图目录下（S16d 复用）。优先本地，回退到 main_fig/Figure4
-out <- file.path(package, "results/Fig4e/MAE")
+out <- file.path(package, "input/Fig4e/MAE")
 if (!dir.exists(out)) {
-  out <- file.path(dirname(dirname(package)), "main_fig/Figure4/results/Fig4e/MAE")
+  out <- file.path(dirname(dirname(package)), "main_fig/Figure4/input/Fig4e/MAE")
 }
 if (!dir.exists(out)) stop("Fig4e results not found; run main_fig/Figure4/scripts/Fig4e.R first")
 donors <- read.csv(file.path(package, "input/S16c/analysis_donors.csv"))

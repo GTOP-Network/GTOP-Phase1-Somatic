@@ -23,6 +23,24 @@ save_panel <- function(plot, letter, width, height) {
         family = plot_family, useDingbats = FALSE, limitsize = FALSE)
 }
 
+# Display labels follow the manuscript; analytical tissue keys stay unchanged.
+format_tissue_name <- function(x) {
+    manuscript_labels <- c(
+        Heart_Left_Ventricle = 'Heart left ventricle',
+        Heart_Right_Ventricle = 'Heart right ventricle',
+        Heart_Left_Atrium = 'Heart left atrium',
+        Heart_Right_Atrium = 'Heart right atrium',
+        Heart_Mitral_Valve = 'Heart mitral valve',
+        Heart_Tricuspid_Valve = 'Heart tricuspid valve',
+        Thoracic = 'Thoracic aorta'
+    )
+    labels <- gsub('_', ' ', as.character(x), fixed = TRUE)
+    labels <- paste0(toupper(substr(labels, 1L, 1L)), tolower(substring(labels, 2L)))
+    matched <- x %in% names(manuscript_labels)
+    labels[matched] <- unname(manuscript_labels[x[matched]])
+    labels
+}
+
 #%% ------------------------ 1. Rebuild complete SCIFER prediction panels
 make_scifer_panel <- function(d, manuscript = TRUE) {
     fit_plot_data <- as.data.table(d$prediction)
@@ -48,7 +66,7 @@ make_scifer_panel <- function(d, manuscript = TRUE) {
     selected_clone_interval <- d$clone_interval
     max_y <- d$maximum_y
     sample_metadata <- list(tissue = d$tissue)
-    format_scifer_tissue <- function(x) d$tissue_display
+    format_scifer_tissue <- format_tissue_name
     estimated_selection_age <- NA_real_
     median_clone_size <- d$conditional_median_clone
     plot_inverse_max <- d$inverse_max
@@ -230,7 +248,7 @@ make_scifer_panel <- function(d, manuscript = TRUE) {
 
 #%% ------------------------ 2. Rebuild all exon, domain and COSMIC layers
 tissue_values <- figure_data$lollipop$tissue_colours
-tissue_labels <- figure_data$lollipop$tissue_labels
+tissue_labels <- setNames(format_tissue_name(names(tissue_values)), names(tissue_values))
 domain_values <- figure_data$lollipop$domain_colours
 domain_labels <- figure_data$lollipop$domain_labels
 make_lollipop_panel <- function(gene) {

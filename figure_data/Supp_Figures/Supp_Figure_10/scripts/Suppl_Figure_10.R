@@ -32,7 +32,7 @@ p_fvalue <- ggplot(plot_data_fvalue, aes(x = reorder(Term_clean, F_value), y = F
   )
 
 # ============================================
-# Panel b: GS3416 SNV/Indel/mtDNA burden (3 panels)
+# Panel b: D106 SNV/Indel/mtDNA burden (3 panels)
 # ============================================
 make_panel <- function(data, type, x_label, show_tissues = FALSE) {
   p <- ggplot(data, aes(y = Tissue_Ab, x = .data[[type]], fill = Tissue_Ab)) +

@@ -76,10 +76,16 @@ TISSUE_LABEL = {
     "Pancreas": "Pancreas", "Skin": "Skin", "Whole_Blood": "Whole\nBlood",
 }
 
-DOT_R = 0.070        # pathway dot radius, uniform for every pathway
-DOT_GAP = 0.085      # minimum clearance between dots
-RING_PAD = 0.100     # base clearance around the dots
-COUNT_PAD = 0.175    # extra clearance per log(pathway count)
+DOT_R = 0.082        # pathway dot radius, uniform for every pathway
+# Ring radius is now a DIRECT function of the pathway count:
+#     R(n) = RING_BASE + RING_PER_SQRT * sqrt(n)
+# so the outer circle size is set by how many pathways the module holds, and the
+# member dots are then seated inside that radius (rather than the radius being
+# derived from wherever the dots happen to land). sqrt() keeps the enclosed
+# area roughly proportional to the number of dots.
+RING_BASE = 0.62
+RING_PER_SQRT = 0.28
+DOT_EDGE_PAD = 0.060 # clearance between a dot's edge and the ring
 
 
 def seat(n, radius_seed=0):
@@ -99,61 +105,73 @@ def main():
     tissues = ["Adrenal_Gland", "Gallbladder", "Heart", "Liver", "Lung",
                "Muscle", "Pancreas", "Skin", "Whole_Blood"]
 
-    # ---- dot positions inside each module (unit disc), ring radius ----
+    # ---- ring radius from the count, then dots seated inside it ----
     local, ring_r = {}, {}
     for m in mods:
         ids = list(nodes.loc[nodes.module == m, "pathway"])
         n = len(ids)
-        xy = seat(n)
-        # scale so that neighbouring dots keep DOT_GAP clearance
-        for _ in range(60):
-            d = np.linalg.norm(xy[:, None, :] - xy[None, :, :], axis=2)
-            np.fill_diagonal(d, np.inf)
-            if d.min() >= 2 * DOT_R + DOT_GAP:
-                break
-            xy *= 1.05
+        r_ring = RING_BASE + RING_PER_SQRT * math.sqrt(n)
+        ring_r[m] = r_ring
+        # Dots fill the disc left inside the ring. seat() already returns radii
+        # spanning 0..0.94, so scaling by r_in/0.94 puts the outermost dot centre
+        # exactly at r_in, leaving DOT_EDGE_PAD between its edge and the ring.
+        r_in = r_ring - DOT_R - DOT_EDGE_PAD
+        xy = seat(n) * (r_in / 0.94)
         for i, p in enumerate(ids):
             local[p] = xy[i]
-        # ring radius = tight enclosing radius + a small count-dependent pad,
-        # so the circle grows slightly with the number of pathways it holds
-        tight = float(np.linalg.norm(xy, axis=1).max() + DOT_R)
-        ring_r[m] = tight + RING_PAD + COUNT_PAD * math.log1p(n)
 
-    # ---- module centres on two rows ----
+    # ---- module centres on two rows, with the tissue row BETWEEN them ----
     GAP = 0.62
-    rows = [mods[:6], mods[6:]]
+    # A row holding fewer modules gets a larger gap, so the second (short) row
+    # spreads out instead of reading as a tight cluster in the middle.
+    GAP_BY_ROW = {0: 1.35, 1: 0.95}
+    TISSUE_BAND = 3.10     # room for tissue dots, their labels and the
+                           # module labels above/below the band
+
+    # Fewer modules on top (5) and more at the bottom (6), so the shorter
+    # row sits above the tissue band and the fuller row below it.
+    rows = [mods[:5], mods[5:]]
     cx, cy = {}, {}
-    y_top_cursor = 0.0
     row_centres = []
-    for row in rows:
+    tallest0 = max(ring_r[m] for m in rows[0])
+    row_y = -tallest0
+    for ri, row in enumerate(rows):
         tallest = max(ring_r[m] for m in row)
-        row_y = y_top_cursor - tallest
+        if ri > 0:
+            # push the second module row down far enough that the tissue band
+            # sits clear of both module rows
+            prev_bottom = row_centres[ri - 1] - max(
+                ring_r[m] for m in rows[ri - 1])
+            row_y = prev_bottom - TISSUE_BAND - tallest
         row_centres.append(row_y)
-        tw = sum(2 * ring_r[m] for m in row) + GAP * (len(row) - 1)
+        gap_row = GAP_BY_ROW.get(ri, GAP)
         cur = 0.0
         for m in row:
             cx[m] = cur + ring_r[m]
             cy[m] = row_y
-            cur += 2 * ring_r[m] + GAP
-        y_top_cursor = row_y - tallest - GAP - 0.35
+            cur += 2 * ring_r[m] + gap_row
 
-    W = max(sum(2 * ring_r[m] for m in row) + GAP * (len(row) - 1)
-            for row in rows)
-    for row in rows:
-        tw = sum(2 * ring_r[m] for m in row) + GAP * (len(row) - 1)
-        off = (W - tw) / 2
+    def row_width(row, ri):
+        return (sum(2 * ring_r[m] for m in row)
+                + GAP_BY_ROW.get(ri, GAP) * (len(row) - 1))
+
+    W = max(row_width(row, ri) for ri, row in enumerate(rows))
+    for ri, row in enumerate(rows):
+        off = (W - row_width(row, ri)) / 2
         for m in row:
             cx[m] += off
 
     top_y = row_centres[0] + max(ring_r[m] for m in rows[0])
     bottom_mod_y = row_centres[-1] - max(ring_r[m] for m in rows[-1])
-    tissue_y = bottom_mod_y - 2.05
+    row1_bottom = row_centres[0] - max(ring_r[m] for m in rows[0])
+    row2_top = row_centres[1] + max(ring_r[m] for m in rows[1])
+    tissue_y = (row1_bottom + row2_top) / 2
 
     node_xy = {p: (cx[m] + local[p][0], cy[m] + local[p][1])
                for m in mods
                for p in nodes.loc[nodes.module == m, "pathway"]}
 
-    fig, ax = plt.subplots(figsize=(max(13.5, W * 0.60), 11.5))
+    fig, ax = plt.subplots(figsize=(max(13.5, W * 0.60), 12.8))
 
     # ---- pathway -> tissue edges (the only edges) ----
     tx = {t: 1.1 + i * (W - 2.2) / (len(tissues) - 1) for i, t in enumerate(tissues)}
@@ -177,9 +195,14 @@ def main():
                                      facecolor=MODULE_COLOR[m], alpha=0.10,
                                      edgecolor=MODULE_COLOR[m], linewidth=1.8,
                                      zorder=2))
-        ax.text(cx[m], cy[m] + ring_r[m] + 0.16, MODULE_LABEL[m],
-                ha="center", va="bottom", fontsize=8.6, color="#1F1F1F",
-                linespacing=0.93, zorder=6)
+        # First module row: label above the ring. Second row: label below, so it
+        # never collides with the tissue labels that sit in the band above it.
+        if cy[m] == row_centres[0]:
+            lx_, ly_, va_ = cx[m], cy[m] + ring_r[m] + 0.16, "bottom"
+        else:
+            lx_, ly_, va_ = cx[m], cy[m] - ring_r[m] - 0.16, "top"
+        ax.text(lx_, ly_, MODULE_LABEL[m], ha="center", va=va_, fontsize=8.6,
+                color="black", linespacing=0.93, zorder=6)
 
     # ---- pathway dots: uniform grey, no size variation ----
     for p, (x, y) in node_xy.items():
@@ -194,16 +217,15 @@ def main():
                                      edgecolor="#3A3A3A", linewidth=0.5,
                                      zorder=7))
         ax.text(tx[t], tissue_y - 0.32, TISSUE_LABEL[t], ha="center", va="top",
-                fontsize=8.4, color="#222222", linespacing=0.95, zorder=6)
+                fontsize=8.4, color="black", linespacing=0.95, zorder=6)
 
-    ax.text(-1.45, (top_y + bottom_mod_y) / 2, "Pathway\nmodules",
-            ha="left", va="center", fontsize=10.0, style="italic",
-            color="#444444")
-    ax.text(-1.45, tissue_y, "Tissues", ha="left", va="center", fontsize=10.0,
-            style="italic", color="#444444")
+    ax.text(-1.55, row_centres[0], "Pathway\nmodules", ha="left", va="center",
+            fontsize=10.0, style="italic", color="black")
+    ax.text(-1.55, tissue_y, "Tissues", ha="left", va="center", fontsize=10.0,
+            style="italic", color="black")
 
     ax.set_xlim(-1.6, W + 0.45)
-    ax.set_ylim(tissue_y - 1.55, top_y + 1.20)
+    ax.set_ylim(bottom_mod_y - 1.35, top_y + 1.20)
     ax.set_aspect("equal")
     ax.axis("off")
     ax.set_title(
