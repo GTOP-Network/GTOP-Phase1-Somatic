@@ -257,7 +257,7 @@ final_plot <- p_spectrum / p_snv / p_indel / p_mtdna / p_cna_prop / p_cna / p_ag
 # ---- output (added by figure_data packaging) ----
 dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- final_plot
-pdf(file.path(figure_dir, "Figure_1e.pdf"), width=13, height=5.5)
+pdf(file.path(figure_dir, "Figure_1e.pdf"), width=14, height=8)
 print(p_out)
 dev.off()
 cat("[wrote] Figure_1e.pdf\n")

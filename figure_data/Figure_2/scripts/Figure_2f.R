@@ -11,15 +11,6 @@ figure_dir <- dirname(dirname(normalizePath(.script_file)))
 
 load(file.path(figure_dir, "input", "Figure_2f.RData"))
 
-if (!"star" %in% names(non_object$edges)) non_object$edges[, star := NA_character_]
-if (!"q_value" %in% names(non_object$edges)) non_object$edges[, q_value := NA_real_]
-if (!"null_median" %in% names(non_object$edges)) non_object$edges[, null_median := NA_real_]
-if (!"n_desc" %in% names(non_object$edges)) non_object$edges[, n_desc := 0L]
-if (!"label" %in% names(non_object$edges)) non_object$edges[, label := NA_character_]
-
-topology_support <- bootstrap_support[, .(node, arm = "Noninfiltrating",
-                                           support_percent = support, fixed_by_prior = FALSE)]
-
 tree_layout <- function(arm, mirror = FALSE, shift = 0, reference_order = NULL) {
   tr <- arm$tree
   n <- ape::Ntip(tr)
@@ -56,13 +47,7 @@ tree_layout <- function(arm, mirror = FALSE, shift = 0, reference_order = NULL) 
   x <- if (mirror) shift - heights else heights
   edge <- data.table(parent = tr$edge[, 1], node = tr$edge[, 2])
   edge[, `:=`(x0 = x[parent], x1 = x[node], y0 = y[parent], y1 = y[node])]
-  edge <- merge(edge, arm$edges[, .(node, star, q_value, edge_weight, null_median)],
-                by = "node", all.x = TRUE)
-  arm_label <- arm$label
-  edge <- merge(edge, topology_support[arm == arm_label,
-    .(node, bootstrap_support_percent = support_percent, fixed_by_prior)],
-    by = "node", all.x = TRUE)
-  edge[is.na(edge_weight), edge_weight := 0]
+  edge <- merge(edge, arm$edges[, .(node, star)], by = "node", all.x = TRUE)
   list(edge = edge, tips = data.table(tissue = tr$tip.label,
     x = x[seq_len(n)], y = y[seq_len(n)]), max_height = max_height,
     tip_order = tr$tip.label[ordered_tips])
@@ -81,9 +66,6 @@ plot_spectra[, proportion := if (sum(count) > 0) count / sum(count) else NA_real
 pie <- dcast(plot_spectra[!is.na(proportion)], node ~ sbs, value.var = "proportion", fill = 0)
 pie <- merge(pie, edge[, .(node, x1, y1)], by = "node")
 pie[, radius := 0.25]
-
-stars <- edge[!is.na(star) & nzchar(star)]
-if (nrow(stars) > 0) stars[, label_plot := star]
 
 height_scale <- 7 / layout$max_height
 edge[, `:=`(plot_x0 = y0, plot_x1 = y1,
@@ -110,6 +92,8 @@ pie_polygons <- pie_long[is.finite(proportion) & proportion > 0, {
 named <- merge(edge[, .(node, plot_x = plot_x1, plot_y = plot_y1)],
   object$edges[n_desc > 1L, .(node, label)], by = "node")
 named <- named[label %in% c("Endoderm", "Mesoderm", "Ectoderm", "HepaticBud", "CardioBlood")]
+
+stars <- edge[!is.na(star) & nzchar(star), .(star, x = plot_x1, y = (plot_y0 + plot_y1) / 2)]
 
 scale_len <- 10 ^ floor(log10(layout$max_height / 4))
 if (!is.finite(scale_len) || scale_len <= 0) scale_len <- layout$max_height / 5
@@ -143,6 +127,8 @@ p <- ggplot() +
   geom_point(data = tips, aes(x = plot_x, y = plot_y, color = color), size = 2.8, show.legend = FALSE) +
   geom_text(data = tips, aes(x = plot_x, y = plot_y - 0.32, label = abbreviation),
     angle = 90, hjust = 1, size = 2.6) +
+  geom_text(data = stars, aes(x = x, y = y, label = star),
+    size = 2.5, color = "#222222") +
   geom_segment(data = scale_bar, aes(x = x, y = y, xend = x, yend = yend),
     inherit.aes = FALSE, linewidth = 0.2, color = "#222222") +
   geom_segment(data = scale_bar, aes(x = x - 0.08, xend = x + 0.08, y = y, yend = y),
@@ -159,8 +145,6 @@ p <- ggplot() +
   labs(title = NULL, subtitle = NULL, caption = NULL) +
   theme_void(base_size = 11) +
   theme(legend.position = "bottom", plot.margin = margin(5, 12, 4, 6))
-
-# ---- output (added by figure_data packaging) ----
 dir.create(figure_dir, showWarnings=FALSE, recursive=TRUE)
 p_out <- p
 pdf(file.path(figure_dir, "Figure_2f.pdf"), width=7, height=6)
