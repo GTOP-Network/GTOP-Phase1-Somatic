@@ -1,0 +1,11 @@
+donor,var_id,vaf_blood
+donor_a,variant_a,0.10
+donor_a,variant_b,0.16
+donor_a,variant_c,0.12
+donor_a,variant_d,0.08
+donor_b,variant_b,0.13
+donor_b,variant_c,0.18
+donor_b,variant_d,0.11
+donor_c,variant_a,0.14
+donor_c,variant_b,0.09
+donor_c,variant_c,0.15
