@@ -1,6 +1,6 @@
 # Sourced by the affected plotting entry points when called with --mae.
-out_dir <- PACKAGE
-result_dir <- file.path(PACKAGE, "input", KEY, "MAE")
+out_dir <- file.path(PACKAGE, "reproduced")
+result_dir <- file.path(PACKAGE, "results", KEY, "MAE")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
 

@@ -1,6 +1,6 @@
 # GTOP: Phase 1 Somatic
 
-Phase 1 Somatic is a multi-tissue atlas of somatic mosaicism in normal human tissues, built on deep whole-genome sequencing, donor-specific genome assemblies and matched transcriptomes from 68 Chinese donors. This repository contains the analysis code and the figure inputs and plotting scripts for the study.
+Genotype Tissues-Plasma Omics Project (GTOP) Phase 1 Somatic is a multi-tissue atlas of somatic mosaicism in normal human tissues, built on deep whole-genome sequencing, donor-specific genome assemblies and matched transcriptomes from 68 Chinese donors. This repository contains the analysis code and the figure inputs and plotting scripts for the study.
 
 ## Data Access
 
