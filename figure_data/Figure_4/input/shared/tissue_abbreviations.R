@@ -2,9 +2,9 @@
 # so existing plotting scripts need no edits.
 tissue_abbreviate <- function(label) {
   if (!is.character(label)) return(label)
-  ref <- read.csv(file.path(PACKAGE,'shared','tissue_abbreviations_reference.csv'),
+  ref <- read.csv(file.path(PACKAGE,'input','shared','tissue_abbreviations_reference.csv'),
                   stringsAsFactors=FALSE)
-  pooled <- read.csv(file.path(PACKAGE,'shared','tissue_abbreviations.csv'),
+  pooled <- read.csv(file.path(PACKAGE,'input','shared','tissue_abbreviations.csv'),
                      stringsAsFactors=FALSE)
   dictionary <- rbind(pooled, ref)
   dictionary <- dictionary[!duplicated(dictionary$abbreviation), , drop=FALSE]

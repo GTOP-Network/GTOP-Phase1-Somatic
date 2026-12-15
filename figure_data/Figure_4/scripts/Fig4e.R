@@ -8,13 +8,13 @@ code_file <- normalizePath(sub('^--file=', '', grep('^--file=', args0, value = T
 PACKAGE <- dirname(dirname(code_file))
 KEY <- 'Fig4e'
 input_dir <- file.path(PACKAGE, 'input', KEY)
-out_dir <- file.path(PACKAGE, 'reproduced')
-result_dir <- file.path(PACKAGE, 'results', KEY)
+out_dir <- PACKAGE
+result_dir <- file.path(PACKAGE, 'input', KEY)
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
-source(file.path(PACKAGE, 'shared/common.R'))
+source(file.path(PACKAGE, 'input/shared/common.R'))
 mae_scaled <- TRUE
-if (mae_scaled) source(file.path(PACKAGE, "shared/age_gap_figure_mae.R"))
+if (mae_scaled) source(file.path(PACKAGE, "input/shared/age_gap_figure_mae.R"))
 if (prepare_only) {
   result_dir <- arguments[2L]
   dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)

@@ -5,7 +5,7 @@ options(device=function(...) grDevices::pdf(file=tempfile(fileext=".pdf"),...))
 .common_file <- normalizePath(.common_file, mustWork=TRUE)
 
 .common_dir <- dirname(.common_file)
-.bundle_root <- dirname(.common_dir)
+.bundle_root <- dirname(dirname(.common_dir))  # shared/ now lives under input/
 if (requireNamespace("renv", quietly=TRUE) && dir.exists(file.path(.bundle_root,"renv","library"))) renv::load(.bundle_root, quiet=TRUE)
 figure_paths <- function(script_file, figure) {
   section <- dirname(dirname(normalizePath(script_file, mustWork=TRUE)))

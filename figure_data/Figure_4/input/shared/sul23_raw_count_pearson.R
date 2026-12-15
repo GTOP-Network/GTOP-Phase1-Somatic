@@ -37,7 +37,7 @@ plot_sul23_pearson <- function(package, panel, data_file, count_column, y_label,
   margin <- critical * slope_se * abs(age_grid)
   line <- data.frame(age_residual = age_grid, pred = pred,
                      lower = pred - margin, upper = pred + margin)
-  results <- file.path(package, "results", panel)
+  results <- file.path(package, "input", panel)
   dir.create(results, recursive = TRUE, showWarnings = FALSE)
   write.table(stats, file.path(results, "pearson_age_statistics.tsv"), sep = "\t", row.names = FALSE)
   write.table(line, file.path(results, "pearson_age_predictions.tsv"), sep = "\t", row.names = FALSE)
@@ -77,7 +77,7 @@ plot_sul23_pearson <- function(package, panel, data_file, count_column, y_label,
                    legend.text = ggplot2::element_text(size = 9),
                    legend.key.width = grid::unit(.8, "lines"))
   if (is.null(figure_name)) return(plot)
-  out <- file.path(package, "reproduced", figure_name)
+  out <- file.path(package, figure_name)
   dir.create(dirname(out), showWarnings = FALSE)
   grDevices::pdf(out, width = 3.8, height = 4, useDingbats = FALSE)
   on.exit(dev.off())

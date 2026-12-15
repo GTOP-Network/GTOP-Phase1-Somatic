@@ -18,11 +18,9 @@ Each figure directory follows the same layout:
 ```
 <figure>/
 ├── input/               # the data tables the panels are drawn from
-├── scripts/             # the plotting code
-└── shared/              # helper functions shared by the scripts of this figure
+│   └── shared/          # optional, helper functions shared by the scripts of this figure
+└── scripts/             # the plotting code, helper scripts in scripts/helpers/
 ```
-
-Scripts that are called by another script rather than run directly are kept in `scripts/helpers/`.
 
 Only the five main figures are included in this release; the extended-data and supplementary figures are not part of this repository.
 

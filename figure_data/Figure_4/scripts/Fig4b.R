@@ -4,12 +4,12 @@ code_file <- normalizePath(sub('^--file=', '', grep('^--file=', args0, value = T
 PACKAGE <- dirname(dirname(code_file))
 KEY <- 'Fig4b'
 input_dir <- file.path(PACKAGE, 'input', KEY)
-out_dir <- file.path(PACKAGE, 'reproduced')
-result_dir <- file.path(PACKAGE, 'results', KEY)
+out_dir <- PACKAGE
+result_dir <- file.path(PACKAGE, 'input', KEY)
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
-source(file.path(PACKAGE, 'shared/common.R'))
-source(file.path(PACKAGE, 'shared/tissue_abbreviations.R'))
+source(file.path(PACKAGE, 'input/shared/common.R'))
+source(file.path(PACKAGE, 'input/shared/tissue_abbreviations.R'))
 suppressPackageStartupMessages({
   library(data.table)
   library(ggplot2)
@@ -53,7 +53,7 @@ save_pdf <- function(plot, filename, width, height) {
   print(plot)
   dev.off()
 }
-palette <- fread(file.path(PACKAGE, "input", "S14b", "tissues.tsv"))
+palette <- fread(file.path(PACKAGE, "input", "Fig4b", "tissues.tsv"))
 stopifnot(!anyDuplicated(palette$tissue_group), setequal(order_t, palette$tissue_group))
 cols <- setNames(palette$colour, palette$tissue_group)
 p <- ggplot(dat, aes(true_age, predicted_age)) +

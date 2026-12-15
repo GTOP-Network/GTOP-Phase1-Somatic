@@ -10,12 +10,12 @@ KEY <- "Fig4c"
 vertical_panel <- identical(basename(code_file), "Fig4c_vertical.R")
 main_panel <- vertical_panel || identical(basename(code_file), "Fig4c.R")
 input_dir <- file.path(PACKAGE, 'input', KEY)
-out_dir <- file.path(PACKAGE, 'reproduced')
-result_dir <- file.path(PACKAGE, 'results', '02_Fig4c_integrated_heatmap')
+out_dir <- PACKAGE
+result_dir <- file.path(PACKAGE, 'input', '02_Fig4c_integrated_heatmap')
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 if (!main_panel) dir.create(result_dir, recursive = TRUE, showWarnings = FALSE)
-source(file.path(PACKAGE, 'shared/common.R'))
-source(file.path(PACKAGE, "shared/mean_feature_zscore_legend.R"))
+source(file.path(PACKAGE, 'input/shared/common.R'))
+source(file.path(PACKAGE, "input/shared/mean_feature_zscore_legend.R"))
 suppressPackageStartupMessages({
   library(data.table)
   library(ggplot2)
@@ -145,7 +145,7 @@ if (main_panel) {
       )
     )
   )
-  dot_dir <- file.path(PACKAGE, "results", KEY)
+  dot_dir <- file.path(PACKAGE, "input", KEY)
   dir.create(dot_dir, recursive = TRUE, showWarnings = FALSE)
   fwrite(dots, file.path(dot_dir, "dotplot_source.csv"))
 } else {
