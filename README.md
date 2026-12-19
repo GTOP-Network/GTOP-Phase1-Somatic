@@ -16,10 +16,6 @@ Codes for the somatic analyses presented in the manuscript are available in the 
 
 Codes for generating the five main figures are available in the [figure_data/](figure_data/) directory. Detailed instructions are provided in the [figure_data/README.md](figure_data/README.md).
 
-## Citing this repository
-
-If you use the code or the figures in your own work, please cite the Phase 1 somatic manuscript.
-
 # License
 
 This project is covered under the MIT License.
